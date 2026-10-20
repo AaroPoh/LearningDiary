@@ -165,6 +165,51 @@ DELETE FROM Products WHERE id = 5;
 
 - `COUNT()`: rivien määrä
 
+  - Jos funktion sisällä on tähti `*` , niin kysely laskee kaikki taulun rivit
+
+    ``` sql
+    id  name     price
+    --  -------  -----
+    1   retiisi  7    
+    2   nauris   4    
+    3   lanttu   NULL 
+    4   selleri  4    
+    ```
+
+    ``` sql
+    SELECT COUNT(*) FROM Products;
+    ```
+
+    ``` sql
+    COUNT(*)  
+    --------
+    4
+    ```
+
+  - Jos sen sisällä on sarakkeen nimi, se laskee monessako sarakkeen rivissä on jokin arvo eli muu kuin NULL
+
+    ``` sql
+    SELECT COUNT(price) FROM Products;
+    ```
+
+    ``` sql
+    COUNT(price)
+    ------------
+    3
+    ```
+
+  - Käyttämällä DISTINCT sanaa saadaan laskettua montako eri arvoa sarakkeessa on
+
+    ``` sql
+    SELECT COUNT(DISTINCT price) FROM Products;
+    ```
+
+    ``` sql
+    COUNT(DISTINCT price)
+    ---------------------
+    2
+    ```
+
 - `SUM()`: arvojen summa
 
 - `MIN()`: pienin arvo
@@ -195,7 +240,7 @@ SELECT COUNT(DISTINCT price) FROM Products;
 
 <br>
 
-### IFNULL() 
+### IFNULL()
 
 Muutetaan puuttuvat arvot nolliksi
 
@@ -204,6 +249,12 @@ SELECT IFNULL(SUM(price), 0) FROM Products;
 ```
 
 - IFNULL(annettava komento() , puuttuvan arvon korvaava arvo)
+- IFNULL() ei kuulu SQL-standardiin, joten se ei toimi kaikissa tietokannoissa.
+
+<!-- -->
+
+- COALESCE() tekee saman asian, toimii samalla tavalla ja sitä voi käyttää kaikissa tietokannoissa
+  - COALESCE(x, 0) tarkoittaa samaa kuin IFNULL(x, 0)
 
 <br>
 
@@ -215,9 +266,73 @@ SELECT IFNULL(SUM(price), 0) FROM Products;
 SELECT company, COUNT(*) FROM Employees GROUP BY company;
 ```
 
-- Jakaa Employees taulun ryhmittäin company sarakkeen mukaan ja laskee rivien lukumäärän ryhmittäin
+``` sql
+company   COUNT(*)
+--------  --------
+Amazon    2       
+Facebook  1       
+Google    3       
+```
+
+- Jakaa Employees taulun ryhmittäin company sarakkeen arvon mukaan. Sitten laskee jokaisen ryhmän rivien määrän. ja tulostaululle tulostuu ryhmien rivien lukumäärät omille riveilleen. Käytännössä ryhmittely siis menee näin:
+
+![](images/clipboard-3829790333.png)
 
 <br>
+
+Yleensä ryhmittelyn perusteena on yksi sarake. Jos sarakkeita on useampi, niin jokainen ryhmä muodostuu riveistä, joilla on sama arvoyhdistelmä. Esim.
+
+``` sql
+SELECT company, salary, COUNT(*) 
+FROM Employees GROUP BY company, salary;
+
+company   salary  COUNT(*)
+--------  ------  --------
+Amazon    5000    1       
+Amazon    8000    1       
+Facebook  5000    1       
+Google    7500    1       
+Google    8000    1       
+Google    9500    1       
+```
+
+- Ryhmittely jakaa jokaisen rivin eri ryhmiin, koska jokaisella eri arvoyhdistelmä
+
+Jos muutetaan taulun tietoja siten, että kahdella rivillä on sama arvoyhdistelmä eli sama palkka ja työpaikka, niin ryhmittely muuttuu:
+
+``` sql
+-- muutetaan Annan ja Liisan palkat samoiksi
+
+sqlite> UPDATE Employees SET salary = 8000 WHERE id = 2;
+sqlite> SELECT * FROM Employees;
++----+----------+----------+--------+
+| id |   name   | company  | salary |
++----+----------+----------+--------+
+| 1  | Anna     | Google   | 8000   |
+| 2  | Liisa    | Google   | 8000   |
+| 3  | Kaaleppi | Amazon   | 5000   |
+| 4  | Uolevi   | Amazon   | 8000   |
+| 5  | Maija    | Google   | 9500   |
+| 6  | Vihtori  | Facebook | 5000   |
++----+----------+----------+--------+
+
+--Ryhmitellään uudestaan
+-- Huomataan, että ryhmittely muuttui siten, että Anna ja Liisa ovat nyt samassa ryhmässä
+
+sqlite> SELECT company, salary, COUNT(*) 
+FROM Employees GROUP BY company, salary;
++----------+--------+----------+
+| company  | salary | COUNT(*) |
++----------+--------+----------+
+| Amazon   | 5000   | 1        |
+| Amazon   | 8000   | 1        |
+| Facebook | 5000   | 1        |
+| Google   | 8000   | 2        |
+| Google   | 9500   | 1        |
++----------+--------+----------+
+```
+
+<br><br><br>
 
 ### HAVING
 
@@ -284,7 +399,7 @@ hakee lantun, nauriin ja sellerin yhteishinnan.
 
 <br>
 
-### LIKE 
+### LIKE
 
 Lauseke a LIKE p on tosi, jos merkkijono a vastaa kuvausta p. Kuvauksessa voi käyttää erikoismerkkejä:
 
@@ -336,7 +451,104 @@ Kyselystä riippuu, mitkä näistä osista siinä esiintyvät. Tämä on kuitenk
 
 <br>
 
-### SQLITE käyttäminen 
+Kysely, jossa on kaikki vaiheet mukana:
+
+Taulu Tasks:
+
+``` sql
+id  project_id  priority
+--  ----------  --------
+1   1           3       
+2   1           4       
+3   1           4       
+4   2           1       
+5   2           5       
+6   3           2       
+7   3           4       
+8   3           5 
+```
+
+Selvitetään monellako projektilla on vähintään kaksi prioriteetiltaan 3 tai sen ylittävää tehtävää. Rajataan tulokset alle 5:n riviin ja järjestetään ne nousevaan järjestykseen projektin mukaan.
+
+Totetutetaan kyselyllä:
+
+``` sql
+SELECT
+  project_id, COUNT(*)
+FROM
+  Tasks
+WHERE
+  priority >= 3
+GROUP BY
+  project_id
+HAVING
+  COUNT(*) >= 2
+ORDER BY
+  project_id
+LIMIT
+  5;
+```
+
+Kyselyn tulos on tässä:
+
+``` sql
+project_id  COUNT(*)
+----------  --------
+1           3       
+3           2   
+```
+
+Katsotaan vaiheittain, miten kysely toimii. Kyselyn lähtökohtana ovat kaikki taulussa `Tasks` olevat rivit. Ehto `WHERE priority >= 3`valitsee käsittelyyn kriittiset eli prioriteetiltaan vähintään 3 olevat tehtävät:
+
+``` sql
+id  project_id  priority
+--  ----------  --------
+1   1           3       
+2   1           4       
+3   1           4       
+5   2           5       
+7   3           4       
+8   3           5       
+```
+
+Kyselyn ryhmittely `GROUP BY project_id` jakaa rivit ryhmiin näin:
+
+**Ryhmä 1:**
+
+``` sql
+id  project_id  priority
+--  ----------  --------
+1   1           3       
+2   1           4       
+3   1           4       
+```
+
+**Ryhmä 2:**
+
+``` sql
+id  project_id  priority
+--  ----------  --------
+5   2           5       
+```
+
+**Ryhmä 3:**
+
+``` sql
+id  project_id  priority
+--  ----------  --------
+7   3           4       
+8   3           5       
+```
+
+Osa `HAVING COUNT(*) >= 2` valitsee tulostauluun ryhmät, joissa on ainakin kaksi riviä. Tässä tapauksessa valitaan ryhmät 1 ja 3.
+
+Tulostaulussa on joka ryhmästä sarake `project_id` sekä funktion `COUNT(*)` antama tulos eli ryhmän rivien määrä. Tässä tapauksessa projektissa 1 on kolme tärkeää tehtävää ja projektissa 3 on kaksi tärkeää tehtävää.
+
+Osa `ORDER BY project_id` järjestää tulostaulun rivit projektin id-numeron mukaan. Tässä tapauksessa projektit ovat 1 ja 3. Osa `LIMIT 5` ei vaikuta tässä tapauksessa, koska tulostaulussa on muutenkin alle 5 riviä.
+
+<br>
+
+### SQLITE käyttäminen
 
 Macilla SQlite tulkki avataan päätteen kautta.
 
@@ -372,9 +584,13 @@ Oletuksena tulkki avaa uuden tyhjän tietokannan, joka häviää, kun pääte su
 
   - näyttää kaikki tietokannan taulut
 
+- .schema
+
+  - näyttää, miten tietokannan taulut on rakennettu. Näyttää siis CREATE TABLE lauseen eli sisältää sen mitä sarakkeita sisältää ja mitkä tietotyypit niissä on.
+
 <br>
 
-### Sarakkeiden tietotyypit 
+### Sarakkeiden tietotyypit
 
 INTEGER
 
@@ -407,5 +623,307 @@ PRIMARY KEY
   - Pääavainsarakkeelle yleensä halutaan juokseva numerointi. SQLitessä INTEGER tyyppinen PRIMARY KEY sarake saa juoksevan numeroinnin automaattisesti. Eri tietokannoissa se voi toimia eri tavalla.
 
 <br>
+
+### Kommentointi
+
+- Merkintä `--` aloittaa rivin loppuun päättyvän kommentin:
+
+``` sql
+CREATE TABLE Products (
+  id INTEGER PRIMARY KEY,
+  name TEXT,
+  price INTEGER -- price in euros
+)
+```
+
+- Toinen tapa on aloittaa kommentti `/*` ja lopettaa `*/`:
+
+``` sql
+CREATE TABLE Products (
+  id INTEGER PRIMARY KEY,
+  name TEXT,
+  price INTEGER /* price in euros */
+)
+```
+
+<br>
+
+### **CASE**
+
+- Mahdollistaa ehtolausekkeen tekeimisen. Siinä voi olla useampi WHEN osa sekä ELSE osa. Esimerkiksi:
+
+``` sql
+SELECT
+  name,
+  CASE WHEN price > 5 THEN 'kallis' ELSE 'halpa' END
+FROM
+  Products;
+```
+
+Tulostaa kunkin tuotteen nimen sekä merkkijonon kallis tai halpa. Kun hinta on yli viisi merkkijono on kallis. Kun se on sen alle merkkijonoksi tulostuu halpa.
+
+<br>
+
+### Kumulatiivisen summan laskeminen
+
+``` sql
+--Tarkastellaan taulua Products 
+
+sqlite> SELECT * FROM Products;
++----+----------+-------+
+| id |   name   | price |
++----+----------+-------+
+| 1  | retiisi  | 7     |
+| 2  | porkkana | 5     |
+| 3  | nauris   | 4     |
+| 4  | lanttu   | 8     |
+| 5  | selleri  | 4     |
++----+----------+-------+
+
+-- Lasketaan kumulatiivinen summa taulun Products hinnoille 
+
+sqlite> SELECT A.name, SUM(B.price) FROM Products A, Products B 
+WHERE B.id <= A.id GROUP BY A.id;
++----------+--------------+
+|   name   | SUM(B.price) |
++----------+--------------+
+| retiisi  | 7            |
+| porkkana | 12           |
+| nauris   | 16           |
+| lanttu   | 24           |
+| selleri  | 28           |
++----------+--------------+
+```
+
+- Ideana on, että tehdään kahden taulun kysely, jossa lasketaan summa taulun B arvoista ja määritetään, että taulun B id:n tulee olla aina yhtä suuri tai pienempi kuin taulun A id. Sitten ryhmitellään kysely taulun A id:n mukaan. Tällöin jokaiselle tulostuvalle riville B.taulun summaan tulee vain kyseisen rivin id:tä vastaavat ja sitä pienemmän id:n hinnat.
+
+<br>
+
+### Sisäkkäiset koosteet
+
+- \*1: Etsitään maksimimäärä elokuvia, jotka on julkaistu yhden vuoden aikana. Tätä ei pysty tekemään laittamalla sisäkkäin MAX ja COUNT funktioita tähän tyyliin --\> MAX(COUNT(\*)), koska molemmat ovat koostefunktioita eli niistä tulee vastauksena vain yksittäinen numero.
+
+- \*2: Täytyy siis tehdä siten, että elokuvat ryhmitellään GROUP BY operaattorilla vuosien mukaan ja haetaan jokaisesta ryhmästä julkaistujen elokuvien määrä COUNT() funktiolla.
+
+``` sql
+-- Tarkastellaan taulua Movies 
+
+sqlite> SELECT * FROM Movies;
++----+-----------+--------------+
+| id |   name    | release_year |
++----+-----------+--------------+
+| 1  | Lumikki   | 1937         |
+| 2  | Fantasia  | 1940         |
+| 3  | Pinocchio | 1940         |
+| 4  | Dumbo     | 1941         |
+| 5  | Bambi     | 1942         |
++----+-----------+--------------+
+
+-- *1 & *2 
+
+
+sqlite> SELECT COUNT(*) FROM MOvies GROUP BY release_year;
++----------+
+| COUNT(*) |
++----------+
+| 1        |
+| 2        |
+| 1        |
+| 1        |
++----------+
+
+-- *3 
+
+-- *4 
+
+sqlite> SELECT MAX(year_count) 
+FROM (SELECT COUNT(*) AS year_count FROM Movies GROUP BY release_year);
++-----------------+
+| MAX(year_count) |
++-----------------+
+| 2               |
++-----------------+
+
+-- *5 
+
+sqlite> SELECT release_year, MAX(year_count) 
+FROM ( SELECT release_year, COUNT(*) AS year_count 
+FROM Movies GROUP BY release_year);
++--------------+-----------------+
+| release_year | MAX(year_count) |
++--------------+-----------------+
+| 1940         | 2               |
++--------------+-----------------+
+```
+
+- \*3: Nyt elokuvat ovat ryhmiteltynä vuoden mukaan ja laskettuna montako elokuvaa sen aikana julkaistiin.
+
+- \*4: Nyt täytyy tehdä kysely, jossa haetaan MAX() funktiolla suurin vuodessa julkaistujen elokuvien lukumäärä. Syötetään edellinen kysely alikyselynä FROM osioon, jolloin MAX() funktio käyttää sitä aineistonaan.
+
+- \*5: saatiin 2 vastaukseksi. Kyselyä voidaan vielä parantaa lisäämällä release_year sekä pää- että alikyselyyn, jollon vastaus antaa lukumäärän lisäksi myös vuoden, jolloin julkaistiin eniten elokuvia.
+
+<br> <br>
+
+### Sijaluku
+
+Sijaluvulla tarkoitetaan järjestyslukua eli esimerkiksi, jos taulussa on tulokset pelin pisteistä ja halutaan numeroida pisteitä saaneet parhaasta huonoimpaan annetaan jokaiselle sijaluku. Se voidaan tehdä ikkunafunktiolla tai perinteisellä tyylillä.
+
+**Perinteinen tyyli:**
+
+- Haetaan lukumäärä riveistä, joilla pisteet ovat paremmat ja lisätään lukumäärään 1. Tällöin saadaan oikea sija.
+
+  - SELECT (SELECT COUNT(\*) FROM Results WHERE score \> R.score) + 1 AS place, R.name, R.score FROM Results R ORDER BY score DESC, name;
+
+``` sql
+-- Tarkastellaan taulua Results 
+
+sqlite> SELECT * FROM Results;
++----+----------+-------+
+| id |   name   | score |
++----+----------+-------+
+| 1  | Aapeli   | 45    |
+| 2  | Kaaleppi | 115   |
+| 3  | Liisa    | 120   |
+| 4  | Maija    | 80    |
+| 5  | Uolevi   | 120   |
++----+----------+-------+
+
+SELECT (SELECT COUNT(*) FROM Results WHERE score > R.score) + 1 AS place, R.name, R.score 
+FROM Results R ORDER BY score DESC, name;
++-------+----------+-------+
+| place |   name   | score |
++-------+----------+-------+
+| 1     | Liisa    | 120   |
+| 1     | Uolevi   | 120   |
+| 3     | Kaaleppi | 115   |
+| 4     | Maija    | 80    |
+| 5     | Aapeli   | 45    |
++-------+----------+-------+
+```
+
+<br>
+
+- Jos halutaan, että samat pisteet saaneille annetaan eri sijaluku ja heidät asetetaan aakkosjärjestykseen voidaan tehdä se tarkentamalla alikyselyä
+
+  ```         
+  OR
+      (score = R.score AND name < R.name)
+  ```
+
+<br>
+
+``` sql
+-- Tällöin koko kysely näyttää seuraavalta 
+
+sqlite> SELECT (SELECT COUNT(*) 
+FROM Results WHERE score > R.score OR (score = R.score AND name <R.name)) + 1 AS place, R.name, R.score 
+FROM Results R ORDER BY score DESC, name;
++-------+----------+-------+
+| place |   name   | score |
++-------+----------+-------+
+| 1     | Liisa    | 120   |
+| 2     | Uolevi   | 120   |
+| 3     | Kaaleppi | 115   |
+| 4     | Maija    | 80    |
+| 5     | Aapeli   | 45    |
++-------+----------+-------+
+```
+
+<br>
+
+**Ikkunafunktio**
+
+Sijanumero voidaan hakea myös käyttämällä ikkunafunktiota SELECT osiossa.
+
+- RANK() OVER (ORDER BY score DESC) AS place
+
+``` sql
+sqlite> SELECT RANK() OVER (ORDER BY score DESC) AS place, name, score 
+FROM Results ORDER BY place, name;
++-------+----------+-------+
+| place |   name   | score |
++-------+----------+-------+
+| 1     | Liisa    | 120   |
+| 1     | Uolevi   | 120   |
+| 3     | Kaaleppi | 115   |
+| 4     | Maija    | 80    |
+| 5     | Aapeli   | 45    |
++-------+----------+-------+
+```
+
+<br>
+
+Jos halutaan jälleen eri sijanumerot kaikille lisätään ikkunafunktioon sarake name
+
+- RANK() OVER (ORDER BY score DESC, name) AS place
+
+``` sql
+sqlite> SELECT RANK() OVER (ORDER BY score DESC,name) AS place, name, score 
+FROM Results ORDER BY place, name;
++-------+----------+-------+
+| place |   name   | score |
++-------+----------+-------+
+| 1     | Liisa    | 120   |
+| 2     | Uolevi   | 120   |
+| 3     | Kaaleppi | 115   |
+| 4     | Maija    | 80    |
+| 5     | Aapeli   | 45    |
++-------+----------+-------+
+```
+
+<br><br> <br>
+
+### Listojen vertailu
+
+Verrataan kolmea listaa
+
+``` sql
+sqlite> SELECT * FROM Lists;
++----+---------+-------+
+| id | list_id | value |
++----+---------+-------+
+| 1  | 1       | 2     |
+| 2  | 1       | 4     |
+| 3  | 1       | 5     |
+| 4  | 2       | 3     |
+| 5  | 2       | 5     |
+| 6  | 3       | 2     |
+| 7  | 3       | 4     |
+| 8  | 3       | 5     |
++----+---------+-------+
+```
+
+- Lista 1 sisältää arvot: 2,4 ja 5
+
+- Lista 2 sisältää arvot 3 ja 5
+
+- Lista 3 sisältää arvot 2, 4 ja 5
+
+``` sql
+-- kysely laskee jokaiselle listaparille montako yhteistä lukua niillä on 
+SELECT
+  A.list_id, B.list_id, COUNT(*)
+FROM
+  Lists A, Lists B
+WHERE
+  A.value = B.value
+GROUP BY
+  A.list_id, B.list_id;
+  
+
+list_id  list_id  COUNT(*)
+-------  -------  --------
+1        1        3       
+1        2        1       
+1        3        3       
+2        1        1       
+2        2        2       
+2        3        1       
+3        1        3       
+3        2        1       
+3        3        3       
+```
+
+- Esim. nähdään, että listoilla 1 ja 2 on 1 yhteinen luku ja listoilla 1, ja 3 on kolme yhteistä lukua.
 
 Kaikki sivun tiedot ovat peräsin Antti Laaksosen kurssimateriaaleista 2026.

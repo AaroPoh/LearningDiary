@@ -44,6 +44,8 @@ book:
       chapters: 
         - TietokantojenPerusteet/Johdanto.qmd
         - TietokantojenPerusteet/MonenTaulunKyselyt.qmd
+        - TietokantojenPerusteet/TehtavienRatkaisuja.qmd
+        - TietokantojenPerusteet/SQL_ja_R_kieli.qmd
     - references.qmd
 
       

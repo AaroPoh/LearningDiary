@@ -1,0 +1,63 @@
+---
+title: "SQL ja  R-kieli"
+format: html
+---
+
+## SQL:n käyttöönotto R-studiossa
+
+Käytetty kirjasto on RSQLite. Voidaan asentaa ja ottaa käyttöön seuraavilla komennoilla:
+
+``` r
+# asennus 
+install.packages("RSQLite")
+
+# kirjaston käyttöönotto 
+library(RSQlite) 
+```
+
+<br> <br>
+
+Haluttu tietokanta saadaan haettua seuraavalla komennolla:
+
+``` r
+db <- dbConnect(SQLite(), "bikes_2024.db")
+```
+
+- Tässä pitää taas muistaa, että tiedostopolun täytyy olla oikein. Helpoimmalla pääsee, jos siirtää tietokantatiedoston projektikansioon.
+
+- db on tietokantaolio, jonka kautta voidaan suorittaa SQL komentoja funktiolla dbGetQuery()
+
+**dbGetQuery**()
+
+- Funktion avulla voidaan suorittaa SQL-komentoja
+
+Esimerkkikyselyt:
+
+``` r
+result <- dbGetQuery(db, "SELECT id, name 
+                     FROM Stations WHERE id = 5")
+print(result)
+
+result <- dbGetQuery(db, "SELECT id, name 
+                     FROM Stations ORDER BY id LIMIT 10")
+print(result)
+```
+
+Kyselyjen tulosteet:
+
+```         
+id      name
+1  5 Sepänkatu
+
+id               name
+1   1        Kaivopuisto
+2   2    Laivasillankatu
+3   3 Kapteeninpuistikko
+4   4          Viiskulma
+5   5          Sepänkatu
+6   6    Hietalahdentori
+7   7        Designmuseo
+8   8 Vanha kirkkopuisto
+9   9    Erottajan aukio
+10 10        Kasarmitori
+```

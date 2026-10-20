@@ -1,0 +1,303 @@
+---
+title: "Tehtävien Ratkaisuja"
+format: html
+---
+
+## Tehtävä 64:
+
+Tehtävänanto: "Hae kaikki käyttäjät, jotka kuuluvat ainakin yhteen samaan ryhmään käyttäjän “uolevi” kanssa."
+
+``` sql
+-- Kaikki taulut avattuna 
+
+sqlite> SELECT * FROM Groups;
++----+--------+
+| id |  name  |
++----+--------+
+| 1  | puput  |
+| 2  | kilit  |
+| 3  | koalat |
++----+--------+
+sqlite> SELECT * FROM Users;
++----+----------+
+| id |   name   |
++----+----------+
+| 1  | uolevi   |
+| 2  | maija    |
+| 3  | kaaleppi |
+| 4  | liisa    |
++----+----------+
+
+sqlite> SELECT * FROM Permissions;
++---------+----------+
+| user_id | group_id |
++---------+----------+
+| 1       | 1        |
+| 1       | 2        |
+| 2       | 1        |
+| 4       | 2        |
++---------+----------+
+
+-- Ratkaisu löytyi hieman vaiheittain. Ensiksi liitin taulut yhteen. 
+
+sqlite> SELECT * FROM Users JOIN Permissions ON Users.id = Permissions.user_id;
++----+--------+---------+----------+
+| id |  name  | user_id | group_id |
++----+--------+---------+----------+
+| 1  | uolevi | 1       | 1        |
+| 1  | uolevi | 1       | 2        |
+| 2  | maija  | 2       | 1        |
+| 4  | liisa  | 4       | 2        |
++----+--------+---------+----------+
+
+-- Sitten rajasin group-id:t vain niihin, jotka ovat samat kuin uolevilla. Se onnistui WHERE ehdon, IN operaattorin ja alikyselyn avulla. Alikyselyn vastauksena tulee ryhmäid:t, jotka ovat uolevilla. IN operaattori hakee vastaukset jotka sisältävät alikyselyn vastaukset. 
+
+
+SELECT * FROM Users JOIN Permissions ON Users.id = Permissions.user_id WHERE Permissions.group_id IN (SELECT Permissions.group_id FROM Permissions JOIN Users ON Permissions.user_id = Users.id WHERE Users.name = 'uolevi');
++----+--------+---------+----------+
+| id |  name  | user_id | group_id |
++----+--------+---------+----------+
+| 1  | uolevi | 1       | 1        |
+| 1  | uolevi | 1       | 2        |
+| 2  | maija  | 2       | 1        |
+| 4  | liisa  | 4       | 2        |
++----+--------+---------+----------+
+
+-- Vielä täytyi muuttaa kyselyyn vain erilliset nimet hakeva ensimmäinen hakulauseke, jotta vastasi tehtävänantoa 
+
+ SELECT DISTINCT name FROM Users JOIN Permissions ON Users.id = Permissions.user_id WHERE Permissions.group_id IN (SELECT Permissions.group_id FROM Permissions JOIN Users ON Permissions.user_id = Users.id WHERE Users.name = 'uolevi');
++--------+
+|  name  |
++--------+
+| uolevi |
+| maija  |
+| liisa  |
++--------+
+sqlite> 
+```
+
+<br> <br>
+
+## Tehtävä 65:
+
+Tehtävänanto: "Hae kaikki käyttäjät, jotka eivät kuulu mihinkään samaan ryhmään käyttäjän “uolevi” kanssa."
+
+``` sql
+sqlite> SELECT * FROM Permissions2
+   ...> ;
++---------+----------+
+| user_id | group_id |
++---------+----------+
+| 1       | 1        |
+| 2       | 1        |
+| 3       | 1        |
+| 3       | 2        |
++---------+----------+
+
+sqlite> SELECT * FROM Users;
++----+----------+
+| id |   name   |
++----+----------+
+| 1  | uolevi   |
+| 2  | maija    |
+| 3  | kaaleppi |
+| 4  | liisa    |
++----+----------+
+
+
+-- Ratkaisu: 
+
+SELECT name FROM Users WHERE Users.id NOT IN (SELECT user_id FROM Permissions2 WHERE Permissions2.group_id IN (SELECT Permissions2.group_id FROM Permissions2 JOIN Users ON Users.id = Permissions2.user_id WHERE Users.name = 'uolevi'));
++-------+
+| name  |
++-------+
+| liisa |
++-------+
+sqlite> 
+```
+
+<br>
+
+## Tehtävä 73
+
+Tehtävänanto:
+
+Laske jokaisen tilin suurin saldo historian aikana (jokaisen tilin saldo on aluksi 0).
+
+![](images/clipboard-3129720440.png){width="245"}
+
+Malliratkaisu:
+
+``` sql
+SELECT A.owner, MAX(0, IFNULL((SELECT MAX(balance) FROM (
+    SELECT SUM(Y.change) AS balance
+    FROM Transactions AS X, Transactions AS Y
+    WHERE X.account_id = A.id AND Y.account_id = A.id AND
+          Y.id <= X.id
+    GROUP BY X.id)), 0))
+FROM Accounts AS A;
+```
+
+<br> <br> <br>
+
+## Tehtävä 85:
+
+Laske, monellako tavalla voidaan valita kaksi matkustajaa, jotka ovat samassa vaunussa.
+
+![](images/clipboard-570571527.png){width="175"}
+
+``` sql
+SELECT COUNT(*) 
+FROM Passengers p1 
+JOIN Passengers p2 
+ON p1.wagon_id = p2.wagon_id
+AND p1.id < p2.id;
+```
+
+- Lasketaan lukumäärä riveistä yhdistetyissä tauluissa p1 ja p2, joissa wagon_id:t ovat samat ja taulun p1 id on pienempi kuin p2 id, jotta vältetään kaksinkertainen laskeminen.
+
+## Tehtävä 86
+
+Tehtävänanto: Hae jokaisesta paketista tuotteiden määrä ja eri tuotteiden määrä.
+
+![](images/clipboard-2764129334.png){width="154"}
+
+Ratkaisu:
+
+``` sql
+SELECT P.name, COUNT(C.product_id), 
+COUNT(DISTINCT C.product_id) 
+FROM Packages P 
+LEFT JOIN Contents C 
+ON P.id = C.package_id 
+GROUP BY P.id;
+```
+
+<br> <br> <br>
+
+## Tehxtävä 87
+
+Tehtävänanto: Ilmoita jokaisesta paketista hinta, tuotteiden hinta erikseen ostettuna sekä paketin tuottama säästö.
+
+![](images/clipboard-2347509624.png){width="172"}
+
+Ratkaisu:
+
+``` sql
+SELECT P.name, P.price, IFNULL( 
+SUM(p8.price), 0) AS HinnatErikseen, IFNULL( 
+SUM(p8.price),0) - P.price 
+AS Erotus 
+FROM Packages P 
+LEFT JOIN  Contents C ON P.id = C.package_id 
+LEFT JOIN Products p8 ON p8.id = C.product_id 
+GROUP BY P.id ;
+```
+
+- tässä haasteena, miksi ei meinannut mennä läpi oli se että IFNULL( ,0) oli laitettuna myös erotuksen ympärille. Se piti siirtää vain summan ympärille, jolloin tehtävä meni läpi.
+
+## Tehtävä 88
+
+Tehtävänanto: Hae jokaisesta tuotteesta tieto, monessako paketissa se esiintyy (yhden tai useamman kerran).
+
+``` sql
+SELECT p8.name, 
+COUNT(DISTINCT C.package_id) 
+FROM Products p8 
+LEFT JOIN Contents C  
+ON p8.id = C.product_id 
+GROUP BY p8.id ;
+```
+
+- meni kerrankin ekalla oikein.
+
+## Tehtävä 89
+
+Tehtävänanto: Hae jokaisesta tuotteesta tieto, montako kertaa se esiintyy enimmillään samassa paketissa.
+
+![](images/clipboard-2376644086.png){width="143"}
+
+``` sql
+SELECT p8.name, IFNULL(MAX(counts.cnt),0) 
+FROM Products p8 
+LEFT JOIN (SELECT package_id, product_id, 
+COUNT(*) 
+AS cnt 
+FROM Contents 
+GROUP BY package_id, product_id) 
+AS counts 
+ON p8.id = counts.product_id 
+GROUP BY p8.id;
+```
+
+<br><br> <br>
+
+## Tehtävä 90:
+
+Muodosta tuloslista, jossa on sijaluku, pelaajan nimi ja paras tulos. Jos kahdella pelaajalla on sama tulos, nimet järjestetään aakkosjärjestykseen. Jokaisella pelaajalla on eri nimi ja ainakin yksi tulos.
+
+![](images/clipboard-4103459641.png){width="191"}
+
+``` sql
+WITH Parhaat AS (SELECT P.name, 
+MAX(S.score) AS ParasTulos 
+FROM Players P JOIN Scores S ON P.id = S.player_id 
+GROUP BY P.id)
+    SELECT RANK () OVER (ORDER BY ParasTulos DESC, name ASC) As Sija, name, ParasTulos 
+    FROM Parhaat;
+```
+
+- Ensin tehtiin kysely Parhaat, jossa selvitettiin parhaat tulokset. Sitten pääkyselyssä käytettiin ikkunafunktiota ja järjestettiin tulokset järjestykseen ja annettiin sijanumerot.
+
+<br> <br> <br>
+
+## Tehtävä 91:
+
+Muodosta tuloslista, jossa on sijaluku, pelaajan nimi ja paras tulos. Jos kahdella pelaajalla on sama tulos, he ovat jaetulla sijalla aakkosjärjestyksessä (ks. esimerkki). Jokaisella pelaajalla on eri nimi ja ainakin yksi tulos.
+
+``` sql
+-- Tarkastellaan tauluja Scores ja Players 
+
+sqlite> SELECT * FROM Scores;
++----+-----------+-------+
+| id | player_id | score |
++----+-----------+-------+
+| 1  | 1         | 100   |
+| 2  | 1         | 350   |
+| 3  | 2         | 300   |
+| 4  | 2         | 350   |
+| 5  | 3         | 500   |
+| 6  | 4         | 100   |
++----+-----------+-------+
+sqlite> SELECT * FROM Players;
++----+----------+
+| id |   name   |
++----+----------+
+| 1  | Uolevi   |
+| 2  | Maija    |
+| 3  | Kaaleppi |
+| 4  | Liisa    |
++----+----------+
+
+-- Ratkaisu 
+
+sqlite> WITH Parhaat AS (SELECT P.name, 
+MAX(S.score) AS ParasTulos 
+FROM Players P 
+LEFT JOIN Scores S ON P.id = S.player_id 
+GROUP BY P.id) 
+   ...> SELECT RANK() OVER (ORDER BY ParasTulos DESC) AS Sijoitus, name, ParasTulos 
+   FROM Parhaat 
+   ORDER BY Sijoitus, name;
+   
++----------+----------+------------+
+| Sijoitus |   name   | ParasTulos |
++----------+----------+------------+
+| 1        | Kaaleppi | 500        |
+| 2        | Maija    | 350        |
+| 2        | Uolevi   | 350        |
+| 4        | Liisa    | 100        |
++----------+----------+------------+
+```
+
+- sijaluku muodostettiin ikkunafunktiolla RANK () OVER (ORDER BY )

@@ -3,6 +3,141 @@ title: "Monen taulun kyselyt"
 format: html
 ---
 
+## Usean taulun kysely
+
+Kun kysely tehdään monelle taululle niin lähtökohtaisena tuloksena tulee kaikki tavat valita taulujen rivien yhdistelmät.
+
+``` sql
+sqlite> SELECT * FROM Groups;
++----+--------+
+| id |  name  |
++----+--------+
+| 1  | puput  |
+| 2  | kilit  |
+| 3  | koalat |
++----+--------+
+
+sqlite> SELECT * FROM Users;
++----+----------+
+| id |   name   |
++----+----------+
+| 1  | uolevi   |
+| 2  | maija    |
+| 3  | kaaleppi |
+| 4  | liisa    |
++----+----------+
+
+-- kun haetaan kaikki ryhmistä Groups ja Users, niin vastauksena tulee kaikki mahdolliset tavat yhdistää niiden rivit 
+sqlite> SELECT * FROM Groups, Users;
++----+--------+----+----------+
+| id |  name  | id |   name   |
++----+--------+----+----------+
+| 1  | puput  | 1  | uolevi   |
+| 1  | puput  | 2  | maija    |
+| 1  | puput  | 3  | kaaleppi |
+| 1  | puput  | 4  | liisa    |
+| 2  | kilit  | 1  | uolevi   |
+| 2  | kilit  | 2  | maija    |
+| 2  | kilit  | 3  | kaaleppi |
+| 2  | kilit  | 4  | liisa    |
+| 3  | koalat | 1  | uolevi   |
+| 3  | koalat | 2  | maija    |
+| 3  | koalat | 3  | kaaleppi |
+| 3  | koalat | 4  | liisa    |
++----+--------+----+----------+
+```
+
+### WHERE ehdon lisäys
+
+**WHERE** ehdolla saadaan rajattua kysely siten, että vastauksena tulee vain toisiinsa liittyvät rivit
+
+``` sql
+sqlite> SELECT * FROM Courses;
++----+------------------+------------+
+| id |       name       | teacher_id |
++----+------------------+------------+
+| 1  | Laskennan mallit | 3          |
+| 2  | Tietoverkot      | 1          |
+| 3  | Graduseminaari   | 1          |
+| 4  | PHP-ohjelmointi  | 4          |
+| 5  | Neuroverkot      | 3          |
++----+------------------+------------+
+sqlite> SELECT * FROM Teachers;
++----+------------+
+| id |    name    |
++----+------------+
+| 1  | Kaila      |
+| 2  | Luukkainen |
+| 3  | Kivinen    |
+| 4  | Laaksonen  |
++----+------------+
+
+-- Tässä kysely rajataan WHERE ehdolla siten, että Teachers taulun 
+-- id ja Courses taulun teacher_id arvojen täytyy vastata toisiaan
+
+sqlite> SELECT * FROM Courses, Teachers WHERE Teachers.id = Courses.teacher_id;
++----+------------------+------------+----+-----------+
+| id |       name       | teacher_id | id |   name    |
++----+------------------+------------+----+-----------+
+| 1  | Laskennan mallit | 3          | 3  | Kivinen   |
+| 2  | Tietoverkot      | 1          | 1  | Kaila     |
+| 3  | Graduseminaari   | 1          | 1  | Kaila     |
+| 4  | PHP-ohjelmointi  | 4          | 4  | Laaksonen |
+| 5  | Neuroverkot      | 3          | 3  | Kivinen   |
++----+------------------+------------+----+-----------+
+```
+
+<br> <br>
+
+**WHERE** ehtoon voidaan **AND** operaattorin avulla lisätä toinen tai enemmänkin ehtoja.
+
+``` sql
+sqlite> SELECT * FROM Courses, Teachers WHERE Teachers.id = Courses.teacher_id;
++----+------------------+------------+----+-----------+
+| id |       name       | teacher_id | id |   name    |
++----+------------------+------------+----+-----------+
+| 1  | Laskennan mallit | 3          | 3  | Kivinen   |
+| 2  | Tietoverkot      | 1          | 1  | Kaila     |
+| 3  | Graduseminaari   | 1          | 1  | Kaila     |
+| 4  | PHP-ohjelmointi  | 4          | 4  | Laaksonen |
+| 5  | Neuroverkot      | 3          | 3  | Kivinen   |
++----+------------------+------------+----+-----------+
+
+-- Tässä lisätään aiempaan kyselyyn toinen WHERE ehto AND operaattorilla, jossa rajataan
+-- kysely koskemaan vain niitä rivejä, joiden Courses taulun nimi sarakkeessa lukee 'Tietoverkot' 
+
+sqlite> SELECT * FROM Courses, Teachers WHERE Teachers.id = Courses.teacher_id AND Courses.name = 'Tietoverkot';
++----+-------------+------------+----+-------+
+| id |    name     | teacher_id | id | name  |
++----+-------------+------------+----+-------+
+| 2  | Tietoverkot | 1          | 1  | Kaila |
++----+-------------+------------+----+-------+
+sqlite> 
+```
+
+<br>
+
+**IN** operaattori
+
+<br>
+
+Tässä kyselyyn lisättiin toinen WHERE ehto, jossa käytettiin IN operaattoria. IN operaattoria käytettäessä se etsii annetusta sarakkeesta ne arvot, jotka vastaavat sille syötettyjä. Esim alla olevassa kyselyssä kurssien nimien täytyy vastata 'Tietoverkot' tai "Graduseminaari" merkkijonoja.
+
+``` sql
+sqlite> SELECT * FROM Courses, Teachers WHERE Teachers.id = Courses.teacher_id AND Courses.name IN ('Tietoverkot', 'Graduseminaari');
++----+----------------+------------+----+-------+
+| id |      name      | teacher_id | id | name  |
++----+----------------+------------+----+-------+
+| 2  | Tietoverkot    | 1          | 1  | Kaila |
+| 3  | Graduseminaari | 1          | 1  | Kaila |
++----+----------------+------------+----+-------+
+sqlite> 
+```
+
+<br>
+
+<br>
+
 ![](images/clipboard-1152536311.png)
 
 Samaan tauluun viittaus yhdessä kyselyssä:
@@ -29,6 +164,6 @@ Liitostaululla voi yhdistää kaksi toisiinsa liittyvää tauluja id-numeroiden 
 
 <br>
 
-### JOIN 
+### JOIN
 
 JOIN komennolla saa kyselyssä liitettyä kaksi taulua yhteen

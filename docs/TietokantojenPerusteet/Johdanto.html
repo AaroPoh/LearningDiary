@@ -360,6 +360,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Monen taulun kyselyt</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../TietokantojenPerusteet/TehtavienRatkaisuja.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tehtävien Ratkaisuja</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../TietokantojenPerusteet/SQL_ja_R_kieli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">SQL ja R-kieli</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -398,6 +410,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#kyselyn-yleiskuva" id="toc-kyselyn-yleiskuva" class="nav-link" data-scroll-target="#kyselyn-yleiskuva"><span class="header-section-number">25.0.18</span> Kyselyn yleiskuva</a></li>
   <li><a href="#sqlite-käyttäminen" id="toc-sqlite-käyttäminen" class="nav-link" data-scroll-target="#sqlite-käyttäminen"><span class="header-section-number">25.0.19</span> SQLITE käyttäminen</a></li>
   <li><a href="#sarakkeiden-tietotyypit" id="toc-sarakkeiden-tietotyypit" class="nav-link" data-scroll-target="#sarakkeiden-tietotyypit"><span class="header-section-number">25.0.20</span> Sarakkeiden tietotyypit</a></li>
+  <li><a href="#kommentointi" id="toc-kommentointi" class="nav-link" data-scroll-target="#kommentointi"><span class="header-section-number">25.0.21</span> Kommentointi</a></li>
+  <li><a href="#case" id="toc-case" class="nav-link" data-scroll-target="#case"><span class="header-section-number">25.0.22</span> <strong>CASE</strong></a></li>
+  <li><a href="#kumulatiivisen-summan-laskeminen" id="toc-kumulatiivisen-summan-laskeminen" class="nav-link" data-scroll-target="#kumulatiivisen-summan-laskeminen"><span class="header-section-number">25.0.23</span> Kumulatiivisen summan laskeminen</a></li>
+  <li><a href="#sisäkkäiset-koosteet" id="toc-sisäkkäiset-koosteet" class="nav-link" data-scroll-target="#sisäkkäiset-koosteet"><span class="header-section-number">25.0.24</span> Sisäkkäiset koosteet</a></li>
+  <li><a href="#sijaluku" id="toc-sijaluku" class="nav-link" data-scroll-target="#sijaluku"><span class="header-section-number">25.0.25</span> Sijaluku</a></li>
+  <li><a href="#listojen-vertailu" id="toc-listojen-vertailu" class="nav-link" data-scroll-target="#listojen-vertailu"><span class="header-section-number">25.0.26</span> Listojen vertailu</a></li>
   </ul>
 </nav>
     </div>
@@ -554,31 +572,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="yhteenveto-aggregaattifunktiot" class="level3" data-number="25.0.11">
 <h3 data-number="25.0.11" class="anchored" data-anchor-id="yhteenveto-aggregaattifunktiot"><span class="header-section-number">25.0.11</span> Yhteenveto / aggregaattifunktiot</h3>
 <ul>
-<li><p><code>COUNT()</code>: rivien määrä</p></li>
+<li><p><code>COUNT()</code>: rivien määrä</p>
+<ul>
+<li><p>Jos funktion sisällä on tähti <code>*</code> , niin kysely laskee kaikki taulun rivit</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">id</span>  name     price</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">--  -------  -----</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>   retiisi  <span class="dv">7</span>    </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>   nauris   <span class="dv">4</span>    </span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>   lanttu   <span class="kw">NULL</span> </span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="dv">4</span>   selleri  <span class="dv">4</span>    </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">COUNT</span>(<span class="op">*</span>)  </span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">--------</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Jos sen sisällä on sarakkeen nimi, se laskee monessako sarakkeen rivissä on jokin arvo eli muu kuin NULL</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(price) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">COUNT</span>(price)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">------------</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Käyttämällä DISTINCT sanaa saadaan laskettua montako eri arvoa sarakkeessa on</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> price) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> price)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">---------------------</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul></li>
 <li><p><code>SUM()</code>: arvojen summa</p></li>
 <li><p><code>MIN()</code>: pienin arvo</p></li>
 <li><p><code>MAX()</code>: suurin arvo</p></li>
 <li><p><code>AVG()</code>: arvojen keskiarvo</p></li>
 </ul>
 <p><br></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> Products <span class="kw">WHERE</span> price <span class="op">=</span> <span class="dv">4</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> Products <span class="kw">WHERE</span> price <span class="op">=</span> <span class="dv">4</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>laskee Procusts taulukon rivien lukumäärän, joissa price on 4</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">MIN</span>(price), <span class="fu">MAX</span>(price) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">MIN</span>(price), <span class="fu">MAX</span>(price) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Hakee Products taulun minimi ja maksimihinnat</li>
 </ul>
 <p>DISTINCT komennolla saadaan laskettua montako eri arvoa tietyssä sarakkeessa on</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> price) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> price) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><br></p>
 </section>
 <section id="ifnull" class="level3" data-number="25.0.12">
 <h3 data-number="25.0.12" class="anchored" data-anchor-id="ifnull"><span class="header-section-number">25.0.12</span> IFNULL()</h3>
 <p>Muutetaan puuttuvat arvot nolliksi</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> IFNULL(<span class="fu">SUM</span>(price), <span class="dv">0</span>) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> IFNULL(<span class="fu">SUM</span>(price), <span class="dv">0</span>) <span class="kw">FROM</span> Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>IFNULL(annettava komento() , puuttuvan arvon korvaava arvo)</li>
+<li>IFNULL() ei kuulu SQL-standardiin, joten se ei toimi kaikissa tietokannoissa.</li>
+</ul>
+<!-- -->
+<ul>
+<li>COALESCE() tekee saman asian, toimii samalla tavalla ja sitä voi käyttää kaikissa tietokannoissa
+<ul>
+<li>COALESCE(x, 0) tarkoittaa samaa kuin IFNULL(x, 0)</li>
+</ul></li>
 </ul>
 <p><br></p>
 </section>
@@ -587,11 +636,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>komennolla jaetaan rivit ryhmiin annetun sarakkeen mukaan ja lasketaan aggrekaattifunktio jokaiselle ryhmälle erikseen</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> company, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> Employees <span class="kw">GROUP</span> <span class="kw">BY</span> company;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> company, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> Employees <span class="kw">GROUP</span> <span class="kw">BY</span> company;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>company   <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="co">--------  --------</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>Amazon    <span class="dv">2</span>       </span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>Facebook  <span class="dv">1</span>       </span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>Google    <span class="dv">3</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Jakaa Employees taulun ryhmittäin company sarakkeen mukaan ja laskee rivien lukumäärän ryhmittäin</li>
+<li>Jakaa Employees taulun ryhmittäin company sarakkeen arvon mukaan. Sitten laskee jokaisen ryhmän rivien määrän. ja tulostaululle tulostuu ryhmien rivien lukumäärät omille riveilleen. Käytännössä ryhmittely siis menee näin:</li>
 </ul>
+<p><img src="images/clipboard-3829790333.png" class="img-fluid"></p>
 <p><br></p>
+<p>Yleensä ryhmittelyn perusteena on yksi sarake. Jos sarakkeita on useampi, niin jokainen ryhmä muodostuu riveistä, joilla on sama arvoyhdistelmä. Esim.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> company, salary, <span class="fu">COUNT</span>(<span class="op">*</span>) </span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Employees <span class="kw">GROUP</span> <span class="kw">BY</span> company, salary;</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>company   salary  <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="co">--------  ------  --------</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>Amazon    <span class="dv">5000</span>    <span class="dv">1</span>       </span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>Amazon    <span class="dv">8000</span>    <span class="dv">1</span>       </span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>Facebook  <span class="dv">5000</span>    <span class="dv">1</span>       </span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>Google    <span class="dv">7500</span>    <span class="dv">1</span>       </span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>Google    <span class="dv">8000</span>    <span class="dv">1</span>       </span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>Google    <span class="dv">9500</span>    <span class="dv">1</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Ryhmittely jakaa jokaisen rivin eri ryhmiin, koska jokaisella eri arvoyhdistelmä</li>
+</ul>
+<p>Jos muutetaan taulun tietoja siten, että kahdella rivillä on sama arvoyhdistelmä eli sama palkka ja työpaikka, niin ryhmittely muuttuu:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- muutetaan Annan ja Liisan palkat samoiksi</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">UPDATE</span> Employees <span class="kw">SET</span> salary <span class="op">=</span> <span class="dv">8000</span> <span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">2</span>;</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> Employees;</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+----------+--------+</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>| <span class="kw">id</span> |   name   | company  | salary |</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+----------+--------+</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>  | Anna     | Google   | <span class="dv">8000</span>   |</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>  | Liisa    | Google   | <span class="dv">8000</span>   |</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>  | Kaaleppi | Amazon   | <span class="dv">5000</span>   |</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>  | Uolevi   | Amazon   | <span class="dv">8000</span>   |</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>  | Maija    | Google   | <span class="dv">9500</span>   |</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>| <span class="dv">6</span>  | Vihtori  | Facebook | <span class="dv">5000</span>   |</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+----------+--------+</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="co">--Ryhmitellään uudestaan</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="co">-- Huomataan, että ryhmittely muuttui siten, että Anna ja Liisa ovat nyt samassa ryhmässä</span></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> company, salary, <span class="fu">COUNT</span>(<span class="op">*</span>) </span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Employees <span class="kw">GROUP</span> <span class="kw">BY</span> company, salary;</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+--------+----------+</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>| company  | salary | <span class="fu">COUNT</span>(<span class="op">*</span>) |</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+--------+----------+</span></span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>| Amazon   | <span class="dv">5000</span>   | <span class="dv">1</span>        |</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>| Amazon   | <span class="dv">8000</span>   | <span class="dv">1</span>        |</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>| Facebook | <span class="dv">5000</span>   | <span class="dv">1</span>        |</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>| Google   | <span class="dv">8000</span>   | <span class="dv">2</span>        |</span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>| Google   | <span class="dv">9500</span>   | <span class="dv">1</span>        |</span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+--------+----------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br><br><br></p>
 </section>
 <section id="having" class="level3" data-number="25.0.14">
 <h3 data-number="25.0.14" class="anchored" data-anchor-id="having"><span class="header-section-number">25.0.14</span> HAVING</h3>
@@ -599,27 +700,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Rajaa tuloksia GROUP BY ryhmittelyn jälkeen</li>
 </ul>
 <p>Esimerkiksi seuraava kysely hakee yritykset, joissa on ainakin kaksi työntekijää:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  company, <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  Employees</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  company</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>company  <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">-------  --------</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>Amazon   <span class="dv">2</span>       </span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>Google   <span class="dv">3</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  company, <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  Employees</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  company</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>company  <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co">-------  --------</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>Amazon   <span class="dv">2</span>       </span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>Google   <span class="dv">3</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Voimme myös käyttää koostefunktiota vain&nbsp;<code>HAVING</code>-osassa:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  company</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  Employees</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  company</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  company</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  Employees</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  company</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre><code>company
 -------
 Amazon    
@@ -629,12 +730,12 @@ Google    </code></pre>
 <section id="in" class="level3" data-number="25.0.15">
 <h3 data-number="25.0.15" class="anchored" data-anchor-id="in"><span class="header-section-number">25.0.15</span> IN</h3>
 <p>Lauseke&nbsp;<code>x IN (...)</code>&nbsp;on tosi, jos&nbsp;<code>x</code>&nbsp;on jokin annetuista arvoista. Esimerkiksi kysely</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUM</span>(price)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  Products</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  name <span class="kw">IN</span> (<span class="st">'lanttu'</span>, <span class="st">'nauris'</span>, <span class="st">'selleri'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUM</span>(price)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  Products</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  name <span class="kw">IN</span> (<span class="st">'lanttu'</span>, <span class="st">'nauris'</span>, <span class="st">'selleri'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>hakee lantun, nauriin ja sellerin yhteishinnan.</p>
 <ul>
 <li>Eli IN operaattorilla saa haettua tietyn asian sisältävät kohteet.</li>
@@ -648,7 +749,7 @@ Google    </code></pre>
 <li><p>Merkki: _ tarkoittaa mitä tahansa yksittäistä merkkiä</p></li>
 <li><p>Merkki: % tarkoittaa mitä tahansa määrää mitä tahansa merkkejä.</p></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> Products <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="st">'%aa%'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> Products <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="st">'%aa%'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Kysely hakee Products taulusta kohteet sarakkeesta name, jotka sisältävät merkkijonon ‘aa’.</p>
 <p><br></p>
 </section>
@@ -676,6 +777,68 @@ Google    </code></pre>
 <p>SQL-kyselyn yleiskuva on seuraava:</p>
 <p>SELECT -&gt; FROM -&gt; WHERE -&gt; GROUP BY -&gt; HAVING -&gt; ORDER BY -&gt; LIMIT</p>
 <p>Kyselystä riippuu, mitkä näistä osista siinä esiintyvät. Tämä on kuitenkin aina järjestys, jossa kyselyn osat sijaitsevat toisiinsa nähden.</p>
+<p><br></p>
+<p>Kysely, jossa on kaikki vaiheet mukana:</p>
+<p>Taulu Tasks:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">id</span>  project_id  priority</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="co">--  ----------  --------</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>   <span class="dv">1</span>           <span class="dv">3</span>       </span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>   <span class="dv">1</span>           <span class="dv">4</span>       </span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>   <span class="dv">1</span>           <span class="dv">4</span>       </span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="dv">4</span>   <span class="dv">2</span>           <span class="dv">1</span>       </span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="dv">5</span>   <span class="dv">2</span>           <span class="dv">5</span>       </span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="dv">6</span>   <span class="dv">3</span>           <span class="dv">2</span>       </span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="dv">7</span>   <span class="dv">3</span>           <span class="dv">4</span>       </span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="dv">8</span>   <span class="dv">3</span>           <span class="dv">5</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Selvitetään monellako projektilla on vähintään kaksi prioriteetiltaan 3 tai sen ylittävää tehtävää. Rajataan tulokset alle 5:n riviin ja järjestetään ne nousevaan järjestykseen projektin mukaan.</p>
+<p>Totetutetaan kyselyllä:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  project_id, <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  Tasks</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  priority <span class="op">&gt;=</span> <span class="dv">3</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  project_id</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>  project_id</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span></span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>  <span class="dv">5</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Kyselyn tulos on tässä:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>project_id  <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co">----------  --------</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>           <span class="dv">3</span>       </span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>           <span class="dv">2</span>   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Katsotaan vaiheittain, miten kysely toimii. Kyselyn lähtökohtana ovat kaikki taulussa&nbsp;<code>Tasks</code>&nbsp;olevat rivit. Ehto&nbsp;<code>WHERE priority &gt;= 3</code>valitsee käsittelyyn kriittiset eli prioriteetiltaan vähintään 3 olevat tehtävät:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">id</span>  project_id  priority</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="co">--  ----------  --------</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>   <span class="dv">1</span>           <span class="dv">3</span>       </span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>   <span class="dv">1</span>           <span class="dv">4</span>       </span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>   <span class="dv">1</span>           <span class="dv">4</span>       </span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="dv">5</span>   <span class="dv">2</span>           <span class="dv">5</span>       </span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="dv">7</span>   <span class="dv">3</span>           <span class="dv">4</span>       </span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="dv">8</span>   <span class="dv">3</span>           <span class="dv">5</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Kyselyn ryhmittely&nbsp;<code>GROUP BY project_id</code>&nbsp;jakaa rivit ryhmiin näin:</p>
+<p><strong>Ryhmä 1:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">id</span>  project_id  priority</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="co">--  ----------  --------</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>   <span class="dv">1</span>           <span class="dv">3</span>       </span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>   <span class="dv">1</span>           <span class="dv">4</span>       </span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>   <span class="dv">1</span>           <span class="dv">4</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Ryhmä 2:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">id</span>  project_id  priority</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="co">--  ----------  --------</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="dv">5</span>   <span class="dv">2</span>           <span class="dv">5</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Ryhmä 3:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">id</span>  project_id  priority</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co">--  ----------  --------</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="dv">7</span>   <span class="dv">3</span>           <span class="dv">4</span>       </span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="dv">8</span>   <span class="dv">3</span>           <span class="dv">5</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Osa&nbsp;<code>HAVING COUNT(*) &gt;= 2</code>&nbsp;valitsee tulostauluun ryhmät, joissa on ainakin kaksi riviä. Tässä tapauksessa valitaan ryhmät 1 ja 3.</p>
+<p>Tulostaulussa on joka ryhmästä sarake&nbsp;<code>project_id</code>&nbsp;sekä funktion&nbsp;<code>COUNT(*)</code>&nbsp;antama tulos eli ryhmän rivien määrä. Tässä tapauksessa projektissa 1 on kolme tärkeää tehtävää ja projektissa 3 on kaksi tärkeää tehtävää.</p>
+<p>Osa&nbsp;<code>ORDER BY project_id</code>&nbsp;järjestää tulostaulun rivit projektin id-numeron mukaan. Tässä tapauksessa projektit ovat 1 ja 3. Osa&nbsp;<code>LIMIT 5</code>&nbsp;ei vaikuta tässä tapauksessa, koska tulostaulussa on muutenkin alle 5 riviä.</p>
 <p><br></p>
 </section>
 <section id="sqlite-käyttäminen" class="level3" data-number="25.0.19">
@@ -711,6 +874,10 @@ Google    </code></pre>
 <li><p>.tables</p>
 <ul>
 <li>näyttää kaikki tietokannan taulut</li>
+</ul></li>
+<li><p>.schema</p>
+<ul>
+<li>näyttää, miten tietokannan taulut on rakennettu. Näyttää siis CREATE TABLE lauseen eli sisältää sen mitä sarakkeita sisältää ja mitkä tietotyypit niissä on.</li>
 </ul></li>
 </ul>
 <p><br></p>
@@ -749,6 +916,270 @@ Google    </code></pre>
 </ul></li>
 </ul>
 <p><br></p>
+</section>
+<section id="kommentointi" class="level3" data-number="25.0.21">
+<h3 data-number="25.0.21" class="anchored" data-anchor-id="kommentointi"><span class="header-section-number">25.0.21</span> Kommentointi</h3>
+<ul>
+<li>Merkintä&nbsp;<code>--</code>&nbsp;aloittaa rivin loppuun päättyvän kommentin:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> Products (</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span> <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  name TEXT,</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  price <span class="dt">INTEGER</span> <span class="co">-- price in euros</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Toinen tapa on aloittaa kommentti&nbsp;<code>/*</code>&nbsp;ja lopettaa&nbsp;<code>*/</code>:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> Products (</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span> <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  name TEXT,</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  price <span class="dt">INTEGER</span> <span class="co">/* price in euros */</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+</section>
+<section id="case" class="level3" data-number="25.0.22">
+<h3 data-number="25.0.22" class="anchored" data-anchor-id="case"><span class="header-section-number">25.0.22</span> <strong>CASE</strong></h3>
+<ul>
+<li>Mahdollistaa ehtolausekkeen tekeimisen. Siinä voi olla useampi WHEN osa sekä ELSE osa. Esimerkiksi:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  name,</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">CASE</span> <span class="cf">WHEN</span> price <span class="op">&gt;</span> <span class="dv">5</span> <span class="cf">THEN</span> <span class="st">'kallis'</span> <span class="cf">ELSE</span> <span class="st">'halpa'</span> <span class="cf">END</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  Products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tulostaa kunkin tuotteen nimen sekä merkkijonon kallis tai halpa. Kun hinta on yli viisi merkkijono on kallis. Kun se on sen alle merkkijonoksi tulostuu halpa.</p>
+<p><br></p>
+</section>
+<section id="kumulatiivisen-summan-laskeminen" class="level3" data-number="25.0.23">
+<h3 data-number="25.0.23" class="anchored" data-anchor-id="kumulatiivisen-summan-laskeminen"><span class="header-section-number">25.0.23</span> Kumulatiivisen summan laskeminen</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co">--Tarkastellaan taulua Products </span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> Products;</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+-------+</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>| <span class="kw">id</span> |   name   | price |</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+-------+</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>  | retiisi  | <span class="dv">7</span>     |</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>  | porkkana | <span class="dv">5</span>     |</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>  | nauris   | <span class="dv">4</span>     |</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>  | lanttu   | <span class="dv">8</span>     |</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>  | selleri  | <span class="dv">4</span>     |</span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+-------+</span></span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a><span class="co">-- Lasketaan kumulatiivinen summa taulun Products hinnoille </span></span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> A.name, <span class="fu">SUM</span>(B.price) <span class="kw">FROM</span> Products A, Products B </span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> B.<span class="kw">id</span> <span class="op">&lt;=</span> A.<span class="kw">id</span> <span class="kw">GROUP</span> <span class="kw">BY</span> A.<span class="kw">id</span>;</span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+--------------+</span></span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a>|   name   | <span class="fu">SUM</span>(B.price) |</span>
+<span id="cb45-20"><a href="#cb45-20" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+--------------+</span></span>
+<span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a>| retiisi  | <span class="dv">7</span>            |</span>
+<span id="cb45-22"><a href="#cb45-22" aria-hidden="true" tabindex="-1"></a>| porkkana | <span class="dv">12</span>           |</span>
+<span id="cb45-23"><a href="#cb45-23" aria-hidden="true" tabindex="-1"></a>| nauris   | <span class="dv">16</span>           |</span>
+<span id="cb45-24"><a href="#cb45-24" aria-hidden="true" tabindex="-1"></a>| lanttu   | <span class="dv">24</span>           |</span>
+<span id="cb45-25"><a href="#cb45-25" aria-hidden="true" tabindex="-1"></a>| selleri  | <span class="dv">28</span>           |</span>
+<span id="cb45-26"><a href="#cb45-26" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+--------------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Ideana on, että tehdään kahden taulun kysely, jossa lasketaan summa taulun B arvoista ja määritetään, että taulun B id:n tulee olla aina yhtä suuri tai pienempi kuin taulun A id. Sitten ryhmitellään kysely taulun A id:n mukaan. Tällöin jokaiselle tulostuvalle riville B.taulun summaan tulee vain kyseisen rivin id:tä vastaavat ja sitä pienemmän id:n hinnat.</li>
+</ul>
+<p><br></p>
+</section>
+<section id="sisäkkäiset-koosteet" class="level3" data-number="25.0.24">
+<h3 data-number="25.0.24" class="anchored" data-anchor-id="sisäkkäiset-koosteet"><span class="header-section-number">25.0.24</span> Sisäkkäiset koosteet</h3>
+<ul>
+<li><p>*1: Etsitään maksimimäärä elokuvia, jotka on julkaistu yhden vuoden aikana. Tätä ei pysty tekemään laittamalla sisäkkäin MAX ja COUNT funktioita tähän tyyliin –&gt; MAX(COUNT(*)), koska molemmat ovat koostefunktioita eli niistä tulee vastauksena vain yksittäinen numero.</p></li>
+<li><p>*2: Täytyy siis tehdä siten, että elokuvat ryhmitellään GROUP BY operaattorilla vuosien mukaan ja haetaan jokaisesta ryhmästä julkaistujen elokuvien määrä COUNT() funktiolla.</p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Tarkastellaan taulua Movies </span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> Movies;</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+-----------+--------------+</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>| <span class="kw">id</span> |   name    | release_year |</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+-----------+--------------+</span></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>  | Lumikki   | <span class="dv">1937</span>         |</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>  | Fantasia  | <span class="dv">1940</span>         |</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>  | Pinocchio | <span class="dv">1940</span>         |</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>  | Dumbo     | <span class="dv">1941</span>         |</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>  | Bambi     | <span class="dv">1942</span>         |</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+-----------+--------------+</span></span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="co">-- *1 &amp; *2 </span></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> MOvies <span class="kw">GROUP</span> <span class="kw">BY</span> release_year;</span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+</span></span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>| <span class="fu">COUNT</span>(<span class="op">*</span>) |</span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+</span></span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>        |</span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>        |</span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>        |</span>
+<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>        |</span>
+<span id="cb46-25"><a href="#cb46-25" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----------+</span></span>
+<span id="cb46-26"><a href="#cb46-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-27"><a href="#cb46-27" aria-hidden="true" tabindex="-1"></a><span class="co">-- *3 </span></span>
+<span id="cb46-28"><a href="#cb46-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-29"><a href="#cb46-29" aria-hidden="true" tabindex="-1"></a><span class="co">-- *4 </span></span>
+<span id="cb46-30"><a href="#cb46-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-31"><a href="#cb46-31" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="fu">MAX</span>(year_count) </span>
+<span id="cb46-32"><a href="#cb46-32" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> year_count <span class="kw">FROM</span> Movies <span class="kw">GROUP</span> <span class="kw">BY</span> release_year);</span>
+<span id="cb46-33"><a href="#cb46-33" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-----------------+</span></span>
+<span id="cb46-34"><a href="#cb46-34" aria-hidden="true" tabindex="-1"></a>| <span class="fu">MAX</span>(year_count) |</span>
+<span id="cb46-35"><a href="#cb46-35" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-----------------+</span></span>
+<span id="cb46-36"><a href="#cb46-36" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>               |</span>
+<span id="cb46-37"><a href="#cb46-37" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-----------------+</span></span>
+<span id="cb46-38"><a href="#cb46-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-39"><a href="#cb46-39" aria-hidden="true" tabindex="-1"></a><span class="co">-- *5 </span></span>
+<span id="cb46-40"><a href="#cb46-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-41"><a href="#cb46-41" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> release_year, <span class="fu">MAX</span>(year_count) </span>
+<span id="cb46-42"><a href="#cb46-42" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ( <span class="kw">SELECT</span> release_year, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> year_count </span>
+<span id="cb46-43"><a href="#cb46-43" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Movies <span class="kw">GROUP</span> <span class="kw">BY</span> release_year);</span>
+<span id="cb46-44"><a href="#cb46-44" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">--------------+-----------------+</span></span>
+<span id="cb46-45"><a href="#cb46-45" aria-hidden="true" tabindex="-1"></a>| release_year | <span class="fu">MAX</span>(year_count) |</span>
+<span id="cb46-46"><a href="#cb46-46" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">--------------+-----------------+</span></span>
+<span id="cb46-47"><a href="#cb46-47" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1940</span>         | <span class="dv">2</span>               |</span>
+<span id="cb46-48"><a href="#cb46-48" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">--------------+-----------------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><p>*3: Nyt elokuvat ovat ryhmiteltynä vuoden mukaan ja laskettuna montako elokuvaa sen aikana julkaistiin.</p></li>
+<li><p>*4: Nyt täytyy tehdä kysely, jossa haetaan MAX() funktiolla suurin vuodessa julkaistujen elokuvien lukumäärä. Syötetään edellinen kysely alikyselynä FROM osioon, jolloin MAX() funktio käyttää sitä aineistonaan.</p></li>
+<li><p>*5: saatiin 2 vastaukseksi. Kyselyä voidaan vielä parantaa lisäämällä release_year sekä pää- että alikyselyyn, jollon vastaus antaa lukumäärän lisäksi myös vuoden, jolloin julkaistiin eniten elokuvia.</p></li>
+</ul>
+<p><br> <br></p>
+</section>
+<section id="sijaluku" class="level3" data-number="25.0.25">
+<h3 data-number="25.0.25" class="anchored" data-anchor-id="sijaluku"><span class="header-section-number">25.0.25</span> Sijaluku</h3>
+<p>Sijaluvulla tarkoitetaan järjestyslukua eli esimerkiksi, jos taulussa on tulokset pelin pisteistä ja halutaan numeroida pisteitä saaneet parhaasta huonoimpaan annetaan jokaiselle sijaluku. Se voidaan tehdä ikkunafunktiolla tai perinteisellä tyylillä.</p>
+<p><strong>Perinteinen tyyli:</strong></p>
+<ul>
+<li><p>Haetaan lukumäärä riveistä, joilla pisteet ovat paremmat ja lisätään lukumäärään 1. Tällöin saadaan oikea sija.</p>
+<ul>
+<li>SELECT (SELECT COUNT(*) FROM Results WHERE score &gt; R.score) + 1 AS place, R.name, R.score FROM Results R ORDER BY score DESC, name;</li>
+</ul></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Tarkastellaan taulua Results </span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> Results;</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+-------+</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>| <span class="kw">id</span> |   name   | score |</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+-------+</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>  | Aapeli   | <span class="dv">45</span>    |</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>  | Kaaleppi | <span class="dv">115</span>   |</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>  | Liisa    | <span class="dv">120</span>   |</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>  | Maija    | <span class="dv">80</span>    |</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>  | Uolevi   | <span class="dv">120</span>   |</span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+----------+-------+</span></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> Results <span class="kw">WHERE</span> score <span class="op">&gt;</span> R.score) <span class="op">+</span> <span class="dv">1</span> <span class="kw">AS</span> place, R.name, R.score </span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Results R <span class="kw">ORDER</span> <span class="kw">BY</span> score <span class="kw">DESC</span>, name;</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>| place |   name   | score |</span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>     | Liisa    | <span class="dv">120</span>   |</span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>     | Uolevi   | <span class="dv">120</span>   |</span>
+<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>     | Kaaleppi | <span class="dv">115</span>   |</span>
+<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>     | Maija    | <span class="dv">80</span>    |</span>
+<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>     | Aapeli   | <span class="dv">45</span>    |</span>
+<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<ul>
+<li><p>Jos halutaan, että samat pisteet saaneille annetaan eri sijaluku ja heidät asetetaan aakkosjärjestykseen voidaan tehdä se tarkentamalla alikyselyä</p>
+<pre><code>OR
+    (score = R.score AND name &lt; R.name)</code></pre></li>
+</ul>
+<p><br></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Tällöin koko kysely näyttää seuraavalta </span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) </span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Results <span class="kw">WHERE</span> score <span class="op">&gt;</span> R.score <span class="kw">OR</span> (score <span class="op">=</span> R.score <span class="kw">AND</span> name <span class="op">&lt;</span>R.name)) <span class="op">+</span> <span class="dv">1</span> <span class="kw">AS</span> place, R.name, R.score </span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Results R <span class="kw">ORDER</span> <span class="kw">BY</span> score <span class="kw">DESC</span>, name;</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>| place |   name   | score |</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>     | Liisa    | <span class="dv">120</span>   |</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>     | Uolevi   | <span class="dv">120</span>   |</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>     | Kaaleppi | <span class="dv">115</span>   |</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>     | Maija    | <span class="dv">80</span>    |</span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>     | Aapeli   | <span class="dv">45</span>    |</span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<p><strong>Ikkunafunktio</strong></p>
+<p>Sijanumero voidaan hakea myös käyttämällä ikkunafunktiota SELECT osiossa.</p>
+<ul>
+<li>RANK() OVER (ORDER BY score DESC) AS place</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="fu">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> score <span class="kw">DESC</span>) <span class="kw">AS</span> place, name, score </span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Results <span class="kw">ORDER</span> <span class="kw">BY</span> place, name;</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>| place |   name   | score |</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>     | Liisa    | <span class="dv">120</span>   |</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>     | Uolevi   | <span class="dv">120</span>   |</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>     | Kaaleppi | <span class="dv">115</span>   |</span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>     | Maija    | <span class="dv">80</span>    |</span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>     | Aapeli   | <span class="dv">45</span>    |</span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<p>Jos halutaan jälleen eri sijanumerot kaikille lisätään ikkunafunktioon sarake name</p>
+<ul>
+<li>RANK() OVER (ORDER BY score DESC, name) AS place</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="fu">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> score <span class="kw">DESC</span>,name) <span class="kw">AS</span> place, name, score </span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> Results <span class="kw">ORDER</span> <span class="kw">BY</span> place, name;</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>| place |   name   | score |</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>     | Liisa    | <span class="dv">120</span>   |</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>     | Uolevi   | <span class="dv">120</span>   |</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>     | Kaaleppi | <span class="dv">115</span>   |</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>     | Maija    | <span class="dv">80</span>    |</span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>     | Aapeli   | <span class="dv">45</span>    |</span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">-------+----------+-------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br><br> <br></p>
+</section>
+<section id="listojen-vertailu" class="level3" data-number="25.0.26">
+<h3 data-number="25.0.26" class="anchored" data-anchor-id="listojen-vertailu"><span class="header-section-number">25.0.26</span> Listojen vertailu</h3>
+<p>Verrataan kolmea listaa</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>sqlite<span class="op">&gt;</span> <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> Lists;</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+---------+-------+</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>| <span class="kw">id</span> | list_id | <span class="fu">value</span> |</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+---------+-------+</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>| <span class="dv">1</span>  | <span class="dv">1</span>       | <span class="dv">2</span>     |</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>| <span class="dv">2</span>  | <span class="dv">1</span>       | <span class="dv">4</span>     |</span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>| <span class="dv">3</span>  | <span class="dv">1</span>       | <span class="dv">5</span>     |</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>| <span class="dv">4</span>  | <span class="dv">2</span>       | <span class="dv">3</span>     |</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>| <span class="dv">5</span>  | <span class="dv">2</span>       | <span class="dv">5</span>     |</span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>| <span class="dv">6</span>  | <span class="dv">3</span>       | <span class="dv">2</span>     |</span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>| <span class="dv">7</span>  | <span class="dv">3</span>       | <span class="dv">4</span>     |</span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>| <span class="dv">8</span>  | <span class="dv">3</span>       | <span class="dv">5</span>     |</span>
+<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a><span class="op">+</span><span class="co">----+---------+-------+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><p>Lista 1 sisältää arvot: 2,4 ja 5</p></li>
+<li><p>Lista 2 sisältää arvot 3 ja 5</p></li>
+<li><p>Lista 3 sisältää arvot 2, 4 ja 5</p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- kysely laskee jokaiselle listaparille montako yhteistä lukua niillä on </span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  A.list_id, B.list_id, <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>  Lists A, Lists B</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  A.<span class="fu">value</span> <span class="op">=</span> B.<span class="fu">value</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span></span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>  A.list_id, B.list_id;</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>list_id  list_id  <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a><span class="co">-------  -------  --------</span></span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>        <span class="dv">1</span>        <span class="dv">3</span>       </span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>        <span class="dv">2</span>        <span class="dv">1</span>       </span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>        <span class="dv">3</span>        <span class="dv">3</span>       </span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>        <span class="dv">1</span>        <span class="dv">1</span>       </span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>        <span class="dv">2</span>        <span class="dv">2</span>       </span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>        <span class="dv">3</span>        <span class="dv">1</span>       </span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>        <span class="dv">1</span>        <span class="dv">3</span>       </span>
+<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>        <span class="dv">2</span>        <span class="dv">1</span>       </span>
+<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span>        <span class="dv">3</span>        <span class="dv">3</span>       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Esim. nähdään, että listoilla 1 ja 2 on 1 yhteinen luku ja listoilla 1, ja 3 on kolme yhteistä lukua.</li>
+</ul>
 <p>Kaikki sivun tiedot ovat peräsin Antti Laaksosen kurssimateriaaleista 2026.</p>
 
 
