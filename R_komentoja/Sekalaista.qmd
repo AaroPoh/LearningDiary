@@ -100,3 +100,9 @@ mean(aineisto)
   - tarkoittaa, että x:n tulee olla suurempi kuin 1 ja pienempi kuin 5
 
     - molempien täytyy toteutua, jotta ehto toteutuu
+
+<br> <br> <br>
+
+## Usean rivin kommentointi kerralla R-studiossa 
+
+- Onnistuu näppäinyhdistelmällä: Cmd + Shift + C

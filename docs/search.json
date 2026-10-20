@@ -1609,5 +1609,16 @@
     "crumbs": [
       "References"
     ]
+  },
+  {
+    "objectID": "R_komentoja/Sekalaista.html#usean-rivin-kommentointi-kerralla-r-studiossa",
+    "href": "R_komentoja/Sekalaista.html#usean-rivin-kommentointi-kerralla-r-studiossa",
+    "title": "19  Sekalaista",
+    "section": "19.4 Usean rivin kommentointi kerralla R-studiossa",
+    "text": "19.4 Usean rivin kommentointi kerralla R-studiossa\n\nOnnistuu näppäinyhdistelmällä: Cmd + Shift + C",
+    "crumbs": [
+      "R-komentoja",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Sekalaista</span>"
+    ]
   }
 ]
