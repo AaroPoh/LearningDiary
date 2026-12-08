@@ -103,6 +103,6 @@ mean(aineisto)
 
 <br> <br> <br>
 
-## Usean rivin kommentointi kerralla R-studiossa 
+## Usean rivin kommentointi kerralla R-studiossa
 
 - Onnistuu näppäinyhdistelmällä: Cmd + Shift + C

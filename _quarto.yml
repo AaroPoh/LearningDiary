@@ -46,6 +46,9 @@ book:
         - TietokantojenPerusteet/MonenTaulunKyselyt.qmd
         - TietokantojenPerusteet/TehtavienRatkaisuja.qmd
         - TietokantojenPerusteet/SQL_ja_R_kieli.qmd
+    - part: HaastatteluJaKysely/HaastatteluJaKysely.qmd
+      chapters: 
+        - HaastatteluJaKysely/HaastisMuistiinpanot.qmd
     - references.qmd
 
       

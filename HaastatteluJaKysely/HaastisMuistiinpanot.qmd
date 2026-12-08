@@ -1,0 +1,284 @@
+---
+title: "Haastattelu- ja kyselytutkimus muistiinpanot"
+format: html
+---
+
+## Tietosuoja
+
+### Henkilötiedot
+
+Suorat henkilötiedot
+
+- ne tiedot joiden kautta voidaan suoraan tunnistaa henkilö
+
+-  Nimi, osoite yms.
+
+Epäsuorat henkilötiedot
+
+- Ikä, sukupuoli, ammatti
+
+- Näiden avulla henkilö mahdollisesti tunnistettavissa, jos yhdistetään muuhun tietoon
+
+Sensitiiviset henkilötiedot
+
+- Terveystiedot, poliittinen / uskonnollinen vakaumus
+
+- Anonymisointi / pseudonymisointi
+
+  - anonymisointi
+
+    - aineisto käsitelty niin ettei edes teoriassa ole mahdollista palauttaa ja yhdistää henkilötietoja aineistoon
+
+  - pseudinymisointi
+
+    - korvataan henkilötiedot koodeilla. Teoriassa olisi vielä mahdollista palauttaa yhteys henkilötietoihin.
+
+GDPR
+
+- lman erillista sopimusta ei saa viedä henkilötietoja EU:n ulkopuolelle –\> tarkoittaa ettei voida käyttää pilvipalveluja
+
+Henkilötietojen käsittelyn oikeusperusta
+
+- yleistä etua koskeva tehtävä ja tieteellinen tutkimus
+
+## Tutkimussuunnitelma 
+
+Rakenne
+
+- Tieteellinen tausta ja merkitys
+
+  - mitä tiedetään, mitä pitäisi tutkia
+
+- Vaikuttavuus
+
+  - tieteellisesti ja yhteiskunnallisesti
+
+- Toteutus
+
+  - mitä ja miten tehdään, kuka tekee, mikä on aikataulu
+
+- Budjetti
+
+  - mitä kaikki maksaa, palkkakulut, tutkimuskulut, miten rahoitetaan?
+
+## Tutkimuksen suunnittelu 
+
+Riskien hallinta
+
+- esim. jos tehtäisiin poliittisesti tai turvallisuudeltaan epävakaassa paikassa (esim. Ukraina) niin täytyy tehdä suunnitelma riskien hallinnasta.
+
+Rahoitus
+
+Aineistonhallinnan suunnittelu
+
+- Missä tietoa säilytetään ja analysoidaan. Kuka siihen pääsee käsiksi ja miten.
+
+Tietosuojailmoitus
+
+- Henkilötietojen käsittely täytyy käydä läpi
+
+Eettinen ennakkoarviointi
+
+- nykyään lähes kaikki julkaisijat suomessa vaativat eettisen ennakkoarvioinnin
+
+Lupa-asiat
+
+- täytyy saada lupa tutkimukselle, jos sellainen vaaditaan
+
+Tutkimussopimukset
+
+- Jos tehdään yhteistyötä eri instituutioiden välillä
+
+Viestintä tutkimuksesta
+
+- Miten rekrytään koehenkilöitä, viestitään tutkimuksesta ja mainostetaan sen tuloksia
+
+Eettinen ennakkoarvio, lupa-asiat, tutkimussopimukset yms. täytyy hoitaa ennen aineiston keruun aloittamista. Ei voida tehdä jälkikäteen.
+
+Rahoitushakemuksen läpi menossa saattaa usein mennä pitkään esim. puoli vuotta.
+
+## Tulevaisuusnäkemysten ja opiskelun imun yhteydet – Tutkimussuunnitelma 
+
+Tieteellinen tausta ja merkitys
+
+- mitä tiedetään, mitä pitäisi tutkia
+
+Tutkimuksen tarkoituksena on selvittää millaisia opiskelun imun kokemuksia opiskelijat ovat kokeneet tehdessään tiimityötä ja millaisia tulevaisuusnäkemyksiä heillä on työelämästä valmistumisen jälkeen. Opiskelun imun käsitettä on tutkimuskirjallisuudessa käytetty kuvaamaan useaa eri ilmiötä ja tarkennuksena tässä tutkimuksessa käsittelemme opiskelun imua työn imun kaltaisena tilana, jossa opiskelija kokee tarmokkuutta, omistautumista ja uppoutuneisuutta opiskellessaan (Wong & Liem, 2022). Opiskelun imun on todettu olevan yhteydessä korkeampaan akateemiseen menestykseen, elämään tyytyväisyyteen sekä vähäisempään uupumusoireiluun ja pahoinvointiin (Upadyaya & Salmela-Aro, 2013). Siksi on kiinnostavaa kokevatko soveltavan psykologian opiskelijat opiskelun imua sekä onko heillä minkälaisia tulevaisuuden odotuksia työelämästä.
+
+Vaikuttavuus
+
+Opiskelijoiden hyvinvointi on kiinnostava ja ajankohtainen kysymys suomalaisessa yhteiskunnassa. Työelämä on suuressa myllerryksessä suurten ikäluokkien siirtyessä eläkkeelle ja tekoälyn vallatessa työtehtäviä. Nyt nuoret opiskelijat tulevat siirtymään työelämään muutaman vuoden päästä ja on kiinnostavaa millaisena he kokevat opiskelun tässä maailmantilanteessa ja mitä ajattelevat tulevaisuudesta. Nimenomaan Suomessa soveltavaa psykologiaa opiskelevien imukokemuksia ja tulevaisuuden näkemyksiä käsittelevää tutkimusta ei ole aikaisemmin julkaistu, joten tutkimus vastaa spesifiin kysymykseen, johon ei ole aiemmin vastattu.
+
+Toteutus
+
+- mitä ja miten tehdään, kuka tekee, mikä on aikataulu
+
+Tutkimus suoritetaan osana kurssia SPK-3002 Haastattelu- ja kyselytutkimus ja se toteutetaan haastattelututkimuksena Helsingin yliopiston tiloissa. Tutkijoina toimii 4 soveltavan psykologian 2. vuosikurssin opiskelijaa ja tutkimuskohteena on ryhmä 1. vuosikurssin opiskelijoita. Tutkimuskohteiden niin salliessa haastattelu nauhoitetaan äänitallenteena puhelimella, josta se siirretään usb-kaapelia pitkin tietokoneelle ja yliopiston P-kovalevylle talteen. Sen jälkeen suoritetaan aineiston litterointi, jonka jälkeen raakamateriaali tuhotaan. Litteroidusta aineistosta siistitään henkilötiedot pois.
+
+Siistitylle aineistolle suoritetaan aineistoanalyysi. Aineisto koodataan eri luokkiin ja tehdään aineiston sisäistä vertailua,  teemoittelua ja laadullinen sisällönanalyysi. Koodauksen tekotapaa ei ole vielä päätetty. Se tehdään joko käsityönä tai käyttäen apuvälineitä, kuten ATLAS.ti ta Nvivo.
+
+Analyysin tulokset raportoidaan kurssityönä tehtävässä tutkimusraportissa, jota ei julkaista mihinkään.
+
+Budjetti
+
+Tutkimuksesta ei aiheudu ylimääräisiä kustannuksia. Tutkimuksen suorittavat 2. vuosikurssin soveltavan psykologian opiskelijat osana kurssisuoritusta. Tutkimuskohteena on 1. vuosikurssin soveltavan psykologian opiskelijoita, joille ei makseta erillistä korvausta osallistumisesta.
+
+## Luento 02.11 
+
+Pitkittäistutkimukset
+
+- Suostumus usein kysytään vain alussa
+
+- nykyään tarkempaa kuin ennen
+
+- jos informed consentista yms joudutaan kysymään eettinen ennakkoarvio
+
+Haastattelu ja kysely
+
+- yhteiset piirteet
+
+- ei saa ohjata sisällöllisesti
+
+Mittausmalli
+
+- ajatusrakennelma, jonka tutkija luo
+
+## Luento 09.11. 
+
+haastattelun jälkeen
+
+- äänitallenne p-ryhmähakemistoon
+
+- litteroi aineisto
+
+- poista henkilötioedot
+
+- palauta moodleen
+
+- Viljami käy läpi ma iltapäivällä, joten vklp aikana pitää hoitaa
+
+Kurssin aikataulu ja tehtävät
+
+- Vko3
+
+  - haastis ja litterointi
+
+- Vko4
+
+  - analyysejä YKSILÖTEHTÄVÄ
+
+Haastatteluaineiston analyysi
+
+- Sisällönanalyysi & tekstiaineiston automaattinen analysointi
+
+  - Voi keksiä esim. uusia tutkimuskysymyksiä kyselyyn
+
+  - voi tehdä kuinka laajasti tahansa
+
+  - älä tee liian syvällisesti, 12,5h viikkotunnit tälle kurssille
+
+  - Joko manuaalisesti tai Atlas.ti ohjelmalla
+
+  - Tavoite ymmärtää tiimityöskentelyä
+
+Sisällönanalyysi
+
+- pyritään löytämään tekstimuotoisesta datasta jotakin
+
+- tavoitteena tiivistää ja järjestää aineisto selkeään ja ymmärrettävään muotoon
+
+- tekee laajasta haastattelumassasta hallittavan
+
+- Tavoitteena löytää latentteja tekijöitä
+
+- etsitään teemoja, säännönmukaisuuksia, eroja ja yhtäläisyyksiä
+
+Eri lähestymistapoja
+
+- Aineistolähtöinen (induktiivinen)
+
+  - etukäteen ei vahvaa teoreettista ajatusta
+
+  - otetaan aineisto ja sen mukaan rakennetaan teemat ja koodit
+
+  - aineisto määrää mitä sieltä löytyy
+
+  - haastava toteuttaa, sillä lähes aina tutkijalla on haastattelua toteuttasse jokin ajatus, mitä aineistoon voisi tulla
+
+- Teorialähtöinen (deduktiivinen)
+
+  - analyysi perustuu valmiiseen teoriaan tai luokitukseen
+
+  -  joskus voi olla rajoittavaa, sillä monen mielestä laadullisen tutkimuksen ideana on löytää nimenomaan uusia juttuja
+
+- Teoriaohjaava (abduktiivinen)
+
+  - ohjaava
+
+  - aineiston ja teorian vuoropuhelu
+
+- Tärkeintä on systemaattisuus ja prosessin tarkka dokumentointi
+
+- hyvä analyysi luo uutta ymmärrystä ilmiöstä
+
+Analyysin vaiheet
+
+- aineiston valmistelu
+
+  - litterointi ja henkilötietojen poisto sekä tekstin lukeminen useampaan kertaan
+
+- analyysiyksikön valinta
+
+  - päätetään analysoitava taso (sanat, lauseet, kokonaisuudet)
+
+  - tässä työssä todnäkö lauseiden tai laajempien kokonaisuuksien taso
+
+- Koodaus
+
+  -  merkityksellisten kohtien poimiminen ja nimeäminen
+
+- Luokittelu ja teemoittelu
+
+  - koodien ryhmittely laajemmiksi teemoiksi, hierarkia (yläluokat / alaluokat)
+
+- Tulkinta ja raportointi
+
+  - havaintojen avaaminen ja sitominen tutkimuskysymyksiin
+
+  - kerrotaan, millaisia teemoja löytyi
+
+  - poimi sitaatteja
+
+Luotettavuus
+
+- läpinäkyvyys tärkeää
+
+- raportoidaan alanyysiprosessi tarkasti
+
+- sitaatit tärkeitä ja tehostavat viestiä
+
+- käytä haastateltavien omia sanoja osoittamaan tulkintojen pohjaavan aineistoon
+
+Refleksiivisyys
+
+- tiedosta oma roolisi tutkijana ja ennakkokäsityksiesi vaikutus sekä haastattelun aikana että tulkintoja tehdessä
+
+Aineiston kattavuus
+
+- ota huomioon myös poikkeavat ja omaa ennakkokäsitystä vastustavat havainnot
+
+Haasteet
+
+- analyysi jää pelkäksi tiivistelmäksi / referaatiksi ilman syvempää tulkintaa
+
+- määrien liika korostaminen
+
+  - lasketaan vain sanojen esiintymiskertoja laadullisen olemuksen tulkinnan sijaan
+
+- lukitaan teemat liian aikaisin, jolloin uudet oivallukset jäävät huomaamatta
+
+- yleisellä tasolla vahvasti teoria / tulkinta / tutkijasidonnainen
+
+  - vrt. tilastotestiin: kuka tahansa tutkija saa samalla testillä samat tulokset
+
+  -  Sisällönanalyysissä tulokset voivat helpommin vaihdella tutkijasta riippuen
