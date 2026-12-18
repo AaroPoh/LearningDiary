@@ -1,4 +1,11 @@
 ---
-title: "Haastattelu- ja kyselytutkimus"
+title: "Haastattelu- ja kyselytutkimuskurssin oppimispäiväkirja"
 format: html
 ---
+
+Tänne olen kerännyt haastattelu- ja kyselytutkimuskurssin aikana oppimiani asioita. Oppimispäiväkirja koostuu luentomuistiinpanoista, kirjallisuudesta tehdyistä poiminnoista sekä r-tehtävien skripteistä ja niihin liittyvistä huomioista. 
+
+
+[29: Kurssin aikana tehdyt luentomuistiinpanot sekä nostoja luetusta kirjallisuudesta](HaastisMuistiinpanot.qmd)
+
+[30: Kurssin aikana tehdyt R-skriptit ja huomioita niistä](HaastisSkriptit.qmd)

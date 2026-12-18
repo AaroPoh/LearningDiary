@@ -317,7 +317,7 @@ Aihemallinnus
 
 Voi tehdä Atlas.ti tai r-stdudiolla
 
--  Rstudiolla onnistuu joka tapauksessa
+- Rstudiolla onnistuu joka tapauksessa
 
 - ÄLÄ ANNA AINEISTOA TEKOÄLYLLE!!
 
@@ -339,9 +339,9 @@ Esikäsittely
 
 - eri sanaluokkien tunnistaminen –\> helppo filtteröidä pois hukkasanoja
 
--  Hukkasanojen tunnistaminen (stopword removal; stop list) -\> suomalainen sanalista + omat sanat
+- Hukkasanojen tunnistaminen (stopword removal; stop list) -\> suomalainen sanalista + omat sanat
 
-  - Tämä tärkeää tehdä
+- Tämä tärkeää tehdä
 
 Visualisoinnit
 
@@ -381,9 +381,9 @@ Tulosten tulkinta
 
 Aina sama esikäsittely
 
--  Perusmuotoistaminen
+- Perusmuotoistaminen
 
--  Sanaluokkien tunnistus
+- Sanaluokkien tunnistus
 
 Sanafrekvenssit
 
@@ -401,11 +401,11 @@ Aihemallinnus
 
 - LDA (Latent Didrichlet Allocation)
 
-  -  mitkä sanat esiintyvtät
+  - mitkä sanat esiintyvtät
 
 - STM (Structural Topic Model)
 
-  -  Ottaa huomioon myös metatiedeot
+  - Ottaa huomioon myös metatiedeot
 
 Verkostoanalyysi
 
@@ -415,13 +415,13 @@ Verkostoanalyysi
 
   - co occurrence networks
 
-  -  Syntaksiset ja semanttiset graafit
+  - Syntaksiset ja semanttiset graafit
 
   - Dokumentti ja entiteettiverkostot
 
 - Keskeisyysmitat
 
-  -  Centrality measures
+  - Centrality measures
 
   - TextRank ja LexRank
 
@@ -435,7 +435,7 @@ R-studio
 
   - Perusmuotoistaminen (lemmatisaatio)
 
-  -  sanaluokkien tunnistus
+  - sanaluokkien tunnistus
 
 Atlas.ti
 
@@ -445,7 +445,7 @@ Palautettava työ
 
 <br><br>
 
-## Kyselytutkimus (Luento 23.11) 
+## Kyselytutkimus (Luento 23.11)
 
 Tällä viikolla:
 
@@ -461,7 +461,7 @@ Psykometriikka
 
 - Psykaan liittyvä tieteenala, jossa hyödynnetään matematiikkaa ja tilastotiedettä psykologisten ilmiöiden mittaukseen
 
--  latentit tekijät
+- latentit tekijät
 
 Epäsuora mittaaminen ja operationalisointi
 
@@ -473,11 +473,11 @@ Psykometrinen testi
 
 - standardoitu proseduuri, jossa tiettyä ilmiötä pyritään kuvaamaan tietyllä asteikolla tai luokalla
 
-  -  pyritään ennustamaan käyttäytymistä, joka ei suoraan liity kyseessä olevaan testiin
+  - pyritään ennustamaan käyttäytymistä, joka ei suoraan liity kyseessä olevaan testiin
 
   - Normipainotteinen
 
-    -  verrataan tuloksia laajaan väestöön
+    - verrataan tuloksia laajaan väestöön
 
   - Kriteeripainotteinen
 
@@ -507,7 +507,7 @@ Kyselytutkimus
 
   - anonyymius
 
-  -  mahdollistaa standardoidut tilastoanalyysit
+  - mahdollistaa standardoidut tilastoanalyysit
 
   - joustavuus tiedonkeruussa
 
@@ -515,13 +515,13 @@ Kyselytutkimus
 
   - tsearvioon perustuva mittaus
 
-  -  sosiaalinen toivottavuus, recall bias yms.
+  - sosiaalinen toivottavuus, recall bias yms.
 
   - vastauskato ja edustavuusongelmat
 
-  -  mittausvirheet ja väärinymmärykset kysymyksissä
+  - mittausvirheet ja väärinymmärykset kysymyksissä
 
-  -  Pinnallinen tieto
+  - Pinnallinen tieto
 
   - Lukutaito-, kieli- ja kulttuuririippuvuus
 
@@ -535,7 +535,7 @@ Yleisimmät vinoumat
 
 - Myöntelytaipumus
 
-  -  vastataan ”samaa mieltä” tai ”eri mieltä”
+  - vastataan ”samaa mieltä” tai ”eri mieltä”
 
   - kannattaa kääntää osa kyssäreistä negatiivisiksi
 
@@ -553,7 +553,7 @@ Yleisimmät vinoumat
 
 - Sosiaalinen suotavuus
 
-  -  Halutaan antaa hyvä kuva itsesta -\> ali / yliraportointia
+  - Halutaan antaa hyvä kuva itsesta -\> ali / yliraportointia
 
   - Ehkäisy: anonyymius, epäsuorat kysymykset,
 
@@ -579,7 +579,7 @@ Yleisimmät vinoumat
 
 - Sanamuotobias
 
-  -  Johdatteleva tai monimutkainen muotoilu vääristää vastauksia
+  - Johdatteleva tai monimutkainen muotoilu vääristää vastauksia
 
 <br><br>
 
@@ -601,7 +601,7 @@ Konstruktiot ja mittarit
 
   - Konstruktiot -\> indikaattorit
 
-  -  Indikaattorit -\> kysymykset / tehtävät
+  - Indikaattorit -\> kysymykset / tehtävät
 
 Summamuuttujat
 
@@ -615,7 +615,7 @@ Vastausasteikot
 
 - intesiteettiasteikot
 
--  arviointiasteikot
+- arviointiasteikot
 
 - semanttinen differentiaali
 
@@ -625,11 +625,11 @@ Vastausasteikot
 
 - Slider-asteikot
 
--  Net Promoter Score
+- Net Promoter Score
 
 - Kyllä / Ei / En tiedä (Dikotomia)
 
--  Järjestystehtävät (ranking)
+- Järjestystehtävät (ranking)
 
 - CATA (Check all that apply)
 
@@ -663,7 +663,7 @@ Huonoja kysymyksiä
 
 - kaksoiskysymys (mittaa kahta asiaa)
 
--  kaksoisnegatiivinen
+- kaksoisnegatiivinen
 
 - Johdatteleva kysymys
 
@@ -679,7 +679,7 @@ Huonoja kysymyksiä
 
 - Ei-kattavat vastausvaihtoehdot
 
--  Päällekkäiset vastausvaihtoehdot
+- Päällekkäiset vastausvaihtoehdot
 
 - Asteikko ei vastaa kysymystä Epäselvä aikarajaus
 
@@ -705,21 +705,21 @@ Reliabiliteetti eli luotettavuus
 
   - test-retest
 
-  -  Sisäinen johdonmukaisuus (Cronbachin alfa)
+  - Sisäinen johdonmukaisuus (Cronbachin alfa)
 
-    - tyypillisin testi
+  - tyypillisin testi
 
-    - McDonaldsin Omega vaihtoehto
+  - McDonaldsin Omega vaihtoehto
 
-      - parempi kuin Cronbachin alfa
+    - parempi kuin Cronbachin alfa
 
-    - Tutkimuksessa 0.6 on tyydyttävä reliabiliteetti ja 0.8 hyvä
+  - Tutkimuksessa 0.6 on tyydyttävä reliabiliteetti ja 0.8 hyvä
 
-    - Yksilötutkimuksessa pitäisi olla lähempänä 0.9
+  - Yksilötutkimuksessa pitäisi olla lähempänä 0.9
 
-  -  Puolitusmenetelmä (split-half)
+  - Puolitusmenetelmä (split-half)
 
-    - jaetaan samaa asiaa mittaavat muuttujat kahteen osaan satunnaisesti ja verrataan niiden korrelaatiota
+  - jaetaan samaa asiaa mittaavat muuttujat kahteen osaan satunnaisesti ja verrataan niiden korrelaatiota
 
   - Spearman-Brown relibialiteetti
 
@@ -731,11 +731,11 @@ Validiteetti
 
 - Validiteetin osa-alueet (ja testitavat)
 
-  -  sisältö
+  - sisältö
 
-    - asiantuntija-arvio
+  - asiantuntija-arvio
 
-    - tarkastetaan teorian ja aiemman tutkimuksen perusteella
+  - tarkastetaan teorian ja aiemman tutkimuksen perusteella
 
   - rakenne
 
@@ -837,9 +837,9 @@ Erilaisia mittausmalleja
 
 - Ortogonaalinen faktorimalli
 
-  -  faktorit riippumattomia toisistaan
+  - faktorit riippumattomia toisistaan
 
-  -  muuttujat voivat latautua useille faktoreille
+  - muuttujat voivat latautua useille faktoreille
 
   - lataukset erisuuret
 
@@ -847,11 +847,11 @@ Erilaisia mittausmalleja
 
 - Vino (oblique) faktorimalli
 
-  -  Faktorit korreeloivat
+  - Faktorit korreeloivat
 
   - muuttujat voivat latautua useille faktrriella
 
-  -  mittausvirheet erisuuret ja voivat korreloida
+  - mittausvirheet erisuuret ja voivat korreloida
 
 - Rinnakkainen malli (parallel model)
 
@@ -861,7 +861,7 @@ Erilaisia mittausmalleja
 
 - Tau-ekvivalentti malli
 
--  Konegeneerinen malli
+- Konegeneerinen malli
 
 - Tällä kurssilla vaan ortogonaalinen ja vino malli
 
@@ -879,7 +879,7 @@ Tämän viikon tehtävä:
 
   - kaikki tekee yksin ja vertaisarvioinnin
 
-  -  Faktorianalyysi myös loppuraporttiin
+  - Faktorianalyysi myös loppuraporttiin
 
 Satunnaisuudesta johtuva epävarmuus
 
@@ -897,7 +897,7 @@ Faktorianalyysi
 
 - Peruskaava
 
-  -  Lineaarinen regressio taustalla, mutta ei tiedetä selittävien muuttujien (eli faktoreiden) arvoa
+  - Lineaarinen regressio taustalla, mutta ei tiedetä selittävien muuttujien (eli faktoreiden) arvoa
 
   - Oletuksia
 
@@ -913,13 +913,13 @@ Faktorianalyysi
 
     - riittävän suuri otoskoko
 
-    -  yhteydet latenttien faktorien ja muuttujien välillä lineaarisia
+    - yhteydet latenttien faktorien ja muuttujien välillä lineaarisia
 
-      - eli myös muuttujien väliset yhteydet ovat lineaarisia
+    - eli myös muuttujien väliset yhteydet ovat lineaarisia
 
     - muuttujien taustalla on dimensionaalinen rakenne
 
-    -  tuloksen tulkittavuus
+    - tuloksen tulkittavuus
 
 - Multinormaali jakauma
 
@@ -929,7 +929,7 @@ Faktorianalyysi
 
   - Faktori
 
-    -  latentti muuttuja, joka selittää havaittujen muuttujien välisiä yhteyksiä
+    - latentti muuttuja, joka selittää havaittujen muuttujien välisiä yhteyksiä
 
   - Faktorilataus (loading)
 
@@ -943,13 +943,13 @@ Faktorianalyysi
 
     - Jokaisen faktorin selittämä varianssin määrä
 
-  -  Rotatointi
+  - Rotatointi
 
-    - tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.
+  - tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.
 
-    - Vino tai suorakulmainen
+  - Vino tai suorakulmainen
 
-    -  ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa
+  - ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa
 
   - Scree-kuvaaja
 
@@ -981,53 +981,55 @@ Faktorianalyysi
 
   - mitään peukalosääntöä ei oikeassa tutkimuksessa pitäisi sokeasti noudattaa
 
--  Estimointimenetelmät
+- Estimointimenetelmät
 
-  - Suurimman uskottavuuden estimointi (Maximum likelihood, ML)
+- Suurimman uskottavuuden estimointi (Maximum likelihood, ML)
 
-    - voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus
+  - voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus
 
-  - Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille
+- Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille
 
 - Faktorien lukumäärä
 
-  -  Kun faktorianalyysissä lisätään faktoreiden lukumäärää
+  - Kun faktorianalyysissä lisätään faktoreiden lukumäärää
 
-    - viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia
+  - viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia
 
   - Lisätyn faktorin selitysosuus ei ole koskaan 0, joten kokonaisratkaisun yhteenlaskettu selitysosuus kasvaa aina, kun faktoreita lisätään
 
 - Milloin faktorin lisääminen / vähentäminen on perusteltua?
 
-  -  Tilastolliset kriteerit
+  - Tilastolliset kriteerit
 
-    - Ominaisarvokriteerit
+  - Ominaisarvokriteerit
 
-      -  Kaisserin kriteeri
+    - Kaisserin kriteeri
 
-        - Ominaisarvot suurempia, kuin 1
+    - Ominaisarvot suurempia, kuin 1
 
-      - Joliffin kriteeri
+    - Joliffin kriteeri
 
-    - Scree plot
+  - Scree plot
 
-    - Selitysosuus
+  - Selitysosuus
 
-    - Rinnakkaisanalyysi
+  - Rinnakkaisanalyysi
 
   - Teoria / tulkittavuus
 
--  Rotatointi
+- Rotatointi
 
-  - Suorakulmainen
+- Suorakulmainen
 
-    - faktorit eivät korreloi keskenään
+  - faktorit eivät korreloi keskenään
 
-  -  Vinokulmainen
+- Vinokulmainen
 
-    -  faktorien sallitaan korreloida
+```         
+-  faktorien sallitaan korreloida
 
-    -  tulkinta haastavampaa
+-  tulkinta haastavampaa
+```
 
 - Faktorien korrelaatio
 
@@ -1035,21 +1037,21 @@ Faktorianalyysi
 
   - Suorakulmainen rotaatio
 
-    -  faktorit riippumattomia, korrelaatio nolla
+    - faktorit riippumattomia, korrelaatio nolla
 
-  -  Vino rotaatio
+  - Vino rotaatio
 
-    -  jos korrelaatio pieni -\> parempi tehdä suorakulmainen rotaatio
+  - jos korrelaatio pieni -\> parempi tehdä suorakulmainen rotaatio
 
-    -  Jos korrelaatio suuri -\> ovatko faktorit erillisiä? parempi vähentää faktoreita
+  - Jos korrelaatio suuri -\> ovatko faktorit erillisiä? parempi vähentää faktoreita
 
-    -  Jos korrelaatio keskimääräinen -\> faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?
+  - Jos korrelaatio keskimääräinen -\> faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?
 
 - Analyyttisia rotationti – menetelmiä
 
   - Suorakulmaiset (orthogonal)
 
-    -  Faktorit eivät saa korreloida
+    - Faktorit eivät saa korreloida
 
     - Varimax
 
@@ -1057,7 +1059,7 @@ Faktorianalyysi
 
   - Vinokulmaiset (oblique)
 
-    -  faktorit saavat korreloida
+    - faktorit saavat korreloida
 
     - Oblimin
 
@@ -1065,7 +1067,7 @@ Faktorianalyysi
 
 - Faktorilatausten merkitsevyys
 
-  -  alle 0.3 heikko
+  - alle 0.3 heikko
 
 <br><br>
 
@@ -1079,7 +1081,7 @@ Pääkomponenttianalyysi
 
 <br><br>
 
-## Faktorianalyysi R:llä 
+## Faktorianalyysi R:llä
 
 Paketit
 
@@ -1091,13 +1093,13 @@ Paketit
 
 - nFactors
 
-  -  Parallel funktio
+  - Parallel funktio
 
 Faktorianalyysi komennolla fa()
 
-- h2 = kommonaliteetti
+- h2 = kommunaliteetti
 
-  -  kertoo, kuinka paljon faktorit yhteensä selittävät kysymyksen varianssista. Eli tavoite, että olisi mahdollisimman suuri.
+  - kertoo, kuinka paljon faktorit yhteensä selittävät kysymyksen varianssista. Eli tavoite, että olisi mahdollisimman suuri.
 
 - u2 = uniqueness
 
@@ -1107,13 +1109,59 @@ Faktorianalyysi komennolla fa()
 
 <br><br>
 
+F
+
+![](images/clipboard-4093072469.png)
+
+![](images/clipboard-3310141089.png)
+
+Kuvat @Vehkalahti kirjasta.
+
+- Ylempi on graafinen kuvaus suorakulmaisesta faktorirakenteesta, jossa alemman aineiston faktorit 1 ja 2 on piirretty koordiaatistolle vastakkain. Osiot on piirretty siten, että ne lähtevät origosta siihen suuntaan, mille faktorille ne latautuvat ja mitä pidempi vektori sen suurempi lataus. Esim. faktori 1 suurin lataus on osio k26.3 ja se näkyy kuvassa pisimpänä x akselin suuntaisena vektorina. k26.3 on hieman x akselin alapuolella, sillä se latautuu myös hieman negatiivisesti faktori 2:lle, joka on y-akselille piirretty.
+
+Kommunaliteetti
+
+- alemmassa taulukossa comm
+
+- fa() funktion tuloksissa h2
+
+  - tarkoittaa sitä kuinka paljon varianssista osio selittää. Mitä lähempänä luku on yhtä, sitä paremmin osio sopii mittausmalliin.
+
+  - sen avulla voi arvioida onko kysymys hyvä ja sopiva faktorianalyysiin
+
+  - Käytännössä siinä lasketaan yhteen osion jokaisen faktorilatauksen neliöt
+
+![](images/clipboard-723521110.png){width="251"}
+
+- Osion (Q2) kommunaliteetti:
+
+  - 0.18\^2 + 0.69\^2 + 0.29\^2 + 0.10\^2 = 0.602
+
+    - tarkalleen laskusta tulee 0.6026, mutta oletan että johtuu siitä että lataukset ovat pyöristettyjä
+
+Neliösummalataukset / faktoreiden voimakkuudet
+
+- R:n fa() funktiolla SS loadings kohdassa
+
+- @Vehkalahti Kirjan kuvassa alimman rivin smsqr
+
+- tarkoittaa faktorien voimakkuuksia eli sitä kuinka voimakkaasti osiot yhteensä ovat tiettyyn faktoriin yhteydessä. Ne menevät suuruusjärjestykseen eli voimakkain faktori ensimmäiseksi, toisiksi vahvin seuraavaksi jne. Voimakkuudet käytännössä tarkoittavat latausten neliösummaa laskettuna pystyriveittäin. Eli faktori yhden voimakkuus muodostuu laskemalla osion 1 latauksen neliö + osio 2 latauksen neliö + osio 3 latauksen neliö jne.
+
+- Laskemalla voimakkuudet yhteen saadaan selville yhteisvaihtelu. Kokonaisvaihtelu on osioiden lukumäärän verran, sillä muuttujien varianssit ovat 1 korrelaation vuoksi @Vehkalahti. Yhteisvaihtelun osuus kokonaisvaihtelusta saadaan jakamalla ne keskenään. Esim. Vehkalahden aineistossa yhteisvaihtelu oli 19.09 yksikköä ja kokonaisvaihtelu 53. 19.09 / 53 = 0.36 eli yhteisvaihtelun osuus vaihtelusta on 36 %
+
+- Alla näkyy R:n fa() funktiolla samat tunnusluvut. Cumulative Var kuvaa yhteisvaihtelun osuutta kokonaisvaihtelusta. SS loadings jokaisen faktorin latausten neliösummaa. Halutessaan Cumulative Varin voi laskea myös itse jakamalla SS loadingsien summan osuuksien määrällä.
+
+![](images/clipboard-3619582881.png){width="231"}
+
+<br><br>
+
 ## IRT: Item Response Theory (Luento 07.12)
 
 Kokeellinen tutkimus – psykofysiikka
 
 IRT-analyysi (osio-vaste-analyysi)
 
--  Klassisen osioanalyysin yleistys, jossa erotetaan toisistaan osi
+- Klassisen osioanalyysin yleistys, jossa erotetaan toisistaan osi
 
 Kaksiparametrinen IRT malli
 

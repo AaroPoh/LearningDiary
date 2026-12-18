@@ -156,13 +156,13 @@ Paketit
 
 - nFactors
 
-  -  Parallel funktio
+  - Parallel funktio
 
 Faktorianalyysi komennolla fa()
 
-- h2 = kommonaliteetti
+- h2 = kommunaliteetti
 
-  -  kertoo, kuinka paljon faktorit yhteensä selittävät kysymyksen varianssista. Eli tavoite, että olisi mahdollisimman suuri.
+  - kertoo, kuinka paljon faktorit yhteensä selittävät kysymyksen varianssista. Eli tavoite, että olisi mahdollisimman suuri.
 
 - u2 = uniqueness
 

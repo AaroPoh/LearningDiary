@@ -1,23 +1,23 @@
 Tehtävämoniste 1 - 4 luokkalaisille
 Ratkaise seuraavat 10 tehtävää:
 
-Tehtävä 1: 9 / 2 = 
+Tehtävä 1: 255 * 252 = 
 
-Tehtävä 2: 313 + 653 = 
+Tehtävä 2: 2 * 6 = 
 
-Tehtävä 3: 4 + 5 = 
+Tehtävä 3: 929 * 782 = 
 
-Tehtävä 4: 553 - 491 = 
+Tehtävä 4: 3 - 8 = 
 
-Tehtävä 5: 494 + 958 = 
+Tehtävä 5: 7 / 7 = 
 
-Tehtävä 6: 1 - 8 = 
+Tehtävä 6: 411 / 739 = 
 
-Tehtävä 7: 6 + 6 = 
+Tehtävä 7: 748 - 798 = 
 
-Tehtävä 8: 7 * 4 = 
+Tehtävä 8: 625 * 441 = 
 
-Tehtävä 9: 244 * 595 = 
+Tehtävä 9: 1 / 1 = 
 
-Tehtävä 10: 596 * 872 = 
+Tehtävä 10: 9 / 5 = 
 

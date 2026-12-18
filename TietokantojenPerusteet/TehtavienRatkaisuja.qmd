@@ -360,5 +360,4 @@ sqlite> SELECT U.name, COUNT(f2.friend_id) FROM Users U LEFT JOIN Friends f1 ON 
 | Kaaleppi | 0                   |
 +----------+---------------------+
 sqlite> 
-
 ```
