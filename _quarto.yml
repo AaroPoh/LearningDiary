@@ -49,6 +49,7 @@ book:
     - part: HaastatteluJaKysely/HaastatteluJaKysely.qmd
       chapters: 
         - HaastatteluJaKysely/HaastisMuistiinpanot.qmd
+        - HaastatteluJaKysely/HaastisSkriptit.qmd
     - references.qmd
 
       

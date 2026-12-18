@@ -1,0 +1,695 @@
+---
+title: "Haastattattelu- ja kyselytutkimus kurssin tehtävät ja R-skriptit"
+format: html
+---
+
+## Faktorianalyysi
+
+```{r}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Näytä koodi"
+
+
+library(psych)
+library(readxl)
+library(GPArotation)
+library(nFactors)
+
+
+## ladataan tiedostot ## 
+
+data <- read.csv("TiimityokyselynAineisto/TiimitData.csv", sep = ";")
+
+codebook <- read_xlsx("TiimityokyselynAineisto/TiimitCodebook.xlsx")
+Kysymykset <- codebook$Kysymys
+
+
+## pudotetaan id-sarake pois datasta ## 
+
+data <- data[ , -1]
+
+## käännetään käänteisesti koodatut kysymykset toisin päin ## 
+
+kaannetyt <- codebook[codebook$ReverseCoded > 0, "KysymysNro" ]
+
+# 31,32,33,34, 46, 48, 50, 66,67,68 # 
+
+data[ ,31] <- 6 - data[ ,31]
+data[ ,32] <- 6 - data[ ,32]
+data[ ,33] <- 6 - data[ ,33]
+data[ ,34] <- 6 - data[ ,34]
+data[ ,46] <- 6 - data[ ,46]
+data[ ,48] <- 6 - data[ ,48]
+data[ ,50] <- 6 - data[ ,50]
+data[ ,66] <- 6 - data[ ,66]
+data[ ,67] <- 6 - data[ ,67]
+data[ ,68] <- 6 - data[ ,68]
+
+scree(data, factors = FALSE)
+
+#data2 <- read.csv("TiimityokyselynAineisto/TiimitData.csv", sep = ";")
+
+#fa(data2, nfactors = 6, rotate = "oblimin", fm="minres")
+
+
+# Kaiser, Meyer, Olkin Measure of sampling adequacy 
+# voi arvioida kysymysten sopivuutta faktorianalyysiin
+# mitä lähempänä yhtä sitä parempi, 
+#jos menee alle 0.5 niin täytyy ehdottomasti poistaa 
+
+KMO(data)
+
+
+
+# poistetaan alle 0.7 MSA arvoiset kysymykset 
+
+# 5, 13, 31, 33, 67, 
+
+data <- data[ , - c(5,13,31,33,67)]
+
+#######################################
+## nFactors paketin parallel funktiolla arvio faktorien määrästä ## 
+#######################################
+# korrelaatiomatriisi 
+
+cor_matrix <- cor(data, use = "pairwise.complete.obs")
+
+# lasketaan eigen arvot 
+
+eigen_values <- eigen(cor_matrix)$values
+
+# käytetään parallel funktiota satunnaisten datasettien luomiseen 
+
+parallel_results <- parallel(subject = nrow(data), var = ncol(data), rep = 100, cent = .05)
+
+# verrataan havaittuja eigen arvoja simuloituihin 
+nscree_results <- nScree(x = eigen_values, aparallel = parallel_results$eigen$qevpea)
+
+# plotataan Scree plot 
+plotnScree(nscree_results)
+
+#######################################
+# tulkitaan faktoreita 
+#######################################
+
+fa_results <- fa(data, nfactors = 6, rotate = "oblimin", fm = "minres")
+
+# katsotaan faktorilataukset 
+
+sort(fa_results$loadings[ ,5])
+
+factor1 <- c(36,37,38,1,2,35,41)
+Kysymykset[factor1]
+
+factor2 <- c(23,32,22,30,17,21)
+Kysymykset[factor2]
+
+factor3 <- c(49,50,48,53,57,54,46)
+Kysymykset[factor3]
+
+factor4 <- c(64,59,60,61,62,63,65)
+Kysymykset[factor4]
+
+factor5 <- c(26,6,29,19,4)
+Kysymykset[factor5]
+
+factor6 <- c(66, 68)
+Kysymykset[factor6]
+
+# Järjestää muuttujat pääfaktorin mukaan ja piilottaa alle 0.30 lataukset
+print(fa.sort(fa_results$loadings), cutoff = 0.35, digits = 3)
+
+fa.diagram(fa_results, digits=2)
+
+# reliabiliteetin tarkastus 
+
+factor1 <- c("Q36", "Q37", "Q38", "Q1", "Q2", "Q35", "Q41")
+alpha(data[factor1])
+
+factor2 <- c("Q23", "Q32", "Q22", "Q30", "Q17", "Q21")
+alpha(data[factor2])
+
+factor3 <- c("Q49", "Q50", "Q48", "Q53", "Q57", "Q54", "Q46")
+alpha(data[factor3])
+
+factor4 <- c("Q64", "Q59", "Q60", "Q61", "Q62", "Q63", "Q65")
+alpha(data[factor4])
+
+factor5 <- c("Q26", "Q6", "Q29", "Q19", "Q4")
+alpha(data[factor5])
+
+factor6 <- c("Q66", "Q68")
+alpha(data[factor6])
+
+```
+
+### Olennaiset paketit ja funktiot
+
+Paketit
+
+- psych
+
+- readxl
+
+- GPArotation
+
+- nFactors
+
+  -  Parallel funktio
+
+Faktorianalyysi komennolla fa()
+
+- h2 = kommonaliteetti
+
+  -  kertoo, kuinka paljon faktorit yhteensä selittävät kysymyksen varianssista. Eli tavoite, että olisi mahdollisimman suuri.
+
+- u2 = uniqueness
+
+  - kuvastaa virhettä eli pitäisi saada mahdollisimman pieneksi
+
+- h2 ja u2 käänteislukuja. Eli esim kun h2 on 0.54, niin u2 on 0.46
+
+fa(data, nfactors = 6, rotate = "oblimin", fm = "minres")
+
+- data –\> aineisto
+
+- nfactors –\> faktorien määrä
+
+- rotate -\> rotaatio
+
+- fm = "minres" -\> faktorimenetelmä ; minres tarkoittaa mahdollisimman vähäisiä residuaaleja eli jäännösvirheitä
+
+KMO(data)
+
+- Kaiser, Meyer, Olkin Measure of sampling adequacy
+
+  - voi arvioida kysymysten sopivuutta faktorianalyysiin
+
+  - mitä lähempänä MSA arvot ovat yhtä sitä parempi
+
+  - jos MSA arvot menevät alle 0.5 niin täytyy ehdottomasti poistaa
+
+scree(data, factors = FALSE)
+
+- normi screeplotti
+
+plotnScree(nscree_results)
+
+- katso koodista tarkemmin kaikki vaiheet
+
+- tehtiin paralleelianalyysi, jossa sai arvion faktorien määrästä
+
+print(fa.sort(fa_results\$loadings), cutoff = 0.35, digits = 3)
+
+- Järjestää muuttujat pääfaktorin mukaan ja piilottaa alle 0.30 lataukset
+
+<br> <br>
+
+## Teemamallinnus
+
+```{r}
+#| eval: false 
+#| code-fold: true
+#| code-summary: "Näytä koodi"
+
+
+# ==============================================================================
+# 1. TARVITTAVIEN PAKETTIEN ASENNUS JA LATAUS
+# ==============================================================================
+# Poista kommenttimerkit (#) alla olevista riveistä, jos paketteja ei ole vielä asennettu:
+# install.packages(c("tidyverse", "tidytext", "quanteda", "udpipe", "stopwords", "stm", "igraph", "ggraph"))
+
+library(tidyverse)
+library(tidytext)   
+library(quanteda)   
+library(udpipe)
+library(stopwords)
+library(stm)
+library(igraph)
+library(ggraph)
+
+#setwd("omakansio")
+
+malli_tiedosto <- udpipe_download_model(language = "finnish-tdt")
+ud_malli <- udpipe_load_model(malli_tiedosto$file_model)
+
+# ==============================================================================
+# 2. SÄÄDETTÄVÄT MUUTTUJAT (Muokkaa näitä tarpeen mukaan)
+# ==============================================================================
+kansio_polku <- "Haastikset"                       # Kansion nimi, jossa .txt-tiedostot sijaitsevat
+min_sanan_pituus <- 3                              # Mukaan otettavien sanojen minimipituus
+sallitut_sanaluokat <- c("NOUN", "VERB", "ADJ")    # NOUN = substantiivi, VERB = verbi, ADJ = adjektiivi
+
+# Aihemallinnuksen (Topic Modeling) asetukset:
+teemojen_maara <- 8          # Kuinka monta teemaa aineistosta etsitään (kokeile esim. 5-15)
+min_esiintymat <- 3          # Sana poistetaan mallista, jos se esiintyy harvemmin kuin X kertaa koko aineistossa
+korrelaatio_raja <- 0.05     # Kynnysarvo teemojen välisen yhteyden piirtämiselle verkostoon
+
+# ==============================================================================
+# 3. TEKSTITIEDOSTOJEN LATAUS JA PILKKOMINEN KAPPALEIKSI
+# ==============================================================================
+# Aihemallinnus toimii parhaiten, kun pitkät haastattelut jaetaan kappaleiksi tai osioiksi.
+tiedostot <- list.files(path = kansio_polku, pattern = "\\.txt$", full.names = TRUE)
+
+# KORJAUS: Tunnistetaan merkistökoodaus automaattisesti, jotta ääkköset eivät hajoa
+aineisto_raakadata <- map_dfr(tiedostot, function(polku) {
+  koodaus <- guess_encoding(polku)$encoding[1]
+  if (is.na(koodaus)) koodaus <- "WINDOWS-1252"
+  
+  rivit <- read_lines(polku, locale = locale(encoding = koodaus))
+  
+  # Suodatetaan tyhjät rivit pois, jotta jokainen tekstikappale on oma dokumenttinsa
+  kappaleet <- rivit[nchar(trimws(rivit)) > 20] 
+  
+  tibble(
+    tiedosto = basename(polku),
+    kappale_id = paste0(basename(polku), "_kappale_", seq_along(kappaleet)),
+    teksti = kappaleet
+  )
+})
+
+# ==============================================================================
+# 4. LEMMATISAATIO JA SANALUOKKARAJAUS
+# ==============================================================================
+annotointi <- udpipe_annotate(ud_malli, x = aineisto_raakadata$teksti, doc_id = aineisto_raakadata$kappale_id)
+sanat_df <- as_tibble(annotointi)
+
+suomi_hukkasanat <- stopwords("fi", source = "snowball")
+omat_hukkasanat <- c("niinku", "tota", "et", "ku", "sit", "joo", "eli", "no", "siis", 
+                     "olla", "voida", "saada", "tulla", "mää", "minä", "haastateltava", "haastattelija")
+kaikki_hukkasanat <- unique(c(suomi_hukkasanat, omat_hukkasanat))
+
+puhdistetut_sanat <- sanat_df %>%
+  filter(upos %in% sallitut_sanaluokat) %>%
+  mutate(lemma = tolower(lemma)) %>%
+  filter(!lemma %in% kaikki_hukkasanat) %>%
+  filter(nchar(lemma) >= min_sanan_pituus) %>%
+  filter(!is.na(lemma))
+
+# ==============================================================================
+# 5. AINEISTON MUUNTO AIHEMALLIA (STM) VARTEN
+# ==============================================================================
+# Lasketaan sanojen esiintymät kappaleittain ja muutetaan harvaksi matriisiksi (DFM)
+sanamatriisi <- puhdistetut_sanat %>%
+  count(doc_id, lemma) %>%
+  cast_dfm(document = doc_id, term = lemma, value = n)
+
+# Muunnetaan STM-paketin ymmärtämään muotoon ja poistetaan erittäin harvinaiset sanat
+stm_aineisto <- convert(sanamatriisi, to = "stm")
+stm_valmis <- prepDocuments(
+  documents = stm_aineisto$documents,
+  vocab = stm_aineisto$vocab,
+  lower.thresh = min_esiintymat
+)
+
+# ==============================================================================
+# 6. TEEMOJEN LOUHINTA (STRUCTURAL TOPIC MODEL)
+# ==============================================================================
+set.seed(123) # Varmistaa toistettavuuden
+
+teemamalli <- stm(
+  documents = stm_valmis$documents,
+  vocab = stm_valmis$vocab,
+  K = teemojen_maara,
+  init.type = "Spectral",
+  verbose = FALSE
+)
+
+# Tulostetaan konsoliin jokaisen teeman 7 kuvaavinta sanaa (FREX = sekä yleisiä että teemalle ominaisia)
+cat("\n--- LÖYDETYT TEEMAT JA NIIDEN KESKEISIMMÄT SANAT ---\n")
+labelTopics(teemamalli, n = 7)
+
+# Luodaan jokaiselle teemalle automaattinen otsikko kolmesta kuvaavimmasta sanasta
+teema_sanat <- labelTopics(teemamalli, n = 3)$frex
+teema_nimet <- apply(teema_sanat, 1, function(x) paste(x, collapse = ", "))
+teema_otsikot <- paste0("Teema ", 1:teemojen_maara, ": ", teema_nimet)
+
+# ==============================================================================
+# 7. VISUALISOINTI A: TEEMOJEN YLEISYYS JA AVAINSANAT
+# ==============================================================================
+plot(
+  teemamalli,
+  type = "summary",
+  topic.names = teema_otsikot,
+  main = "Teemojen yleisyys haastatteluaineistossa",
+  xlab = "Osuus koko aineistosta"
+)
+
+# ==============================================================================
+# 8. VISUALISOINTI B: TEEMOJEN HIERARKKINEN RAKENNE (DENDROGRAMMI)
+# ==============================================================================
+# Lasketaan teemojen välinen etäisyys ja muodostetaan hierarkkinen puu
+teema_etaisyys <- dist(t(teemamalli$beta$logbeta[[1]]))
+hierarkia_puu <- hclust(teema_etaisyys, method = "ward.D2")
+hierarkia_puu$labels <- teema_otsikot
+
+# Piirretään vaakasuuntainen puukaavio (marginaaleja säädetty pitkille nimille)
+par(mar = c(4, 2, 3, 18))
+plot(
+  as.dendrogram(hierarkia_puu),
+  horiz = TRUE,
+  main = "Teemojen hierarkkinen ryhmittely",
+  xlab = "Etäisyys (mitä lähempänä haara yhdistyy, sitä samankaltaisempia teemat ovat)"
+)
+par(mar = c(5, 4, 4, 2)) # Palautetaan oletusmarginaalit
+
+# ==============================================================================
+# 9. VISUALISOINTI C: TEEMOJEN VÄLINEN YHTEYSVERKOSTO (CORRELATION NETWORK)
+# ==============================================================================
+# Lasketaan mitkä teemat esiintyvät usein yhdessä samoissa tekstikappaleissa
+teema_korrelaatiot <- topicCorr(teemamalli, cutoff = korrelaatio_raja)
+
+# Muunnetaan korrelaatiomatriisi verkosto-objektiksi
+verkosto <- graph_from_adjacency_matrix(
+  teema_korrelaatiot$poscor,
+  mode = "undirected",
+  weighted = TRUE,
+  diag = FALSE
+)
+V(verkosto)$name <- teema_otsikot
+# Lasketaan teeman yleisyys solmun koon määrittämiseksi
+V(verkosto)$yleisyys <- colMeans(teemamalli$theta)
+
+set.seed(123)
+teemaverkosto_kuvaaja <- ggraph(verkosto, layout = "fr") +
+  geom_edge_link(
+    aes(width = weight, alpha = weight),
+    color = "#2b5c8f"
+  ) +
+  scale_edge_width(range = c(0.8, 3.5), name = "Yhteyden voimakkuus") +
+  scale_edge_alpha(range = c(0.4, 0.9), guide = "none") +
+  geom_node_point(
+    aes(size = yleisyys),
+    color = "#e07a5f"
+  ) +
+  scale_size(range = c(5, 14), name = "Teeman osuus aineistosta") +
+  geom_node_label(
+    aes(label = name),
+    repel = TRUE,
+    size = 3.5,
+    fontface = "bold",
+    fill = "white",
+    alpha = 0.85
+  ) +
+  labs(
+    title = "Teemojen väliset yhteydet haastatteluaineistossa",
+    subtitle = "Viiva yhdistää teemat, jotka esiintyvät usein samoissa tekstikappaleissa"
+  ) +
+  theme_void(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", margin = margin(b = 5)),
+    plot.subtitle = element_text(color = "gray30", margin = margin(b = 15)),
+    legend.position = "bottom",
+    plot.margin = margin(15, 15, 15, 15)
+  )
+
+print(teemaverkosto_kuvaaja)
+```
+
+<br><br>
+
+## Sanapilvi ja frekvenssikuvaaja
+
+```{r}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Näytä koodi"
+
+# ==============================================================================
+# 1. TARVITTAVIEN PAKETTIEN ASENNUS JA LATAUS
+# ==============================================================================
+# Poista kommenttimerkit (#) alla olevista riveistä, jos paketteja ei ole vielä asennettu:
+# install.packages(c("tidyverse", "udpipe", "stopwords", "wordcloud2"))
+
+library(tidyverse)
+library(udpipe)
+library(stopwords)
+library(wordcloud2)
+
+#setwd("Documents/Sopsy/KyselyHaastatteluTutkimus")
+
+# Ladataan suomen kielen kielimalli (lataa tiedoston työhakemistoon ensimmäisellä kerralla)
+malli_tiedosto <- udpipe_download_model(language = "finnish-tdt")
+ud_malli <- udpipe_load_model(malli_tiedosto$file_model)
+
+# ==============================================================================
+# 2. SÄÄDETTÄVÄT MUUTTUJAT (Muokkaa näitä tarpeen mukaan)
+# ==============================================================================
+kansio_polku <- "Haastikset"                     # Kansion nimi, jossa .txt-tiedostot sijaitsevat
+min_sanan_pituus <- 3 # Sanapilveen ja kuvaajaan otettavien sanojen minimipituus
+top_n_sanat <- 20                                  # Kuinka monta yleisintä sanaa näytetään pylväskuvaajassa
+#sallitut_sanaluokat <- c("NOUN")    # NOUN = substantiivi, VERB = verbi, ADJ = adjektiivi
+sallitut_sanaluokat <- c("NOUN", "VERB", "ADJ")    # NOUN = substantiivi, VERB = verbi, ADJ = adjektiivi
+
+# ==============================================================================
+# 3. TEKSTITIEDOSTOJEN LATAUS
+# ==============================================================================
+# ==============================================================================
+# 3. TEKSTITIEDOSTOJEN LATAUS
+# ==============================================================================
+tiedostot <- list.files(path = kansio_polku, pattern = "\\.txt$", full.names = TRUE)
+
+aineisto <- tibble(
+  tiedosto = basename(tiedostot),
+  teksti = map_chr(tiedostot, ~ {
+    koodaus <- guess_encoding(.x)$encoding[1]
+    if (is.na(koodaus)) koodaus <- "WINDOWS-1252"
+    
+    rivit <- read_lines(.x, locale = locale(encoding = koodaus))
+    paste(rivit, collapse = " ")
+  })
+)
+# ==============================================================================
+# 4. LEMMATISAATIO JA SANALUOKKIEN TUNNISTUS
+# ==============================================================================
+# Suoritetaan tekstin jäsentäminen, perusmuotoistaminen ja sanaluokkien (upos) tunnistus
+
+annotointi <- udpipe_annotate(ud_malli, x = aineisto$teksti, doc_id = aineisto$tiedosto)
+sanat_df <- as_tibble(annotointi)
+
+# ==============================================================================
+# 5. PUHDISTUS, SANALUOKKARAJAUS JA HUKKASANOJEN POISTO
+# ==============================================================================
+suomi_hukkasanat <- stopwords("fi", source = "snowball")
+omat_hukkasanat <- c("kysymys", "haastateltava","haastattelija","sellainen","semmoinen", "tavalla", "käyttää",
+                     "littyä",
+                     "tehdä","niinku", "tota", "et", "ku", "sit", "joo", "eli", "no", "siis", "olla", "voida", "saada", "tulla")
+kaikki_hukkasanat <- unique(c(suomi_hukkasanat, omat_hukkasanat))
+
+puhdistetut_sanat <- sanat_df %>%
+  # Otetaan mukaan VAIN määritellyt sanaluokat (substantiivit, verbit, adjektiivit)
+  filter(upos %in% sallitut_sanaluokat) %>%
+  # Muutetaan perusmuoto (lemma) pieniksi kirjaimiksi
+  mutate(lemma = tolower(lemma)) %>%
+  # Poistetaan hukkasanat
+  filter(!lemma %in% kaikki_hukkasanat) %>%
+  # Suodatetaan sanat määritellyn minimipituuden mukaan
+  filter(nchar(lemma) >= min_sanan_pituus) %>%
+  # Poistetaan mahdolliset tyhjät arvot (NA)
+  filter(!is.na(lemma)) %>%
+  # Muutetaan sanaluokkien koodit suomenkielisiksi selitteiksi kuvaajaa varten
+  mutate(sanaluokka = case_when(
+    upos == "NOUN" ~ "Substantiivi",
+    upos == "VERB" ~ "Verbi",
+    upos == "ADJ"  ~ "Adjektiivi",
+    TRUE ~ upos
+  ))
+
+# Lasketaan sanojen esiintymistiheydet (huomioidaan myös sanaluokka)
+frekvenssit <- puhdistetut_sanat %>%
+  count(lemma, sanaluokka, sort = TRUE) %>%
+  rename(word = lemma, freq = n)
+
+# ==============================================================================
+# 6. SANAPILVI (WORDCLOUD)
+# ==============================================================================
+# Yhdistetään mahdolliset saman perusmuodon eri sanaluokat sanapilveä varten
+sanapilvi_data <- frekvenssit %>%
+  group_by(word) %>%
+  summarise(freq = sum(freq), .groups = "drop") %>%
+  slice_max(freq, n = 150)
+
+sanapilvi <- wordcloud2(sanapilvi_data, size = 0.7, color = "random-dark", backgroundColor = "white")
+print(sanapilvi)
+
+# ==============================================================================
+# 7. FREKVENSSIKUVAAJA YLEISIMMISTÄ SANOISTA (VÄRIKOODATTUNA SANALUOKITTAIN)
+# ==============================================================================
+kuvaaja <- frekvenssit %>%
+  slice_max(freq, n = top_n_sanat) %>%
+  ggplot(aes(x = reorder(word, freq), y = freq, fill = sanaluokka)) +
+  geom_col() +
+  coord_flip() +
+  scale_fill_manual(values = c(
+    "Substantiivi" = "#2b5c8f",
+    "Verbi" = "#e07a5f",
+    "Adjektiivi" = "#3d85c6"
+  )) +
+  labs(
+    title = paste("Yleisimmät", top_n_sanat, "sisältösanaa haastatteluaineistossa"),
+    subtitle = paste("Substantiivit, verbit ja adjektiivit (vähintään", min_sanan_pituus, "merkkiä)"),
+    x = "Sana (perusmuoto)",
+    y = "Esiintymiskerrat (kpl)",
+    fill = "Sanaluokka"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    plot.title = element_text(face = "bold"),
+    legend.position = "bottom"
+  )
+
+print(kuvaaja)
+
+
+
+```
+
+<br> <br>
+
+## Sanaverkosto
+
+```{r}
+#| eval: false
+#| code-fold: true
+#| code-summary: "Näytä koodi"
+
+
+# ==============================================================================
+# 1. TARVITTAVIEN PAKETTIEN ASENNUS JA LATAUS
+# ==============================================================================
+# Poista kommenttimerkit (#) alla olevista riveistä, jos paketteja ei ole vielä asennettu:
+#install.packages(c("igraph", "ggraph"))
+
+library(tidyverse)
+library(udpipe)
+library(stopwords)
+library(igraph)
+library(ggraph)
+
+#setwd("omakansio")
+
+# Ladataan suomen kielen kielimalli (käyttää jo aiemmin ladattua mallia, jos se on työhakemistossa)
+malli_tiedosto <- udpipe_download_model(language = "finnish-tdt")
+ud_malli <- udpipe_load_model(malli_tiedosto$file_model)
+
+# ==============================================================================
+# 2. SÄÄDETTÄVÄT MUUTTUJAT (Muokkaa näitä tarpeen mukaan)
+# ==============================================================================
+kansio_polku <- "Haastikset"                     # Kansion nimi, jossa .txt-tiedostot sijaitsevat
+min_sanan_pituus <- 3                              # Mukaan otettavien sanojen minimipituus
+sallitut_sanaluokat <- c("NOUN", "VERB", "ADJ")    # NOUN = substantiivi, VERB = verbi, ADJ = adjektiivi
+
+# Verkostoanalyysin asetukset:
+sanaikkuna <- 2        # Kuinka monen sanan säteellä sanojen yhteisesiintymä lasketaan (esim. 2 = vierekkäiset ja yhden sanan päässä olevat)
+top_n_parit <- 20      # Kuinka monta yleisintä sanaparia piirretään verkostoon (pitää kuvaajan luettavana)
+
+# ==============================================================================
+# 3. TEKSTITIEDOSTOJEN LATAUS JA LEMMATISAATIO
+# ==============================================================================
+tiedostot <- list.files(path = kansio_polku, pattern = "\\.txt$", full.names = TRUE)
+
+# KORJAUS 1: Tunnistetaan tiedoston koodaus automaattisesti ja luetaan se siististi UTF-8:na
+aineisto <- tibble(
+  tiedosto = basename(tiedostot),
+  teksti = map_chr(tiedostot, ~ {
+    koodaus <- guess_encoding(.x)$encoding[1]
+    if (is.na(koodaus)) koodaus <- "WINDOWS-1252"
+    
+    rivit <- read_lines(.x, locale = locale(encoding = koodaus))
+    paste(rivit, collapse = " ")
+  })
+)
+
+# Jäsennetään teksti (säilyttää tiedosto- ja lausetunnisteet doc_id ja sentence_id)
+annotointi <- udpipe_annotate(ud_malli, x = aineisto$teksti, doc_id = aineisto$tiedosto)
+sanat_df <- as_tibble(annotointi)
+
+# ==============================================================================
+# 4. AINEISTON PUHDISTUS JA SUODATUS
+# ==============================================================================
+suomi_hukkasanat <- stopwords("fi", source = "snowball")
+omat_hukkasanat <- c("kysymys", "puhua", "tosi", "nääi", "niinku", "tota", "et", "ku", "sit", "joo", "eli", "no", "siis", 
+                     "olla", "voida", "saada", "tulla", "mää", "minä", "haastateltava", "haastattelija")
+kaikki_hukkasanat <- unique(c(suomi_hukkasanat, omat_hukkasanat))
+
+puhdistetut_sanat <- sanat_df %>%
+  filter(upos %in% sallitut_sanaluokat) %>%
+  mutate(lemma = tolower(lemma)) %>%
+  filter(!lemma %in% kaikki_hukkasanat) %>%
+  filter(nchar(lemma) >= min_sanan_pituus) %>%
+  filter(!is.na(lemma))
+
+# ==============================================================================
+# 5. CO-OCCURRENCE (YHTEISESINTYMIS) -ANALYYSI
+# ==============================================================================
+# KORJAUS 2: Yhdistetään doc_id ja sentence_id paste()-funktiolla c()-funktion sijaan
+yhteisesiintymat <- cooccurrence(
+  x = puhdistetut_sanat$lemma,
+  relevant = rep(TRUE, nrow(puhdistetut_sanat)),
+  group = paste(puhdistetut_sanat$doc_id, puhdistetut_sanat$sentence_id, sep = "_"),
+  skipgram = sanaikkuna
+)
+
+# Muutetaan tulos siistiksi taulukoksi ja valitaan yleisimmät sanaparit verkostoon
+verkosto_data <- as_tibble(yhteisesiintymat) %>%
+  filter(term1 != term2) %>% # Poistetaan sanan paritukset itsensä kanssa
+  slice_max(cooc, n = top_n_parit)
+
+# ==============================================================================
+# 6. VERKOSTOKUVAAJAN (NETWORK GRAPH) LUONTI
+# ==============================================================================
+# Luodaan verkosto-objekti igraph-paketilla
+verkosto_objekti <- graph_from_data_frame(verkosto_data, directed = FALSE)
+
+# Lasketaan jokaiselle sanalle (solmulle) yhteyksien määrä solmun koon säätämistä varten
+V(verkosto_objekti)$yhteydet <- degree(verkosto_objekti)
+
+# Asetetaan satunnaislukugeneraattorin siemen, jotta verkoston asettelu pysyy aina samana
+set.seed(123)
+
+# Piirretään verkosto ggraph-paketilla
+verkosto_kuvaaja <- ggraph(verkosto_objekti, layout = "fr") + # "fr" = Fruchterman-Reingold -asettelu
+  # Piirretään viivat (yhteydet sanojen välillä). Viivan paksuus ja tummuus kertovat yhteisesiintymien määrän.
+  geom_edge_link(
+    aes(width = cooc, alpha = cooc),
+    color = "#5c768d",
+    show.legend = TRUE
+  ) +
+  scale_edge_width(range = c(0.5, 3), name = "Yhteisesiintymät (kpl)") +
+  scale_edge_alpha(range = c(0.3, 0.9), guide = "none") +
+  # Piirretään solmut (sanat). Solmun koko riippuu siitä, moneenko muuhun sanaan se liittyy.
+  geom_node_point(
+    aes(size = yhteydet),
+    color = "#2b5c8f",
+    show.legend = FALSE
+  ) +
+  scale_size(range = c(3, 10)) +
+  # Lisätään sanojen tekstit siten, etteivät ne mene päällekkäin (repel = TRUE)
+  geom_node_text(
+    aes(label = name),
+    repel = TRUE,
+    size = 3.8,
+    fontface = "bold",
+    color = "#1a1a1a",
+    bg.color = "white",
+    bg.r = 0.15
+  ) +
+  labs(
+    title = "Sanojen yhteisesiintymisverkosto (Co-occurrence Network)",
+    subtitle = paste("Top", top_n_parit, "yleisintä sanaparia lauseiden sisällä (sanaikkuna:", sanaikkuna, "sanaa)")
+  ) +
+  theme_void(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", margin = margin(b = 5)),
+    plot.subtitle = element_text(color = "gray30", margin = margin(b = 15)),
+    legend.position = "bottom",
+    plot.margin = margin(15, 15, 15, 15)
+  )
+
+# Näytetään verkostokuvaaja
+print(verkosto_kuvaaja)
+
+
+```
