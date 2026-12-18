@@ -380,7 +380,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#tutkimuksen-suunnittelu" id="toc-tutkimuksen-suunnittelu" class="nav-link" data-scroll-target="#tutkimuksen-suunnittelu"><span class="header-section-number">29.3</span> Tutkimuksen suunnittelu</a></li>
   <li><a href="#tulevaisuusnäkemysten-ja-opiskelun-imun-yhteydet-tutkimussuunnitelma" id="toc-tulevaisuusnäkemysten-ja-opiskelun-imun-yhteydet-tutkimussuunnitelma" class="nav-link" data-scroll-target="#tulevaisuusnäkemysten-ja-opiskelun-imun-yhteydet-tutkimussuunnitelma"><span class="header-section-number">29.4</span> Tulevaisuusnäkemysten ja opiskelun imun yhteydet – Tutkimussuunnitelma</a></li>
   <li><a href="#luento-02.11" id="toc-luento-02.11" class="nav-link" data-scroll-target="#luento-02.11"><span class="header-section-number">29.5</span> Luento 02.11</a></li>
-  <li><a href="#luento-09.11." id="toc-luento-09.11." class="nav-link" data-scroll-target="#luento-09.11."><span class="header-section-number">29.6</span> Luento 09.11.</a></li>
+  <li><a href="#laadullinen-sisällönanalyysi-luento-09.11." id="toc-laadullinen-sisällönanalyysi-luento-09.11." class="nav-link" data-scroll-target="#laadullinen-sisällönanalyysi-luento-09.11."><span class="header-section-number">29.6</span> Laadullinen sisällönanalyysi (Luento 09.11.)</a></li>
+  <li><a href="#tekstiaineiston-automaattinen-analysointi-luento-ma-16.11" id="toc-tekstiaineiston-automaattinen-analysointi-luento-ma-16.11" class="nav-link" data-scroll-target="#tekstiaineiston-automaattinen-analysointi-luento-ma-16.11"><span class="header-section-number">29.7</span> Tekstiaineiston automaattinen analysointi (Luento Ma 16.11)</a></li>
+  <li><a href="#kyselytutkimus-luento-23.11" id="toc-kyselytutkimus-luento-23.11" class="nav-link" data-scroll-target="#kyselytutkimus-luento-23.11"><span class="header-section-number">29.8</span> Kyselytutkimus (Luento 23.11)</a></li>
+  <li><a href="#faktorianalyysi-30.11.-luento" id="toc-faktorianalyysi-30.11.-luento" class="nav-link" data-scroll-target="#faktorianalyysi-30.11.-luento"><span class="header-section-number">29.9</span> Faktorianalyysi (30.11. luento)</a></li>
   </ul>
 </nav>
     </div>
@@ -538,8 +541,8 @@ ul.task-list li input[type="checkbox"] {
 <li>ajatusrakennelma, jonka tutkija luo</li>
 </ul>
 </section>
-<section id="luento-09.11." class="level2" data-number="29.6">
-<h2 data-number="29.6" class="anchored" data-anchor-id="luento-09.11."><span class="header-section-number">29.6</span> Luento 09.11.</h2>
+<section id="laadullinen-sisällönanalyysi-luento-09.11." class="level2" data-number="29.6">
+<h2 data-number="29.6" class="anchored" data-anchor-id="laadullinen-sisällönanalyysi-luento-09.11."><span class="header-section-number">29.6</span> Laadullinen sisällönanalyysi (Luento 09.11.)</h2>
 <p>haastattelun jälkeen</p>
 <ul>
 <li><p>äänitallenne p-ryhmähakemistoon</p></li>
@@ -655,6 +658,614 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Sisällönanalyysissä tulokset voivat helpommin vaihdella tutkijasta riippuen</p></li>
 </ul></li>
 </ul>
+</section>
+<section id="tekstiaineiston-automaattinen-analysointi-luento-ma-16.11" class="level2" data-number="29.7">
+<h2 data-number="29.7" class="anchored" data-anchor-id="tekstiaineiston-automaattinen-analysointi-luento-ma-16.11"><span class="header-section-number">29.7</span> Tekstiaineiston automaattinen analysointi (Luento Ma 16.11)</h2>
+<ul>
+<li>Etsitään säännönmukaisuuksia, teemoja ja tunnesävyjä laajoista tekstiaineistoista</li>
+</ul>
+<!-- -->
+<ul>
+<li>Mahdollistaa laajan aineiston analyysin</li>
+</ul>
+<!-- -->
+<ul>
+<li>Tuo esiin mahdollisesti teemoja, joita lukeminen ei paljasta</li>
+</ul>
+<p>NLP = Natural Language Processing</p>
+<p>Sanafrekvenssi</p>
+<ul>
+<li>haastattelussa esiintyvien sanojen frekvenssit</li>
+</ul>
+<p>Sanapilvi</p>
+<ul>
+<li>visualisointi sanojen frekvensseille</li>
+</ul>
+<p>Sanaparit</p>
+<ul>
+<li><p>co-occurence network</p></li>
+<li><p>yhdessä esiintyvien sanojen verkosto</p></li>
+</ul>
+<p>Aihemallinnus</p>
+<ul>
+<li>topic modelling</li>
+</ul>
+<p>Voi tehdä Atlas.ti tai r-stdudiolla</p>
+<ul>
+<li><p>Rstudiolla onnistuu joka tapauksessa</p></li>
+<li><p>ÄLÄ ANNA AINEISTOA TEKOÄLYLLE!!</p>
+<ul>
+<li><p>ei ole kysytty lupaa tutkittavilta</p></li>
+<li><p>tietosuojan &amp; tietoturvan takia syytä olla varovainen</p></li>
+</ul></li>
+</ul>
+<p>Esikäsittely</p>
+<ul>
+<li><p>Tekstitiedostojen automaattinen luku kansiosta</p></li>
+<li><p>Suomen kielen erityispiirteet huomioon</p></li>
+<li><p>kaikki sanat perusmuotoon (lemmatisaatio, perusmuotoistaminen)</p>
+<ul>
+<li><p>Tämä pakko tehdä</p></li>
+<li><p>Ei saa käyttää tekoälyä</p></li>
+</ul></li>
+<li><p>eri sanaluokkien tunnistaminen –&gt; helppo filtteröidä pois hukkasanoja</p></li>
+<li><p>Hukkasanojen tunnistaminen (stopword removal; stop list) -&gt; suomalainen sanalista + omat sanat</p></li>
+<li><p>Tämä tärkeää tehdä</p></li>
+</ul>
+<p>Visualisoinnit</p>
+<ul>
+<li><p>Sanojen frekvenssit sanapilvenä tai pylväskaaviona</p></li>
+<li><p>Sanaverkosto (Co-occurrence network)</p></li>
+<li><p>Aihemallinnus (Topic modelling)</p>
+<ul>
+<li>teemojen väliset yhteydet haastatteluaineistossa</li>
+</ul></li>
+</ul>
+<p>Säädettävät asiat</p>
+<ul>
+<li><p>Kaikki sanaluokat mukaan?</p>
+<ul>
+<li>Kaikki? vain substantiivit? Vain substantiivit, verbit ja adjektiivit?</li>
+</ul></li>
+<li><p>Mitkä hukkasanat pois?</p>
+<ul>
+<li>Vain automaattiset vai omat mukaan? Onko ”asia” hukkasana?</li>
+</ul></li>
+<li><p>Kuinka pitkiä sanoja mukaan?</p>
+<ul>
+<li>esim. 3-7, miten vaikuttaa</li>
+</ul></li>
+<li><p>Kuinka monta yleisintä kuvaan?</p></li>
+</ul>
+<p>Tulosten tulkinta</p>
+<ul>
+<li><p>Mitä tulos tarkoittaa</p></li>
+<li><p>Voiko sanafrekvensseistä päätellä jotakin. Kertooko mistään mitään.</p></li>
+<li><p>Saako parametrejä säätämällä haluamansa tuloksen?</p></li>
+<li><p>Tavoite ehkä enemmän antaa tukea sisällönanalyysille, kuvaa minkälainen aineisto on kyseessä</p></li>
+</ul>
+<p>Aina sama esikäsittely</p>
+<ul>
+<li><p>Perusmuotoistaminen</p></li>
+<li><p>Sanaluokkien tunnistus</p></li>
+</ul>
+<p>Sanafrekvenssit</p>
+<p>Visualisuointi</p>
+<p>Yhteisesiintymien laskenta</p>
+<ul>
+<li><p>millä välein, kuinka monta sanaa saa olla välissä</p></li>
+<li><p>Visualisointi network graph, sankey/alluvial kaavio</p></li>
+</ul>
+<p>Aihemallinnus</p>
+<ul>
+<li><p>voi olla hankalaa ja pieni aineisto ei välttämättä toimi</p></li>
+<li><p>LDA (Latent Didrichlet Allocation)</p>
+<ul>
+<li>mitkä sanat esiintyvtät</li>
+</ul></li>
+<li><p>STM (Structural Topic Model)</p>
+<ul>
+<li>Ottaa huomioon myös metatiedeot</li>
+</ul></li>
+</ul>
+<p>Verkostoanalyysi</p>
+<ul>
+<li><p>graph theory, solmut (nodes) ja niiden väliset suhteet (edges)</p></li>
+<li><p>Ekaks teksti muokattava verkostomuotoon</p>
+<ul>
+<li><p>co occurrence networks</p></li>
+<li><p>Syntaksiset ja semanttiset graafit</p></li>
+<li><p>Dokumentti ja entiteettiverkostot</p></li>
+</ul></li>
+<li><p>Keskeisyysmitat</p>
+<ul>
+<li><p>Centrality measures</p></li>
+<li><p>TextRank ja LexRank</p></li>
+</ul></li>
+<li><p>Yhteisöjen tunnistus</p></li>
+<li><p>R-skriptissä sanaikkuna määrittää monenko sanan päähän yhteydet katsotaan</p></li>
+</ul>
+<p>R-studio</p>
+<ul>
+<li><p>udpipe paketti</p>
+<ul>
+<li><p>Perusmuotoistaminen (lemmatisaatio)</p></li>
+<li><p>sanaluokkien tunnistus</p></li>
+</ul></li>
+</ul>
+<p>Atlas.ti</p>
+<p>Palautettava työ</p>
+<ul>
+<li>Koodaukseen annetaan kaikkien ryhmien litteraatit ja niistä saa itse valita haluamansa mukaan.</li>
+</ul>
+<p><br><br></p>
+</section>
+<section id="kyselytutkimus-luento-23.11" class="level2" data-number="29.8">
+<h2 data-number="29.8" class="anchored" data-anchor-id="kyselytutkimus-luento-23.11"><span class="header-section-number">29.8</span> Kyselytutkimus (Luento 23.11)</h2>
+<p>Tällä viikolla:</p>
+<ul>
+<li><p>sisällönanalyysit loppuun</p></li>
+<li><p>automaattinen sisällönanalyysi</p></li>
+<li><p>kyselytutkimus</p></li>
+<li><p>Tutkimusraportin palautus: 21.12</p></li>
+</ul>
+<p>Psykometriikka</p>
+<ul>
+<li><p>Psykaan liittyvä tieteenala, jossa hyödynnetään matematiikkaa ja tilastotiedettä psykologisten ilmiöiden mittaukseen</p></li>
+<li><p>latentit tekijät</p></li>
+</ul>
+<p>Epäsuora mittaaminen ja operationalisointi</p>
+<ul>
+<li><p>Itseraportointi</p></li>
+<li><p>Behavioraaliset vasteet</p></li>
+</ul>
+<p>Psykometrinen testi</p>
+<ul>
+<li><p>standardoitu proseduuri, jossa tiettyä ilmiötä pyritään kuvaamaan tietyllä asteikolla tai luokalla</p>
+<ul>
+<li><p>pyritään ennustamaan käyttäytymistä, joka ei suoraan liity kyseessä olevaan testiin</p></li>
+<li><p>Normipainotteinen</p>
+<ul>
+<li>verrataan tuloksia laajaan väestöön</li>
+</ul></li>
+<li><p>Kriteeripainotteinen</p>
+<ul>
+<li>verrataan tuloksia vain tietyn kriteerin esim. pistemäärän ylittymiseen</li>
+</ul></li>
+<li><p>Lähes kaikki hyvät yksilötestit ovat normipainotteisia</p></li>
+</ul></li>
+</ul>
+<p>Kyselylomakkeet ja mittarit</p>
+<ul>
+<li><p>Kyselytutkimus ei sovi</p>
+<ul>
+<li><p>kun halutaan tarkkaa objektiivista käyttäytymistietoa</p></li>
+<li><p>kun aihe on erittäin arkaluontoinen</p></li>
+<li><p>kun vastaajilla on luki- tai kielivaikeuksia</p></li>
+</ul></li>
+</ul>
+<p>Kyselytutkimus</p>
+<ul>
+<li><p>vahvuudet</p>
+<ul>
+<li><p>sopii moniin ilmiöihin</p></li>
+<li><p>helppoa ja halpaa</p></li>
+<li><p>laaja ulotettavuus ja saavutettavuus</p></li>
+<li><p>anonyymius</p></li>
+<li><p>mahdollistaa standardoidut tilastoanalyysit</p></li>
+<li><p>joustavuus tiedonkeruussa</p></li>
+</ul></li>
+<li><p>heikkoudet</p>
+<ul>
+<li><p>tsearvioon perustuva mittaus</p></li>
+<li><p>sosiaalinen toivottavuus, recall bias yms.</p></li>
+<li><p>vastauskato ja edustavuusongelmat</p></li>
+<li><p>mittausvirheet ja väärinymmärykset kysymyksissä</p></li>
+<li><p>Pinnallinen tieto</p></li>
+<li><p>Lukutaito-, kieli- ja kulttuuririippuvuus</p></li>
+<li><p>Herkkyys huonoille kyselysuunnittelulle ja toteutukselle</p>
+<ul>
+<li><p>systemaattinen bias</p></li>
+<li><p>vastausväsymys</p></li>
+</ul></li>
+</ul></li>
+</ul>
+<p>Yleisimmät vinoumat</p>
+<ul>
+<li><p>Myöntelytaipumus</p>
+<ul>
+<li><p>vastataan ”samaa mieltä” tai ”eri mieltä”</p></li>
+<li><p>kannattaa kääntää osa kyssäreistä negatiivisiksi</p></li>
+</ul></li>
+<li><p>Ääripäävasteet</p>
+<ul>
+<li><p>Käytetään vain asteikon ääripäitä</p></li>
+<li><p>Ehkäisy: selitä asteikko, rohkaise käyttämään koko asteikkoa, riittävä asteikon pituus</p></li>
+</ul></li>
+<li><p>Keskikohtaan takertuminen</p>
+<ul>
+<li><p>Valitaan usein neutraali keskikohta</p>
+<ul>
+<li>Harkitse parillisia asteikkoja; konkretisoi vaihtoehdot, käytä esimerkkejä</li>
+</ul></li>
+</ul></li>
+<li><p>Sosiaalinen suotavuus</p>
+<ul>
+<li><p>Halutaan antaa hyvä kuva itsesta -&gt; ali / yliraportointia</p></li>
+<li><p>Ehkäisy: anonyymius, epäsuorat kysymykset,</p></li>
+</ul></li>
+<li><p>Huolimaton vastaaminen</p>
+<ul>
+<li>satunnaiset tai mekaaniset vastaukset ”straightlining”</li>
+</ul></li>
+<li><p>Haloefekti</p>
+<ul>
+<li>yksi yleisvaikutelma värittää kaikki arviot</li>
+</ul></li>
+<li><p>Konteksti / järjestysvaikutus</p>
+<ul>
+<li>Aiemmat kysymykset vaikuttavat myöhempiin</li>
+</ul></li>
+<li><p>Viiteryhmävaikutus</p>
+<ul>
+<li>Arvio perustuu omaan ympäristöön, ei objektiiviseen tasoon</li>
+</ul></li>
+<li><p>Asteikon visuaalinen bias</p>
+<ul>
+<li>Ulkoasu ohjaa vastausta (esim. korostunut ensimmäinen vaihtoehto)</li>
+</ul></li>
+<li><p>Sanamuotobias</p>
+<ul>
+<li>Johdatteleva tai monimutkainen muotoilu vääristää vastauksia</li>
+</ul></li>
+</ul>
+<p><br><br></p>
+<p>Mittarin kehittämisprosessi</p>
+<p><br><br></p>
+<p>Konstruktiot ja mittarit</p>
+<ul>
+<li><p>Psykologinen konstruktio = teoreettinen ilmiö, jota ei voida mitata suoraan</p>
+<ul>
+<li>esim. ahdistuneisuus, minäpystyvyys, hyvinvointi, luottamus</li>
+</ul></li>
+<li><p>Konstruktio määritellään teorian ja aimman tutkimuksen pohjalta</p></li>
+<li><p>Askeleet mittarin kehitykseen</p>
+<ul>
+<li><p>Tutkimuskysymys -&gt; konstruktiot</p></li>
+<li><p>Konstruktiot -&gt; indikaattorit</p></li>
+<li><p>Indikaattorit -&gt; kysymykset / tehtävät</p></li>
+</ul></li>
+</ul>
+<p>Summamuuttujat</p>
+<ul>
+<li>yksittäisestä kysymyksestä ei yleensä saa juuri mitään irti. Parempi siis yhdistää samaan ulottuvuuteen kuuluvat summamuuttujaksi ja tehdä analyysit siitä.</li>
+</ul>
+<p>Vastausasteikot</p>
+<ul>
+<li><p>Likert asteikot</p></li>
+<li><p>frekvenssiasteikot</p></li>
+<li><p>intesiteettiasteikot</p></li>
+<li><p>arviointiasteikot</p></li>
+<li><p>semanttinen differentiaali</p>
+<ul>
+<li>osgoofin asteikko</li>
+</ul></li>
+<li><p>Visuaaliset analogia-asteikot (VAS)</p></li>
+<li><p>Slider-asteikot</p></li>
+<li><p>Net Promoter Score</p></li>
+<li><p>Kyllä / Ei / En tiedä (Dikotomia)</p></li>
+<li><p>Järjestystehtävät (ranking)</p></li>
+<li><p>CATA (Check all that apply)</p>
+<ul>
+<li>monta vaihtoehtoa valittavana</li>
+</ul></li>
+<li><p>Avoin vastaus (open-ended response)</p></li>
+</ul>
+<p><br><br></p>
+<p>Kysymysten laadinta ja lomakkeen rakenne</p>
+<ul>
+<li><p>yksiselitteiset kysymykset</p></li>
+<li><p>selkeä ymmärrettävä kieli</p></li>
+<li><p>kysymys mittaa vain yhtä asiaa kerrallaan</p></li>
+<li><p>vastaukset kattavat kaikki olennaiset vaihtoehdot</p></li>
+<li><p>asteikko on tasapainossa ja looginen</p></li>
+<li><p>kysymys ei johdattele vastaajaa</p></li>
+<li><p>käytä selkeitä ajanjaksoja</p></li>
+<li><p>kohderyhmä tuntee käsitteet</p></li>
+</ul>
+<p><br></p>
+<p>Huonoja kysymyksiä</p>
+<ul>
+<li><p>kaksoiskysymys (mittaa kahta asiaa)</p></li>
+<li><p>kaksoisnegatiivinen</p></li>
+<li><p>Johdatteleva kysymys</p></li>
+<li><p>Oletuksia sisältävä kysymys</p></li>
+<li><p>Epäselvä tai epämääräinen kysymys</p></li>
+<li><p>Jargon tai liian monimutkainen kieli</p></li>
+<li><p>Liian tarkka tai pitkä muistijakso (recall bias)</p></li>
+<li><p>Absoluuttikategoriat</p></li>
+<li><p>Ei-kattavat vastausvaihtoehdot</p></li>
+<li><p>Päällekkäiset vastausvaihtoehdot</p></li>
+<li><p>Asteikko ei vastaa kysymystä Epäselvä aikarajaus</p></li>
+</ul>
+<p>Latentti mittari</p>
+<ul>
+<li><p>kysytään 3-5 kertaa samaan ulottuvuuteen liittyviä asioita</p>
+<ul>
+<li>jos hyvä mittari niin korreloivat vahvasti</li>
+</ul></li>
+</ul>
+<p><br></p>
+<p>Kysymysten järjestys &amp; vastauskato</p>
+<ul>
+<li>jos aineisto tallentuu koko ajan ja pitkä kysymys, niin silloin voi laittaa alkuun tärkeimmät kysymykset</li>
+</ul>
+<p><br></p>
+<p>Reliabiliteetti eli luotettavuus</p>
+<ul>
+<li><p>Antaako testi aina saman tuloksen?</p></li>
+<li><p>Miten arvioidaan</p>
+<ul>
+<li><p>test-retest</p></li>
+<li><p>Sisäinen johdonmukaisuus (Cronbachin alfa)</p></li>
+<li><p>tyypillisin testi</p></li>
+<li><p>McDonaldsin Omega vaihtoehto</p>
+<ul>
+<li>parempi kuin Cronbachin alfa</li>
+</ul></li>
+<li><p>Tutkimuksessa 0.6 on tyydyttävä reliabiliteetti ja 0.8 hyvä</p></li>
+<li><p>Yksilötutkimuksessa pitäisi olla lähempänä 0.9</p></li>
+<li><p>Puolitusmenetelmä (split-half)</p></li>
+<li><p>jaetaan samaa asiaa mittaavat muuttujat kahteen osaan satunnaisesti ja verrataan niiden korrelaatiota</p></li>
+<li><p>Spearman-Brown relibialiteetti</p></li>
+</ul></li>
+</ul>
+<p><br><br></p>
+<p>Validiteetti</p>
+<ul>
+<li><p>Mittaako testi oikeaa ilmiötä?</p></li>
+<li><p>Validiteetin osa-alueet (ja testitavat)</p>
+<ul>
+<li><p>sisältö</p></li>
+<li><p>asiantuntija-arvio</p></li>
+<li><p>tarkastetaan teorian ja aiemman tutkimuksen perusteella</p></li>
+<li><p>rakenne</p>
+<ul>
+<li><p>testataan tilastollisesti</p>
+<ul>
+<li>eksploratiivinen faktorianalyysi – konfirmatorinen faktorianalyysi</li>
+</ul></li>
+<li><p>malli vastaa teoreettista rakennetta</p></li>
+<li><p>kovergentti ja diskriminantti &nbsp;</p>
+<ul>
+<li><p>faktorianalyysin kannalta olennaisia</p></li>
+<li><p>diskriminantti -&gt; erotteluvaliditeetti eli eri osiot eivät korreloi keskenään</p></li>
+<li><p>konvergentti -&gt; samaan osioon kuuluvat korreloivat keskenään</p></li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li><p>kriteerivaliditeetti</p>
+<ul>
+<li><p>verrataan ulkoiseen mittariin</p>
+<ul>
+<li>pätevän ilmiön samanaikainen mittaus (concurrent validity) – ennustavuus (predictive validity)</li>
+</ul></li>
+<li><p>ennuste ja rinnakkaisvaliditeetti</p>
+<ul>
+<li>Ennuste: ennustaako mittaus jotain tiettyä samaa ilmiötä</li>
+</ul></li>
+</ul></li>
+<li><p>kasvovaliditeetti</p>
+<ul>
+<li><p>kysymysten näiennäinen järkevyys vastaajan ja asiantuntijoiden silmin</p></li>
+<li><p>Ei tilastollinen, mutta tärkeä arvio</p></li>
+</ul></li>
+</ul>
+<p><br></p>
+<p>Mikä vaikuttaa vastauskäyttäytymiseen</p>
+<ul>
+<li><p>kyselyn ominaisuudet</p></li>
+<li><p>tilanne ja konteksti</p></li>
+<li><p>motivaatiotekijät</p></li>
+</ul>
+<p><br><br></p>
+<p>Lomakkeiden kääntäminen</p>
+<ul>
+<li>Translation – Back translation: käännetään suomeksi ja sitten takaisin englanniksi toisen kääntäjän toimesta. Verrataan eroja ja korjataan</li>
+</ul>
+<p>Pilotointi ja testaus</p>
+<p>Tietosuoja</p>
+<ul>
+<li><p>tietoon perustuva suostumus</p></li>
+<li><p>vapaaehtoisuus</p></li>
+<li><p>tunnisteet pois</p></li>
+<li><p>raportointi ryhmätasolla</p></li>
+</ul>
+<p><br></p>
+<p>Aineiston minimointi</p>
+<ul>
+<li>ei kerätä turhaa tietoa</li>
+</ul>
+<p><br><br></p>
+<p>Mittausinvarianssi</p>
+<ul>
+<li>mittaustulos ei muutu, vaikka taustalla olevat tekijät muuttuvat</li>
+</ul>
+<p>Mittausmalli</p>
+<ul>
+<li><p>Teoreettinen rakenne, joka perustuu teoriaan, tai aikaisempaan tutkimukseen, tai on tutkijan valistunut arvaus</p></li>
+<li><p>Kyselyä rakennettaessa kannattaa pohtia mitä haluaa mitata ja mitkä kysymykset mittaisivat haluttua asiaa parhaiten</p>
+<ul>
+<li>rakennevaliditeetti; osion sisällä vahva yhteys; osioiden välillä heikko yhteys</li>
+</ul></li>
+</ul>
+<p>Latenttien muuttujien asteikot ja tilastolliset menetelmät</p>
+<ul>
+<li><p>välimatka</p>
+<ul>
+<li>faktorianalyysi</li>
+</ul></li>
+<li><p>Nominaali</p>
+<ul>
+<li>(M)IRT analyysi</li>
+</ul></li>
+</ul>
+<p><br></p>
+<p>Myers briggsillä ei ole mitään teoreettista pohjaa</p>
+<p><br></p>
+<p>Erilaisia mittausmalleja</p>
+<ul>
+<li><p>Ortogonaalinen faktorimalli</p>
+<ul>
+<li><p>faktorit riippumattomia toisistaan</p></li>
+<li><p>muuttujat voivat latautua useille faktoreille</p></li>
+<li><p>lataukset erisuuret</p></li>
+<li><p>mittausvirheet voivat olla erisuuret, mutta ovat korreloimattomia</p></li>
+</ul></li>
+<li><p>Vino (oblique) faktorimalli</p>
+<ul>
+<li><p>Faktorit korreeloivat</p></li>
+<li><p>muuttujat voivat latautua useille faktrriella</p></li>
+<li><p>mittausvirheet erisuuret ja voivat korreloida</p></li>
+</ul></li>
+<li><p>Rinnakkainen malli (parallel model)</p>
+<ul>
+<li><p>Muuttujien lataukset yhdelle faktorille yhtä suuret</p></li>
+<li><p>kaikkien muuttujien mittausvirheet yhtä suuret</p></li>
+</ul></li>
+<li><p>Tau-ekvivalentti malli</p></li>
+<li><p>Konegeneerinen malli</p></li>
+<li><p>Tällä kurssilla vaan ortogonaalinen ja vino malli</p></li>
+</ul>
+<p><br><br></p>
+</section>
+<section id="faktorianalyysi-30.11.-luento" class="level2" data-number="29.9">
+<h2 data-number="29.9" class="anchored" data-anchor-id="faktorianalyysi-30.11.-luento"><span class="header-section-number">29.9</span> Faktorianalyysi (30.11. luento)</h2>
+<p>Tämän viikon tehtävä:</p>
+<ul>
+<li><p>kehitä parempi kysely</p></li>
+<li><p>tehdään faktorianalyysi</p>
+<ul>
+<li><p>valitse kysymykset, faktorien määrä, rotatointi</p></li>
+<li><p>kaikki tekee yksin ja vertaisarvioinnin</p></li>
+<li><p>Faktorianalyysi myös loppuraporttiin</p></li>
+</ul></li>
+</ul>
+<p>Satunnaisuudesta johtuva epävarmuus</p>
+<ul>
+<li>satunnaisvaihtelu vaikuttaa tuloksiin</li>
+</ul>
+<p><br></p>
+<p>Faktorianalyysi</p>
+<ul>
+<li><p>tavoitteena löytää latentit tekijät, joita ei suoraan pystytä mittaamaan</p>
+<ul>
+<li>korrelaatiomatriisin tarkastelu suurilla muuttujamäärillä lähes mahdotonta</li>
+</ul></li>
+<li><p>Luodaan siis malli, jolla pyritään ennustamaan aineiston havaittujen muuttujien välistä vaihtelua pienimmällä mahdollisella määrällä selittäviä tekijöitä</p></li>
+<li><p>Peruskaava</p>
+<ul>
+<li><p>Lineaarinen regressio taustalla, mutta ei tiedetä selittävien muuttujien (eli faktoreiden) arvoa</p></li>
+<li><p>Oletuksia</p>
+<ul>
+<li><p>mittausvirheet multinormaalisti jakautuneita</p>
+<ul>
+<li>laajennus normaaliusoletuksesta. Ei vain yksiulotteisesti, vaan moniulotteisesti.</li>
+</ul></li>
+<li><p>Mittausvirheet keskenään korreloimattomia</p></li>
+<li><p>Latentit tekijät ja mittausvirheet keskenään korreloimattomia</p></li>
+<li><p>kaikki muuttujat välimatka-asteikollisia</p></li>
+<li><p>riittävän suuri otoskoko</p></li>
+<li><p>yhteydet latenttien faktorien ja muuttujien välillä lineaarisia</p></li>
+<li><p>eli myös muuttujien väliset yhteydet ovat lineaarisia</p></li>
+<li><p>muuttujien taustalla on dimensionaalinen rakenne</p></li>
+<li><p>tuloksen tulkittavuus</p></li>
+</ul></li>
+</ul></li>
+<li><p>Multinormaali jakauma</p>
+<ul>
+<li>Jos multinormaalius oletus rikkoutuu —&gt; IRT analyysi</li>
+</ul></li>
+<li><p>Olennaiset termit</p>
+<ul>
+<li><p>Faktori</p>
+<ul>
+<li>latentti muuttuja, joka selittää havaittujen muuttujien välisiä yhteyksiä</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>o&nbsp;&nbsp; Faktorilataus (loading)</p>
+<p>§&nbsp; Faktorin ja havaitun muuttujan välisen suhteen voimakkuus, painokerroin</p>
+<p>§&nbsp; kuinka vahvassa yhteydessä on?</p>
+<p>§&nbsp; etsitään kysymyksiä, jotka latautuvat vahvasti tietylle faktorille ja heikosti toisille</p>
+<p>o&nbsp;&nbsp; Ominaisarvo (eigenvalue)</p>
+<p>§&nbsp; Jokaisen faktorin selittämä varianssin määrä</p>
+<p>o&nbsp;&nbsp; Rotatointi</p>
+<p>§&nbsp; tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.</p>
+<p>§&nbsp; Vino tai suorakulmainen</p>
+<p>§&nbsp; ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa</p>
+<p>o&nbsp;&nbsp; Scree-kuvaaja</p>
+<p>§&nbsp; Kuvaaja, jotka käytetään määrittämään säilytettävien faktorien lukumäärä ominaisarvojen suuruuden perusteella</p>
+<p>o&nbsp;&nbsp; Kaiser-Meyer_olkin (KMO) mitta</p>
+<p>§&nbsp; Tarkistaa sopiiko aineisto faktorianalyysiin. Mitä lähempänä 1 sitä parempi, alle 0.5 kelvottomia.</p>
+<p>o&nbsp;&nbsp; Kommunaliteetti</p>
+<p>§&nbsp; Selitysosuus sille, kuinka paljon faktorit selittävät yhden muuttujan vaihtelusta</p>
+<p>o&nbsp;&nbsp; Kompleksisuus</p>
+<p>§&nbsp; kuinka monelle faktorille muuttuja latautuu</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorianalyysin perusyhtälö matriiseina</p>
+<p>o&nbsp;&nbsp; Kovarianssimatriisit</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kovarianssi</p>
+<p>o&nbsp;&nbsp; Kuvaa kahden muuttujan vaihteluiden samankaltaisuutta, kuten korrelaatiokin.</p>
+<p>o&nbsp;&nbsp; Korrelaatio on normitettu kovarianssi</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mitä vahvempi data, sitä pienempi N riittää</p>
+<p>o&nbsp;&nbsp; mitään peukalosääntöä ei oikeassa tutkimuksessa pitäisi sokeasti noudattaa</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Estimointimenetelmät</p>
+<p>o&nbsp;&nbsp; Suurimman uskottavuuden estimointi (Maximum likelihood, ML)</p>
+<p>§&nbsp; voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus</p>
+<p>o&nbsp;&nbsp; Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorien lukumäärä</p>
+<p>o&nbsp;&nbsp; Kun faktorianalyysissä lisätään faktoreiden lukumäärää</p>
+<p>§&nbsp; viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia</p>
+<p>o&nbsp;&nbsp; Lisätyn faktorin selitysosuus ei ole koskaan 0, joten kokonaisratkaisun yhteenlaskettu selitysosuus kasvaa aina, kun faktoreita lisätään</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Milloin faktorin lisääminen / vähentäminen on perusteltua?</p>
+<p>o&nbsp;&nbsp; Tilastolliset kriteerit</p>
+<p>§&nbsp; Ominaisarvokriteerit</p>
+<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kaisserin kriteeri</p>
+<p>o&nbsp;&nbsp; Ominaisarvot suurempia, kuin 1</p>
+<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Joliffin kriteeri</p>
+<p>§&nbsp; Scree plot</p>
+<p>§&nbsp; Selitysosuus</p>
+<p>§&nbsp; Rinnakkaisanalyysi</p>
+<p>o&nbsp;&nbsp; Teoria / tulkittavuus</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rotatointi</p>
+<p>o&nbsp;&nbsp; Suorakulmainen</p>
+<p>§&nbsp; faktorit eivät korreloi keskenään</p>
+<p>o&nbsp;&nbsp; Vinokulmainen</p>
+<p>§&nbsp; faktorien sallitaan korreloida</p>
+<p>§&nbsp; tulkinta haastavampaa</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorien korrelaatio</p>
+<p>o&nbsp;&nbsp; Tutkijan osittain valittavissa</p>
+<p>o&nbsp;&nbsp; Suorakulmainen rotaatio</p>
+<p>§&nbsp; faktorit riippumattomia, korrelaatio nolla</p>
+<p>o&nbsp;&nbsp; Vino rotaatio</p>
+<p>§&nbsp; jos korrelaatio pieni  parempi tehdä suorakulmainen rotaatio</p>
+<p>§&nbsp; Jos korrelaatio suuri  ovatko faktorit erillisiä? parempi vähentää faktoreita</p>
+<p>§&nbsp; Jos korrelaatio keskimääräinen  faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Analyyttisia rotationti – menetelmiä</p>
+<p>o&nbsp;&nbsp; Suorakulmaiset (orthogonal)</p>
+<p>§&nbsp; Faktorit eivät saa korreloida</p>
+<p>§&nbsp; Varimax</p>
+<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Suosituin analyyttinen menetelmä. Pyrkii maksimoimaan faktorilatausten varianssin</p>
+<p>o&nbsp;&nbsp; Vinokulmaiset (oblique)</p>
+<p>§&nbsp; faktorit saavat korreloida</p>
+<p>§&nbsp; Oblimin</p>
+<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mahdollisimman vähän muuttujia, joilla lataus samoilla faktoreilla</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorilatausten merkitsevyys</p>
+<p>o&nbsp;&nbsp; alle 0.3 heikko</p>
+<p>Pääkomponenttianalyysi</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; redusoidaan (pienennetään) informaatiota</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; vähennetään esim. 100 muuttujasta 10 ensimmäiseen eniten selittävään? tms.</p>
+<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ei rotatoida</p>
 
 
 </section>

@@ -11,7 +11,7 @@ Suorat henkilötiedot
 
 - ne tiedot joiden kautta voidaan suoraan tunnistaa henkilö
 
--  Nimi, osoite yms.
+- Nimi, osoite yms.
 
 Epäsuorat henkilötiedot
 
@@ -41,7 +41,7 @@ Henkilötietojen käsittelyn oikeusperusta
 
 - yleistä etua koskeva tehtävä ja tieteellinen tutkimus
 
-## Tutkimussuunnitelma 
+## Tutkimussuunnitelma
 
 Rakenne
 
@@ -61,7 +61,7 @@ Rakenne
 
   - mitä kaikki maksaa, palkkakulut, tutkimuskulut, miten rahoitetaan?
 
-## Tutkimuksen suunnittelu 
+## Tutkimuksen suunnittelu
 
 Riskien hallinta
 
@@ -97,7 +97,7 @@ Eettinen ennakkoarvio, lupa-asiat, tutkimussopimukset yms. täytyy hoitaa ennen 
 
 Rahoitushakemuksen läpi menossa saattaa usein mennä pitkään esim. puoli vuotta.
 
-## Tulevaisuusnäkemysten ja opiskelun imun yhteydet – Tutkimussuunnitelma 
+## Tulevaisuusnäkemysten ja opiskelun imun yhteydet – Tutkimussuunnitelma
 
 Tieteellinen tausta ja merkitys
 
@@ -123,7 +123,7 @@ Budjetti
 
 Tutkimuksesta ei aiheudu ylimääräisiä kustannuksia. Tutkimuksen suorittavat 2. vuosikurssin soveltavan psykologian opiskelijat osana kurssisuoritusta. Tutkimuskohteena on 1. vuosikurssin soveltavan psykologian opiskelijoita, joille ei makseta erillistä korvausta osallistumisesta.
 
-## Luento 02.11 
+## Luento 02.11
 
 Pitkittäistutkimukset
 
@@ -143,7 +143,7 @@ Mittausmalli
 
 - ajatusrakennelma, jonka tutkija luo
 
-## Luento 09.11. 
+## Laadullinen sisällönanalyysi (Luento 09.11.)
 
 haastattelun jälkeen
 
@@ -209,7 +209,7 @@ Eri lähestymistapoja
 
   - analyysi perustuu valmiiseen teoriaan tai luokitukseen
 
-  -  joskus voi olla rajoittavaa, sillä monen mielestä laadullisen tutkimuksen ideana on löytää nimenomaan uusia juttuja
+  - joskus voi olla rajoittavaa, sillä monen mielestä laadullisen tutkimuksen ideana on löytää nimenomaan uusia juttuja
 
 - Teoriaohjaava (abduktiivinen)
 
@@ -235,7 +235,7 @@ Analyysin vaiheet
 
 - Koodaus
 
-  -  merkityksellisten kohtien poimiminen ja nimeäminen
+  - merkityksellisten kohtien poimiminen ja nimeäminen
 
 - Luokittelu ja teemoittelu
 
@@ -281,4 +281,796 @@ Haasteet
 
   - vrt. tilastotestiin: kuka tahansa tutkija saa samalla testillä samat tulokset
 
-  -  Sisällönanalyysissä tulokset voivat helpommin vaihdella tutkijasta riippuen
+  - Sisällönanalyysissä tulokset voivat helpommin vaihdella tutkijasta riippuen
+
+## Tekstiaineiston automaattinen analysointi (Luento Ma 16.11)
+
+- Etsitään säännönmukaisuuksia, teemoja ja tunnesävyjä laajoista tekstiaineistoista
+
+<!-- -->
+
+- Mahdollistaa laajan aineiston analyysin
+
+<!-- -->
+
+- Tuo esiin mahdollisesti teemoja, joita lukeminen ei paljasta
+
+NLP = Natural Language Processing
+
+Sanafrekvenssi
+
+- haastattelussa esiintyvien sanojen frekvenssit
+
+Sanapilvi
+
+- visualisointi sanojen frekvensseille
+
+Sanaparit
+
+- co-occurence network
+
+- yhdessä esiintyvien sanojen verkosto
+
+Aihemallinnus
+
+- topic modelling
+
+Voi tehdä Atlas.ti tai r-stdudiolla
+
+-  Rstudiolla onnistuu joka tapauksessa
+
+- ÄLÄ ANNA AINEISTOA TEKOÄLYLLE!!
+
+  - ei ole kysytty lupaa tutkittavilta
+
+  - tietosuojan & tietoturvan takia syytä olla varovainen
+
+Esikäsittely
+
+- Tekstitiedostojen automaattinen luku kansiosta
+
+- Suomen kielen erityispiirteet huomioon
+
+- kaikki sanat perusmuotoon (lemmatisaatio, perusmuotoistaminen)
+
+  - Tämä pakko tehdä
+
+  - Ei saa käyttää tekoälyä
+
+- eri sanaluokkien tunnistaminen –\> helppo filtteröidä pois hukkasanoja
+
+-  Hukkasanojen tunnistaminen (stopword removal; stop list) -\> suomalainen sanalista + omat sanat
+
+  - Tämä tärkeää tehdä
+
+Visualisoinnit
+
+- Sanojen frekvenssit sanapilvenä tai pylväskaaviona
+
+- Sanaverkosto (Co-occurrence network)
+
+- Aihemallinnus (Topic modelling)
+
+  - teemojen väliset yhteydet haastatteluaineistossa
+
+Säädettävät asiat
+
+- Kaikki sanaluokat mukaan?
+
+  - Kaikki? vain substantiivit? Vain substantiivit, verbit ja adjektiivit?
+
+- Mitkä hukkasanat pois?
+
+  - Vain automaattiset vai omat mukaan? Onko ”asia” hukkasana?
+
+- Kuinka pitkiä sanoja mukaan?
+
+  - esim. 3-7, miten vaikuttaa
+
+- Kuinka monta yleisintä kuvaan?
+
+Tulosten tulkinta
+
+- Mitä tulos tarkoittaa
+
+- Voiko sanafrekvensseistä päätellä jotakin. Kertooko mistään mitään.
+
+- Saako parametrejä säätämällä haluamansa tuloksen?
+
+- Tavoite ehkä enemmän antaa tukea sisällönanalyysille, kuvaa minkälainen aineisto on kyseessä
+
+Aina sama esikäsittely
+
+-  Perusmuotoistaminen
+
+-  Sanaluokkien tunnistus
+
+Sanafrekvenssit
+
+Visualisuointi
+
+Yhteisesiintymien laskenta
+
+- millä välein, kuinka monta sanaa saa olla välissä
+
+- Visualisointi network graph, sankey/alluvial kaavio
+
+Aihemallinnus
+
+- voi olla hankalaa ja pieni aineisto ei välttämättä toimi
+
+- LDA (Latent Didrichlet Allocation)
+
+  -  mitkä sanat esiintyvtät
+
+- STM (Structural Topic Model)
+
+  -  Ottaa huomioon myös metatiedeot
+
+Verkostoanalyysi
+
+- graph theory, solmut (nodes) ja niiden väliset suhteet (edges)
+
+- Ekaks teksti muokattava verkostomuotoon
+
+  - co occurrence networks
+
+  -  Syntaksiset ja semanttiset graafit
+
+  - Dokumentti ja entiteettiverkostot
+
+- Keskeisyysmitat
+
+  -  Centrality measures
+
+  - TextRank ja LexRank
+
+- Yhteisöjen tunnistus
+
+- R-skriptissä sanaikkuna määrittää monenko sanan päähän yhteydet katsotaan
+
+R-studio
+
+- udpipe paketti
+
+  - Perusmuotoistaminen (lemmatisaatio)
+
+  -  sanaluokkien tunnistus
+
+Atlas.ti
+
+Palautettava työ
+
+- Koodaukseen annetaan kaikkien ryhmien litteraatit ja niistä saa itse valita haluamansa mukaan.
+
+<br><br>
+
+## Kyselytutkimus (Luento 23.11) 
+
+Tällä viikolla:
+
+- sisällönanalyysit loppuun
+
+- automaattinen sisällönanalyysi
+
+- kyselytutkimus
+
+- Tutkimusraportin palautus: 21.12
+
+Psykometriikka
+
+- Psykaan liittyvä tieteenala, jossa hyödynnetään matematiikkaa ja tilastotiedettä psykologisten ilmiöiden mittaukseen
+
+-  latentit tekijät
+
+Epäsuora mittaaminen ja operationalisointi
+
+- Itseraportointi
+
+- Behavioraaliset vasteet
+
+Psykometrinen testi
+
+- standardoitu proseduuri, jossa tiettyä ilmiötä pyritään kuvaamaan tietyllä asteikolla tai luokalla
+
+  -  pyritään ennustamaan käyttäytymistä, joka ei suoraan liity kyseessä olevaan testiin
+
+  - Normipainotteinen
+
+    -  verrataan tuloksia laajaan väestöön
+
+  - Kriteeripainotteinen
+
+    - verrataan tuloksia vain tietyn kriteerin esim. pistemäärän ylittymiseen
+
+  - Lähes kaikki hyvät yksilötestit ovat normipainotteisia
+
+Kyselylomakkeet ja mittarit
+
+- Kyselytutkimus ei sovi
+
+  - kun halutaan tarkkaa objektiivista käyttäytymistietoa
+
+  - kun aihe on erittäin arkaluontoinen
+
+  - kun vastaajilla on luki- tai kielivaikeuksia
+
+Kyselytutkimus
+
+- vahvuudet
+
+  - sopii moniin ilmiöihin
+
+  - helppoa ja halpaa
+
+  - laaja ulotettavuus ja saavutettavuus
+
+  - anonyymius
+
+  -  mahdollistaa standardoidut tilastoanalyysit
+
+  - joustavuus tiedonkeruussa
+
+- heikkoudet
+
+  - tsearvioon perustuva mittaus
+
+  -  sosiaalinen toivottavuus, recall bias yms.
+
+  - vastauskato ja edustavuusongelmat
+
+  -  mittausvirheet ja väärinymmärykset kysymyksissä
+
+  -  Pinnallinen tieto
+
+  - Lukutaito-, kieli- ja kulttuuririippuvuus
+
+  - Herkkyys huonoille kyselysuunnittelulle ja toteutukselle
+
+    - systemaattinen bias
+
+    - vastausväsymys
+
+Yleisimmät vinoumat
+
+- Myöntelytaipumus
+
+  -  vastataan ”samaa mieltä” tai ”eri mieltä”
+
+  - kannattaa kääntää osa kyssäreistä negatiivisiksi
+
+- Ääripäävasteet
+
+  - Käytetään vain asteikon ääripäitä
+
+  - Ehkäisy: selitä asteikko, rohkaise käyttämään koko asteikkoa, riittävä asteikon pituus
+
+- Keskikohtaan takertuminen
+
+  - Valitaan usein neutraali keskikohta
+
+    - Harkitse parillisia asteikkoja; konkretisoi vaihtoehdot, käytä esimerkkejä
+
+- Sosiaalinen suotavuus
+
+  -  Halutaan antaa hyvä kuva itsesta -\> ali / yliraportointia
+
+  - Ehkäisy: anonyymius, epäsuorat kysymykset,
+
+- Huolimaton vastaaminen
+
+  - satunnaiset tai mekaaniset vastaukset ”straightlining”
+
+- Haloefekti
+
+  - yksi yleisvaikutelma värittää kaikki arviot
+
+- Konteksti / järjestysvaikutus
+
+  - Aiemmat kysymykset vaikuttavat myöhempiin
+
+- Viiteryhmävaikutus
+
+  - Arvio perustuu omaan ympäristöön, ei objektiiviseen tasoon
+
+- Asteikon visuaalinen bias
+
+  - Ulkoasu ohjaa vastausta (esim. korostunut ensimmäinen vaihtoehto)
+
+- Sanamuotobias
+
+  -  Johdatteleva tai monimutkainen muotoilu vääristää vastauksia
+
+<br><br>
+
+Mittarin kehittämisprosessi
+
+<br><br>
+
+Konstruktiot ja mittarit
+
+- Psykologinen konstruktio = teoreettinen ilmiö, jota ei voida mitata suoraan
+
+  - esim. ahdistuneisuus, minäpystyvyys, hyvinvointi, luottamus
+
+- Konstruktio määritellään teorian ja aimman tutkimuksen pohjalta
+
+- Askeleet mittarin kehitykseen
+
+  - Tutkimuskysymys -\> konstruktiot
+
+  - Konstruktiot -\> indikaattorit
+
+  -  Indikaattorit -\> kysymykset / tehtävät
+
+Summamuuttujat
+
+- yksittäisestä kysymyksestä ei yleensä saa juuri mitään irti. Parempi siis yhdistää samaan ulottuvuuteen kuuluvat summamuuttujaksi ja tehdä analyysit siitä.
+
+Vastausasteikot
+
+- Likert asteikot
+
+- frekvenssiasteikot
+
+- intesiteettiasteikot
+
+-  arviointiasteikot
+
+- semanttinen differentiaali
+
+  - osgoofin asteikko
+
+- Visuaaliset analogia-asteikot (VAS)
+
+- Slider-asteikot
+
+-  Net Promoter Score
+
+- Kyllä / Ei / En tiedä (Dikotomia)
+
+-  Järjestystehtävät (ranking)
+
+- CATA (Check all that apply)
+
+  - monta vaihtoehtoa valittavana
+
+- Avoin vastaus (open-ended response)
+
+<br><br>
+
+Kysymysten laadinta ja lomakkeen rakenne
+
+- yksiselitteiset kysymykset
+
+- selkeä ymmärrettävä kieli
+
+- kysymys mittaa vain yhtä asiaa kerrallaan
+
+- vastaukset kattavat kaikki olennaiset vaihtoehdot
+
+- asteikko on tasapainossa ja looginen
+
+- kysymys ei johdattele vastaajaa
+
+- käytä selkeitä ajanjaksoja
+
+- kohderyhmä tuntee käsitteet
+
+<br>
+
+Huonoja kysymyksiä
+
+- kaksoiskysymys (mittaa kahta asiaa)
+
+-  kaksoisnegatiivinen
+
+- Johdatteleva kysymys
+
+- Oletuksia sisältävä kysymys
+
+- Epäselvä tai epämääräinen kysymys
+
+- Jargon tai liian monimutkainen kieli
+
+- Liian tarkka tai pitkä muistijakso (recall bias)
+
+- Absoluuttikategoriat
+
+- Ei-kattavat vastausvaihtoehdot
+
+-  Päällekkäiset vastausvaihtoehdot
+
+- Asteikko ei vastaa kysymystä Epäselvä aikarajaus
+
+Latentti mittari
+
+- kysytään 3-5 kertaa samaan ulottuvuuteen liittyviä asioita
+
+  - jos hyvä mittari niin korreloivat vahvasti
+
+<br>
+
+Kysymysten järjestys & vastauskato
+
+- jos aineisto tallentuu koko ajan ja pitkä kysymys, niin silloin voi laittaa alkuun tärkeimmät kysymykset
+
+<br>
+
+Reliabiliteetti eli luotettavuus
+
+- Antaako testi aina saman tuloksen?
+
+- Miten arvioidaan
+
+  - test-retest
+
+  -  Sisäinen johdonmukaisuus (Cronbachin alfa)
+
+    - tyypillisin testi
+
+    - McDonaldsin Omega vaihtoehto
+
+      - parempi kuin Cronbachin alfa
+
+    - Tutkimuksessa 0.6 on tyydyttävä reliabiliteetti ja 0.8 hyvä
+
+    - Yksilötutkimuksessa pitäisi olla lähempänä 0.9
+
+  -  Puolitusmenetelmä (split-half)
+
+    - jaetaan samaa asiaa mittaavat muuttujat kahteen osaan satunnaisesti ja verrataan niiden korrelaatiota
+
+  - Spearman-Brown relibialiteetti
+
+<br><br>
+
+Validiteetti
+
+- Mittaako testi oikeaa ilmiötä?
+
+- Validiteetin osa-alueet (ja testitavat)
+
+  -  sisältö
+
+    - asiantuntija-arvio
+
+    - tarkastetaan teorian ja aiemman tutkimuksen perusteella
+
+  - rakenne
+
+    - testataan tilastollisesti
+
+      - eksploratiivinen faktorianalyysi – konfirmatorinen faktorianalyysi
+
+    - malli vastaa teoreettista rakennetta
+
+    - kovergentti ja diskriminantti  
+
+      - faktorianalyysin kannalta olennaisia
+
+      - diskriminantti -\> erotteluvaliditeetti eli eri osiot eivät korreloi keskenään
+
+      - konvergentti -\> samaan osioon kuuluvat korreloivat keskenään
+
+- kriteerivaliditeetti
+
+  - verrataan ulkoiseen mittariin
+
+    - pätevän ilmiön samanaikainen mittaus (concurrent validity) – ennustavuus (predictive validity)
+
+  - ennuste ja rinnakkaisvaliditeetti
+
+    - Ennuste: ennustaako mittaus jotain tiettyä samaa ilmiötä
+
+- kasvovaliditeetti
+
+  - kysymysten näiennäinen järkevyys vastaajan ja asiantuntijoiden silmin
+
+  - Ei tilastollinen, mutta tärkeä arvio
+
+<br>
+
+Mikä vaikuttaa vastauskäyttäytymiseen
+
+- kyselyn ominaisuudet
+
+- tilanne ja konteksti
+
+- motivaatiotekijät
+
+<br><br>
+
+Lomakkeiden kääntäminen
+
+- Translation – Back translation: käännetään suomeksi ja sitten takaisin englanniksi toisen kääntäjän toimesta. Verrataan eroja ja korjataan
+
+Pilotointi ja testaus
+
+Tietosuoja
+
+- tietoon perustuva suostumus
+
+- vapaaehtoisuus
+
+- tunnisteet pois
+
+- raportointi ryhmätasolla
+
+<br>
+
+Aineiston minimointi
+
+- ei kerätä turhaa tietoa
+
+<br><br>
+
+Mittausinvarianssi
+
+- mittaustulos ei muutu, vaikka taustalla olevat tekijät muuttuvat
+
+Mittausmalli
+
+- Teoreettinen rakenne, joka perustuu teoriaan, tai aikaisempaan tutkimukseen, tai on tutkijan valistunut arvaus
+
+- Kyselyä rakennettaessa kannattaa pohtia mitä haluaa mitata ja mitkä kysymykset mittaisivat haluttua asiaa parhaiten
+
+  - rakennevaliditeetti; osion sisällä vahva yhteys; osioiden välillä heikko yhteys
+
+Latenttien muuttujien asteikot ja tilastolliset menetelmät
+
+- välimatka
+
+  - faktorianalyysi
+
+- Nominaali
+
+  - (M)IRT analyysi
+
+<br>
+
+Myers briggsillä ei ole mitään teoreettista pohjaa
+
+<br>
+
+Erilaisia mittausmalleja
+
+- Ortogonaalinen faktorimalli
+
+  -  faktorit riippumattomia toisistaan
+
+  -  muuttujat voivat latautua useille faktoreille
+
+  - lataukset erisuuret
+
+  - mittausvirheet voivat olla erisuuret, mutta ovat korreloimattomia
+
+- Vino (oblique) faktorimalli
+
+  -  Faktorit korreeloivat
+
+  - muuttujat voivat latautua useille faktrriella
+
+  -  mittausvirheet erisuuret ja voivat korreloida
+
+- Rinnakkainen malli (parallel model)
+
+  - Muuttujien lataukset yhdelle faktorille yhtä suuret
+
+  - kaikkien muuttujien mittausvirheet yhtä suuret
+
+- Tau-ekvivalentti malli
+
+-  Konegeneerinen malli
+
+- Tällä kurssilla vaan ortogonaalinen ja vino malli
+
+<br><br>
+
+## Faktorianalyysi (30.11. luento)
+
+Tämän viikon tehtävä:
+
+- kehitä parempi kysely
+
+- tehdään faktorianalyysi
+
+  - valitse kysymykset, faktorien määrä, rotatointi
+
+  - kaikki tekee yksin ja vertaisarvioinnin
+
+  -  Faktorianalyysi myös loppuraporttiin
+
+Satunnaisuudesta johtuva epävarmuus
+
+- satunnaisvaihtelu vaikuttaa tuloksiin
+
+<br>
+
+Faktorianalyysi
+
+- tavoitteena löytää latentit tekijät, joita ei suoraan pystytä mittaamaan
+
+  - korrelaatiomatriisin tarkastelu suurilla muuttujamäärillä lähes mahdotonta
+
+- Luodaan siis malli, jolla pyritään ennustamaan aineiston havaittujen muuttujien välistä vaihtelua pienimmällä mahdollisella määrällä selittäviä tekijöitä
+
+- Peruskaava
+
+  -  Lineaarinen regressio taustalla, mutta ei tiedetä selittävien muuttujien (eli faktoreiden) arvoa
+
+  - Oletuksia
+
+    - mittausvirheet multinormaalisti jakautuneita
+
+      - laajennus normaaliusoletuksesta. Ei vain yksiulotteisesti, vaan moniulotteisesti.
+
+    - Mittausvirheet keskenään korreloimattomia
+
+    - Latentit tekijät ja mittausvirheet keskenään korreloimattomia
+
+    - kaikki muuttujat välimatka-asteikollisia
+
+    - riittävän suuri otoskoko
+
+    -  yhteydet latenttien faktorien ja muuttujien välillä lineaarisia
+
+      - eli myös muuttujien väliset yhteydet ovat lineaarisia
+
+    - muuttujien taustalla on dimensionaalinen rakenne
+
+    -  tuloksen tulkittavuus
+
+- Multinormaali jakauma
+
+  - Jos multinormaalius oletus rikkoutuu —\> IRT analyysi
+
+- Olennaiset termit
+
+  - Faktori
+
+    -  latentti muuttuja, joka selittää havaittujen muuttujien välisiä yhteyksiä
+
+o   Faktorilataus (loading)
+
+§  Faktorin ja havaitun muuttujan välisen suhteen voimakkuus, painokerroin
+
+§  kuinka vahvassa yhteydessä on?
+
+§  etsitään kysymyksiä, jotka latautuvat vahvasti tietylle faktorille ja heikosti toisille
+
+o   Ominaisarvo (eigenvalue)
+
+§  Jokaisen faktorin selittämä varianssin määrä
+
+o   Rotatointi
+
+§  tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.
+
+§  Vino tai suorakulmainen
+
+§  ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa
+
+o   Scree-kuvaaja
+
+§  Kuvaaja, jotka käytetään määrittämään säilytettävien faktorien lukumäärä ominaisarvojen suuruuden perusteella
+
+o   Kaiser-Meyer_olkin (KMO) mitta
+
+§  Tarkistaa sopiiko aineisto faktorianalyysiin. Mitä lähempänä 1 sitä parempi, alle 0.5 kelvottomia.
+
+o   Kommunaliteetti
+
+§  Selitysosuus sille, kuinka paljon faktorit selittävät yhden muuttujan vaihtelusta
+
+o   Kompleksisuus
+
+§  kuinka monelle faktorille muuttuja latautuu
+
+-              Faktorianalyysin perusyhtälö matriiseina
+
+o   Kovarianssimatriisit
+
+-              Kovarianssi
+
+o   Kuvaa kahden muuttujan vaihteluiden samankaltaisuutta, kuten korrelaatiokin.
+
+o   Korrelaatio on normitettu kovarianssi
+
+-              Mitä vahvempi data, sitä pienempi N riittää
+
+o   mitään peukalosääntöä ei oikeassa tutkimuksessa pitäisi sokeasti noudattaa
+
+-              Estimointimenetelmät
+
+o   Suurimman uskottavuuden estimointi (Maximum likelihood, ML)
+
+§  voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus
+
+o   Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille
+
+-              Faktorien lukumäärä
+
+o   Kun faktorianalyysissä lisätään faktoreiden lukumäärää
+
+§  viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia
+
+o   Lisätyn faktorin selitysosuus ei ole koskaan 0, joten kokonaisratkaisun yhteenlaskettu selitysosuus kasvaa aina, kun faktoreita lisätään
+
+-              Milloin faktorin lisääminen / vähentäminen on perusteltua?
+
+o   Tilastolliset kriteerit
+
+§  Ominaisarvokriteerit
+
+·      Kaisserin kriteeri
+
+o   Ominaisarvot suurempia, kuin 1
+
+·      Joliffin kriteeri
+
+§  Scree plot
+
+§  Selitysosuus
+
+§  Rinnakkaisanalyysi
+
+o   Teoria / tulkittavuus
+
+-              Rotatointi
+
+o   Suorakulmainen
+
+§  faktorit eivät korreloi keskenään
+
+o   Vinokulmainen
+
+§  faktorien sallitaan korreloida
+
+§  tulkinta haastavampaa
+
+-              Faktorien korrelaatio
+
+o   Tutkijan osittain valittavissa
+
+o   Suorakulmainen rotaatio
+
+§  faktorit riippumattomia, korrelaatio nolla
+
+o   Vino rotaatio
+
+§  jos korrelaatio pieni  parempi tehdä suorakulmainen rotaatio
+
+§  Jos korrelaatio suuri  ovatko faktorit erillisiä? parempi vähentää faktoreita
+
+§  Jos korrelaatio keskimääräinen  faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?
+
+-              Analyyttisia rotationti – menetelmiä
+
+o   Suorakulmaiset (orthogonal)
+
+§  Faktorit eivät saa korreloida
+
+§  Varimax
+
+·      Suosituin analyyttinen menetelmä. Pyrkii maksimoimaan faktorilatausten varianssin
+
+o   Vinokulmaiset (oblique)
+
+§  faktorit saavat korreloida
+
+§  Oblimin
+
+·      mahdollisimman vähän muuttujia, joilla lataus samoilla faktoreilla
+
+-              Faktorilatausten merkitsevyys
+
+o   alle 0.3 heikko
+
+Pääkomponenttianalyysi
+
+-              redusoidaan (pienennetään) informaatiota
+
+-              vähennetään esim. 100 muuttujasta 10 ensimmäiseen eniten selittävään? tms.
+
+-              ei rotatoida
