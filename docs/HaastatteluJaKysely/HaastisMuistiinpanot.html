@@ -384,6 +384,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#tekstiaineiston-automaattinen-analysointi-luento-ma-16.11" id="toc-tekstiaineiston-automaattinen-analysointi-luento-ma-16.11" class="nav-link" data-scroll-target="#tekstiaineiston-automaattinen-analysointi-luento-ma-16.11"><span class="header-section-number">29.7</span> Tekstiaineiston automaattinen analysointi (Luento Ma 16.11)</a></li>
   <li><a href="#kyselytutkimus-luento-23.11" id="toc-kyselytutkimus-luento-23.11" class="nav-link" data-scroll-target="#kyselytutkimus-luento-23.11"><span class="header-section-number">29.8</span> Kyselytutkimus (Luento 23.11)</a></li>
   <li><a href="#faktorianalyysi-30.11.-luento" id="toc-faktorianalyysi-30.11.-luento" class="nav-link" data-scroll-target="#faktorianalyysi-30.11.-luento"><span class="header-section-number">29.9</span> Faktorianalyysi (30.11. luento)</a></li>
+  <li><a href="#faktorianalyysi-rllä" id="toc-faktorianalyysi-rllä" class="nav-link" data-scroll-target="#faktorianalyysi-rllä"><span class="header-section-number">29.10</span> Faktorianalyysi R:llä</a></li>
+  <li><a href="#irt-item-response-theory-luento-07.12" id="toc-irt-item-response-theory-luento-07.12" class="nav-link" data-scroll-target="#irt-item-response-theory-luento-07.12"><span class="header-section-number">29.11</span> IRT: Item Response Theory (Luento 07.12)</a></li>
   </ul>
 </nav>
     </div>
@@ -1192,80 +1194,185 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>latentti muuttuja, joka selittää havaittujen muuttujien välisiä yhteyksiä</li>
 </ul></li>
+<li><p>Faktorilataus (loading)</p>
+<ul>
+<li><p>Faktorin ja havaitun muuttujan välisen suhteen voimakkuus, painokerroin</p></li>
+<li><p>kuinka vahvassa yhteydessä on?</p></li>
+<li><p>etsitään kysymyksiä, jotka latautuvat vahvasti tietylle faktorille ja heikosti toisille</p></li>
+</ul></li>
+<li><p>Ominaisarvo (eigenvalue)</p>
+<ul>
+<li>Jokaisen faktorin selittämä varianssin määrä</li>
+</ul></li>
+<li><p>Rotatointi</p></li>
+<li><p>tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.</p></li>
+<li><p>Vino tai suorakulmainen</p></li>
+<li><p>ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa</p></li>
+<li><p>Scree-kuvaaja</p>
+<ul>
+<li>Kuvaaja, jotka käytetään määrittämään säilytettävien faktorien lukumäärä ominaisarvojen suuruuden perusteella</li>
+</ul></li>
+<li><p>Kaiser-Meyer_olkin (KMO) mitta</p>
+<ul>
+<li>Tarkistaa sopiiko aineisto faktorianalyysiin. Mitä lähempänä 1 sitä parempi, alle 0.5 kelvottomia.</li>
+</ul></li>
+<li><p>Kommunaliteetti</p>
+<ul>
+<li>Selitysosuus sille, kuinka paljon faktorit selittävät yhden muuttujan vaihtelusta</li>
+</ul></li>
+<li><p>Kompleksisuus</p>
+<ul>
+<li>kuinka monelle faktorille muuttuja latautuu</li>
+</ul></li>
+</ul></li>
+<li><p>Faktorianalyysin perusyhtälö matriiseina</p>
+<ul>
+<li>Kovarianssimatriisit</li>
+</ul></li>
+<li><p>Kovarianssi</p>
+<ul>
+<li><p>Kuvaa kahden muuttujan vaihteluiden samankaltaisuutta, kuten korrelaatiokin.</p></li>
+<li><p>Korrelaatio on normitettu kovarianssi</p></li>
+</ul></li>
+<li><p>Mitä vahvempi data, sitä pienempi N riittää</p>
+<ul>
+<li>mitään peukalosääntöä ei oikeassa tutkimuksessa pitäisi sokeasti noudattaa</li>
+</ul></li>
+<li><p>Estimointimenetelmät</p></li>
+<li><p>Suurimman uskottavuuden estimointi (Maximum likelihood, ML)</p>
+<ul>
+<li>voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus</li>
+</ul></li>
+<li><p>Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille</p></li>
+<li><p>Faktorien lukumäärä</p>
+<ul>
+<li><p>Kun faktorianalyysissä lisätään faktoreiden lukumäärää</p></li>
+<li><p>viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia</p></li>
+<li><p>Lisätyn faktorin selitysosuus ei ole koskaan 0, joten kokonaisratkaisun yhteenlaskettu selitysosuus kasvaa aina, kun faktoreita lisätään</p></li>
+</ul></li>
+<li><p>Milloin faktorin lisääminen / vähentäminen on perusteltua?</p>
+<ul>
+<li><p>Tilastolliset kriteerit</p></li>
+<li><p>Ominaisarvokriteerit</p>
+<ul>
+<li><p>Kaisserin kriteeri</p></li>
+<li><p>Ominaisarvot suurempia, kuin 1</p></li>
+<li><p>Joliffin kriteeri</p></li>
+</ul></li>
+<li><p>Scree plot</p></li>
+<li><p>Selitysosuus</p></li>
+<li><p>Rinnakkaisanalyysi</p></li>
+<li><p>Teoria / tulkittavuus</p></li>
+</ul></li>
+<li><p>Rotatointi</p></li>
+<li><p>Suorakulmainen</p>
+<ul>
+<li>faktorit eivät korreloi keskenään</li>
+</ul></li>
+<li><p>Vinokulmainen</p></li>
+</ul>
+<pre><code>-  faktorien sallitaan korreloida
+
+-  tulkinta haastavampaa</code></pre>
+<ul>
+<li><p>Faktorien korrelaatio</p>
+<ul>
+<li><p>Tutkijan osittain valittavissa</p></li>
+<li><p>Suorakulmainen rotaatio</p>
+<ul>
+<li>faktorit riippumattomia, korrelaatio nolla</li>
+</ul></li>
+<li><p>Vino rotaatio</p></li>
+<li><p>jos korrelaatio pieni -&gt; parempi tehdä suorakulmainen rotaatio</p></li>
+<li><p>Jos korrelaatio suuri -&gt; ovatko faktorit erillisiä? parempi vähentää faktoreita</p></li>
+<li><p>Jos korrelaatio keskimääräinen -&gt; faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?</p></li>
+</ul></li>
+<li><p>Analyyttisia rotationti – menetelmiä</p>
+<ul>
+<li><p>Suorakulmaiset (orthogonal)</p>
+<ul>
+<li><p>Faktorit eivät saa korreloida</p></li>
+<li><p>Varimax</p>
+<ul>
+<li>Suosituin analyyttinen menetelmä. Pyrkii maksimoimaan faktorilatausten varianssin</li>
+</ul></li>
+</ul></li>
+<li><p>Vinokulmaiset (oblique)</p>
+<ul>
+<li><p>faktorit saavat korreloida</p></li>
+<li><p>Oblimin</p>
+<ul>
+<li>mahdollisimman vähän muuttujia, joilla lataus samoilla faktoreilla</li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li><p>Faktorilatausten merkitsevyys</p>
+<ul>
+<li>alle 0.3 heikko</li>
 </ul></li>
 </ul>
-<p>o&nbsp;&nbsp; Faktorilataus (loading)</p>
-<p>§&nbsp; Faktorin ja havaitun muuttujan välisen suhteen voimakkuus, painokerroin</p>
-<p>§&nbsp; kuinka vahvassa yhteydessä on?</p>
-<p>§&nbsp; etsitään kysymyksiä, jotka latautuvat vahvasti tietylle faktorille ja heikosti toisille</p>
-<p>o&nbsp;&nbsp; Ominaisarvo (eigenvalue)</p>
-<p>§&nbsp; Jokaisen faktorin selittämä varianssin määrä</p>
-<p>o&nbsp;&nbsp; Rotatointi</p>
-<p>§&nbsp; tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.</p>
-<p>§&nbsp; Vino tai suorakulmainen</p>
-<p>§&nbsp; ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa</p>
-<p>o&nbsp;&nbsp; Scree-kuvaaja</p>
-<p>§&nbsp; Kuvaaja, jotka käytetään määrittämään säilytettävien faktorien lukumäärä ominaisarvojen suuruuden perusteella</p>
-<p>o&nbsp;&nbsp; Kaiser-Meyer_olkin (KMO) mitta</p>
-<p>§&nbsp; Tarkistaa sopiiko aineisto faktorianalyysiin. Mitä lähempänä 1 sitä parempi, alle 0.5 kelvottomia.</p>
-<p>o&nbsp;&nbsp; Kommunaliteetti</p>
-<p>§&nbsp; Selitysosuus sille, kuinka paljon faktorit selittävät yhden muuttujan vaihtelusta</p>
-<p>o&nbsp;&nbsp; Kompleksisuus</p>
-<p>§&nbsp; kuinka monelle faktorille muuttuja latautuu</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorianalyysin perusyhtälö matriiseina</p>
-<p>o&nbsp;&nbsp; Kovarianssimatriisit</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kovarianssi</p>
-<p>o&nbsp;&nbsp; Kuvaa kahden muuttujan vaihteluiden samankaltaisuutta, kuten korrelaatiokin.</p>
-<p>o&nbsp;&nbsp; Korrelaatio on normitettu kovarianssi</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mitä vahvempi data, sitä pienempi N riittää</p>
-<p>o&nbsp;&nbsp; mitään peukalosääntöä ei oikeassa tutkimuksessa pitäisi sokeasti noudattaa</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Estimointimenetelmät</p>
-<p>o&nbsp;&nbsp; Suurimman uskottavuuden estimointi (Maximum likelihood, ML)</p>
-<p>§&nbsp; voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus</p>
-<p>o&nbsp;&nbsp; Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorien lukumäärä</p>
-<p>o&nbsp;&nbsp; Kun faktorianalyysissä lisätään faktoreiden lukumäärää</p>
-<p>§&nbsp; viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia</p>
-<p>o&nbsp;&nbsp; Lisätyn faktorin selitysosuus ei ole koskaan 0, joten kokonaisratkaisun yhteenlaskettu selitysosuus kasvaa aina, kun faktoreita lisätään</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Milloin faktorin lisääminen / vähentäminen on perusteltua?</p>
-<p>o&nbsp;&nbsp; Tilastolliset kriteerit</p>
-<p>§&nbsp; Ominaisarvokriteerit</p>
-<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kaisserin kriteeri</p>
-<p>o&nbsp;&nbsp; Ominaisarvot suurempia, kuin 1</p>
-<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Joliffin kriteeri</p>
-<p>§&nbsp; Scree plot</p>
-<p>§&nbsp; Selitysosuus</p>
-<p>§&nbsp; Rinnakkaisanalyysi</p>
-<p>o&nbsp;&nbsp; Teoria / tulkittavuus</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rotatointi</p>
-<p>o&nbsp;&nbsp; Suorakulmainen</p>
-<p>§&nbsp; faktorit eivät korreloi keskenään</p>
-<p>o&nbsp;&nbsp; Vinokulmainen</p>
-<p>§&nbsp; faktorien sallitaan korreloida</p>
-<p>§&nbsp; tulkinta haastavampaa</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorien korrelaatio</p>
-<p>o&nbsp;&nbsp; Tutkijan osittain valittavissa</p>
-<p>o&nbsp;&nbsp; Suorakulmainen rotaatio</p>
-<p>§&nbsp; faktorit riippumattomia, korrelaatio nolla</p>
-<p>o&nbsp;&nbsp; Vino rotaatio</p>
-<p>§&nbsp; jos korrelaatio pieni  parempi tehdä suorakulmainen rotaatio</p>
-<p>§&nbsp; Jos korrelaatio suuri  ovatko faktorit erillisiä? parempi vähentää faktoreita</p>
-<p>§&nbsp; Jos korrelaatio keskimääräinen  faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Analyyttisia rotationti – menetelmiä</p>
-<p>o&nbsp;&nbsp; Suorakulmaiset (orthogonal)</p>
-<p>§&nbsp; Faktorit eivät saa korreloida</p>
-<p>§&nbsp; Varimax</p>
-<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Suosituin analyyttinen menetelmä. Pyrkii maksimoimaan faktorilatausten varianssin</p>
-<p>o&nbsp;&nbsp; Vinokulmaiset (oblique)</p>
-<p>§&nbsp; faktorit saavat korreloida</p>
-<p>§&nbsp; Oblimin</p>
-<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mahdollisimman vähän muuttujia, joilla lataus samoilla faktoreilla</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Faktorilatausten merkitsevyys</p>
-<p>o&nbsp;&nbsp; alle 0.3 heikko</p>
+<p><br><br></p>
 <p>Pääkomponenttianalyysi</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; redusoidaan (pienennetään) informaatiota</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; vähennetään esim. 100 muuttujasta 10 ensimmäiseen eniten selittävään? tms.</p>
-<p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ei rotatoida</p>
+<ul>
+<li><p>redusoidaan (pienennetään) informaatiota</p></li>
+<li><p>vähennetään esim. 100 muuttujasta 10 ensimmäiseen eniten selittävään? tms.</p></li>
+<li><p>ei rotatoida</p></li>
+</ul>
+<p><br><br></p>
+</section>
+<section id="faktorianalyysi-rllä" class="level2" data-number="29.10">
+<h2 data-number="29.10" class="anchored" data-anchor-id="faktorianalyysi-rllä"><span class="header-section-number">29.10</span> Faktorianalyysi R:llä</h2>
+<p>Paketit</p>
+<ul>
+<li><p>psych</p></li>
+<li><p>readxl</p></li>
+<li><p>GPArotation</p></li>
+<li><p>nFactors</p>
+<ul>
+<li>Parallel funktio</li>
+</ul></li>
+</ul>
+<p>Faktorianalyysi komennolla fa()</p>
+<ul>
+<li><p>h2 = kommonaliteetti</p>
+<ul>
+<li>kertoo, kuinka paljon faktorit yhteensä selittävät kysymyksen varianssista. Eli tavoite, että olisi mahdollisimman suuri.</li>
+</ul></li>
+<li><p>u2 = uniqueness</p>
+<ul>
+<li>kuvastaa virhettä eli pitäisi saada mahdollisimman pieneksi</li>
+</ul></li>
+<li><p>h2 ja u2 käänteislukuja. Eli esim kun h2 on 0.54, niin u2 on 0.46</p></li>
+</ul>
+<p><br><br></p>
+</section>
+<section id="irt-item-response-theory-luento-07.12" class="level2" data-number="29.11">
+<h2 data-number="29.11" class="anchored" data-anchor-id="irt-item-response-theory-luento-07.12"><span class="header-section-number">29.11</span> IRT: Item Response Theory (Luento 07.12)</h2>
+<p>Kokeellinen tutkimus – psykofysiikka</p>
+<p>IRT-analyysi (osio-vaste-analyysi)</p>
+<ul>
+<li>Klassisen osioanalyysin yleistys, jossa erotetaan toisistaan osi</li>
+</ul>
+<p>Kaksiparametrinen IRT malli</p>
+<p><img src="images/clipboard-3443239290.png" class="img-fluid"></p>
+<p><br></p>
+<ul>
+<li><p>jyrkkyys</p>
+<ul>
+<li><p>erottelukyky</p></li>
+<li><p>mitä jyrkempi kuvaaja, sitä paremmin erottelee</p></li>
+</ul></li>
+<li><p>sijainti x-akselilla</p>
+<ul>
+<li><p>vaikeustaso</p></li>
+<li><p>mitä enemmän oikealla sitä vaikeampi. Vaatii siis korkeampaa latenttia taitoa, jotta saadaan korkeita pisteitä</p></li>
+</ul></li>
+</ul>
+<p>Mitä enemmän parametreja, sitä enemmän vaaditaan otokselta kokoa. 2 kertainen kahden parametrin mallissa vs.&nbsp;1 parametrin.</p>
+<p>Osion informaatiofunktio- item inrormation function (FF)</p>
+<ul>
+<li>oletukset yksi latentti ominaiuus osioidrn taustalla ainoastaan</li>
+</ul>
 
 
 </section>

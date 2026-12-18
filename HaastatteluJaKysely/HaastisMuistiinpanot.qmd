@@ -931,146 +931,210 @@ Faktorianalyysi
 
     -  latentti muuttuja, joka selittää havaittujen muuttujien välisiä yhteyksiä
 
-o   Faktorilataus (loading)
+  - Faktorilataus (loading)
 
-§  Faktorin ja havaitun muuttujan välisen suhteen voimakkuus, painokerroin
+    - Faktorin ja havaitun muuttujan välisen suhteen voimakkuus, painokerroin
 
-§  kuinka vahvassa yhteydessä on?
+    - kuinka vahvassa yhteydessä on?
 
-§  etsitään kysymyksiä, jotka latautuvat vahvasti tietylle faktorille ja heikosti toisille
+    - etsitään kysymyksiä, jotka latautuvat vahvasti tietylle faktorille ja heikosti toisille
 
-o   Ominaisarvo (eigenvalue)
+  - Ominaisarvo (eigenvalue)
 
-§  Jokaisen faktorin selittämä varianssin määrä
+    - Jokaisen faktorin selittämä varianssin määrä
 
-o   Rotatointi
+  -  Rotatointi
 
-§  tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.
+    - tekniikka, jolla faktoreita voidaan tulkita paremmin. Pyöritetään faktorirakennetta. Faktoriratkaisun rotatointi suhteessa havaittuihin muuttujiin.
 
-§  Vino tai suorakulmainen
+    - Vino tai suorakulmainen
 
-§  ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa
+    -  ei muuta faktorianalyysiä itsesään. muuttaa vain tulkintaa
 
-o   Scree-kuvaaja
+  - Scree-kuvaaja
 
-§  Kuvaaja, jotka käytetään määrittämään säilytettävien faktorien lukumäärä ominaisarvojen suuruuden perusteella
+    - Kuvaaja, jotka käytetään määrittämään säilytettävien faktorien lukumäärä ominaisarvojen suuruuden perusteella
 
-o   Kaiser-Meyer_olkin (KMO) mitta
+  - Kaiser-Meyer_olkin (KMO) mitta
 
-§  Tarkistaa sopiiko aineisto faktorianalyysiin. Mitä lähempänä 1 sitä parempi, alle 0.5 kelvottomia.
+    - Tarkistaa sopiiko aineisto faktorianalyysiin. Mitä lähempänä 1 sitä parempi, alle 0.5 kelvottomia.
 
-o   Kommunaliteetti
+  - Kommunaliteetti
 
-§  Selitysosuus sille, kuinka paljon faktorit selittävät yhden muuttujan vaihtelusta
+    - Selitysosuus sille, kuinka paljon faktorit selittävät yhden muuttujan vaihtelusta
 
-o   Kompleksisuus
+  - Kompleksisuus
 
-§  kuinka monelle faktorille muuttuja latautuu
+    - kuinka monelle faktorille muuttuja latautuu
 
--              Faktorianalyysin perusyhtälö matriiseina
+- Faktorianalyysin perusyhtälö matriiseina
 
-o   Kovarianssimatriisit
+  - Kovarianssimatriisit
 
--              Kovarianssi
+- Kovarianssi
 
-o   Kuvaa kahden muuttujan vaihteluiden samankaltaisuutta, kuten korrelaatiokin.
+  - Kuvaa kahden muuttujan vaihteluiden samankaltaisuutta, kuten korrelaatiokin.
 
-o   Korrelaatio on normitettu kovarianssi
+  - Korrelaatio on normitettu kovarianssi
 
--              Mitä vahvempi data, sitä pienempi N riittää
+- Mitä vahvempi data, sitä pienempi N riittää
 
-o   mitään peukalosääntöä ei oikeassa tutkimuksessa pitäisi sokeasti noudattaa
+  - mitään peukalosääntöä ei oikeassa tutkimuksessa pitäisi sokeasti noudattaa
 
--              Estimointimenetelmät
+-  Estimointimenetelmät
 
-o   Suurimman uskottavuuden estimointi (Maximum likelihood, ML)
+  - Suurimman uskottavuuden estimointi (Maximum likelihood, ML)
 
-§  voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus
+    - voimakkain menetelmä, mutta suurin otoskoko-vaatimus ja vahvempi multinormaalisuus-oletus
 
-o   Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille
+  - Pääakselifaktorointi (PAF) – suositeltava pienemmille datoille
 
--              Faktorien lukumäärä
+- Faktorien lukumäärä
 
-o   Kun faktorianalyysissä lisätään faktoreiden lukumäärää
+  -  Kun faktorianalyysissä lisätään faktoreiden lukumäärää
 
-§  viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia
+    - viimeisenä lisätty faktori selittää yksinään yhä vähemmän yhteisvarianssia
 
-o   Lisätyn faktorin selitysosuus ei ole koskaan 0, joten kokonaisratkaisun yhteenlaskettu selitysosuus kasvaa aina, kun faktoreita lisätään
+  - Lisätyn faktorin selitysosuus ei ole koskaan 0, joten kokonaisratkaisun yhteenlaskettu selitysosuus kasvaa aina, kun faktoreita lisätään
 
--              Milloin faktorin lisääminen / vähentäminen on perusteltua?
+- Milloin faktorin lisääminen / vähentäminen on perusteltua?
 
-o   Tilastolliset kriteerit
+  -  Tilastolliset kriteerit
 
-§  Ominaisarvokriteerit
+    - Ominaisarvokriteerit
 
-·      Kaisserin kriteeri
+      -  Kaisserin kriteeri
 
-o   Ominaisarvot suurempia, kuin 1
+        - Ominaisarvot suurempia, kuin 1
 
-·      Joliffin kriteeri
+      - Joliffin kriteeri
 
-§  Scree plot
+    - Scree plot
 
-§  Selitysosuus
+    - Selitysosuus
 
-§  Rinnakkaisanalyysi
+    - Rinnakkaisanalyysi
 
-o   Teoria / tulkittavuus
+  - Teoria / tulkittavuus
 
--              Rotatointi
+-  Rotatointi
 
-o   Suorakulmainen
+  - Suorakulmainen
 
-§  faktorit eivät korreloi keskenään
+    - faktorit eivät korreloi keskenään
 
-o   Vinokulmainen
+  -  Vinokulmainen
 
-§  faktorien sallitaan korreloida
+    -  faktorien sallitaan korreloida
 
-§  tulkinta haastavampaa
+    -  tulkinta haastavampaa
 
--              Faktorien korrelaatio
+- Faktorien korrelaatio
 
-o   Tutkijan osittain valittavissa
+  - Tutkijan osittain valittavissa
 
-o   Suorakulmainen rotaatio
+  - Suorakulmainen rotaatio
 
-§  faktorit riippumattomia, korrelaatio nolla
+    -  faktorit riippumattomia, korrelaatio nolla
 
-o   Vino rotaatio
+  -  Vino rotaatio
 
-§  jos korrelaatio pieni  parempi tehdä suorakulmainen rotaatio
+    -  jos korrelaatio pieni -\> parempi tehdä suorakulmainen rotaatio
 
-§  Jos korrelaatio suuri  ovatko faktorit erillisiä? parempi vähentää faktoreita
+    -  Jos korrelaatio suuri -\> ovatko faktorit erillisiä? parempi vähentää faktoreita
 
-§  Jos korrelaatio keskimääräinen  faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?
+    -  Jos korrelaatio keskimääräinen -\> faktorit vain osittain erillisiä; vinorotaatio järkevä; taustalla joku yhteinen tekijä?
 
--              Analyyttisia rotationti – menetelmiä
+- Analyyttisia rotationti – menetelmiä
 
-o   Suorakulmaiset (orthogonal)
+  - Suorakulmaiset (orthogonal)
 
-§  Faktorit eivät saa korreloida
+    -  Faktorit eivät saa korreloida
 
-§  Varimax
+    - Varimax
 
-·      Suosituin analyyttinen menetelmä. Pyrkii maksimoimaan faktorilatausten varianssin
+      - Suosituin analyyttinen menetelmä. Pyrkii maksimoimaan faktorilatausten varianssin
 
-o   Vinokulmaiset (oblique)
+  - Vinokulmaiset (oblique)
 
-§  faktorit saavat korreloida
+    -  faktorit saavat korreloida
 
-§  Oblimin
+    - Oblimin
 
-·      mahdollisimman vähän muuttujia, joilla lataus samoilla faktoreilla
+      - mahdollisimman vähän muuttujia, joilla lataus samoilla faktoreilla
 
--              Faktorilatausten merkitsevyys
+- Faktorilatausten merkitsevyys
 
-o   alle 0.3 heikko
+  -  alle 0.3 heikko
+
+<br><br>
 
 Pääkomponenttianalyysi
 
--              redusoidaan (pienennetään) informaatiota
+- redusoidaan (pienennetään) informaatiota
 
--              vähennetään esim. 100 muuttujasta 10 ensimmäiseen eniten selittävään? tms.
+- vähennetään esim. 100 muuttujasta 10 ensimmäiseen eniten selittävään? tms.
 
--              ei rotatoida
+- ei rotatoida
+
+<br><br>
+
+## Faktorianalyysi R:llä 
+
+Paketit
+
+- psych
+
+- readxl
+
+- GPArotation
+
+- nFactors
+
+  -  Parallel funktio
+
+Faktorianalyysi komennolla fa()
+
+- h2 = kommonaliteetti
+
+  -  kertoo, kuinka paljon faktorit yhteensä selittävät kysymyksen varianssista. Eli tavoite, että olisi mahdollisimman suuri.
+
+- u2 = uniqueness
+
+  - kuvastaa virhettä eli pitäisi saada mahdollisimman pieneksi
+
+- h2 ja u2 käänteislukuja. Eli esim kun h2 on 0.54, niin u2 on 0.46
+
+<br><br>
+
+## IRT: Item Response Theory (Luento 07.12)
+
+Kokeellinen tutkimus – psykofysiikka
+
+IRT-analyysi (osio-vaste-analyysi)
+
+-  Klassisen osioanalyysin yleistys, jossa erotetaan toisistaan osi
+
+Kaksiparametrinen IRT malli
+
+![](images/clipboard-3443239290.png)
+
+<br>
+
+- jyrkkyys
+
+  - erottelukyky
+
+  - mitä jyrkempi kuvaaja, sitä paremmin erottelee
+
+- sijainti x-akselilla
+
+  - vaikeustaso
+
+  - mitä enemmän oikealla sitä vaikeampi. Vaatii siis korkeampaa latenttia taitoa, jotta saadaan korkeita pisteitä
+
+Mitä enemmän parametreja, sitä enemmän vaaditaan otokselta kokoa. 2 kertainen kahden parametrin mallissa vs. 1 parametrin.
+
+Osion informaatiofunktio- item inrormation function (FF)
+
+- oletukset yksi latentti ominaiuus osioidrn taustalla ainoastaan
