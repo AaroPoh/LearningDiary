@@ -548,6 +548,22 @@ print(kuvaaja)
 
 <br> <br>
 
+### Olennaiset paketit ja funktiot 
+
+Udpipe paketti
+
+- updpipe_annotation()
+
+  - Suomenkielisten sanojen perusmuotoistaminen
+
+Stopwords paketti
+
+- stopwords()
+
+  - hukkasanojen poistaminen
+
+<br><br>
+
 ## Sanaverkosto
 
 ```{r}
@@ -691,5 +707,491 @@ verkosto_kuvaaja <- ggraph(verkosto_objekti, layout = "fr") + # "fr" = Fruchterm
 # Näytetään verkostokuvaaja
 print(verkosto_kuvaaja)
 
+
+```
+
+<br> <br>
+
+## IRT-analyysi 
+
+```{r}
+#| eval: false 
+#| code-fold: true
+#| code-summary: "IRT-analyysitehtävän koodi"
+
+# Asiantuntijuuden kehittyminen IRT-analyysi 
+
+
+library(tidyverse)
+#install.packages("mirt") 
+library(mirt) # full information maximum likelihood estimation of irt models
+#install.packages("ltm")
+library(ltm) #latent trait models for item response theory analyses 
+
+
+# load data 
+
+Fulldata <- read.csv("AineistoIRT/PerceptualLearning_FirstLastSession.csv")
+
+# select first session, columns: ID + 47 items first session + 47 items last session
+data1 <- Fulldata[,2:48] # eka sessio
+data3 <- Fulldata[,49:95] # vika sessio
+dataFull <- Fulldata[,-1] # kaikki
+
+
+##########################
+###### ltm paketti
+##########################
+
+## 1 PL - one parameter model (Vain vaikeus, yhden parametrin malleissa jyrkkyys eli erottelevuus pysyy samana)
+model1 <- rasch( dataFull, IRT.param = TRUE)  
+
+
+# model summaries, estimated parameters 
+# jokaiselle osiolle vain difficlty parametri 
+summary(model1)
+
+
+########
+# coef() funktiolla saa haettua tilastollisen mallin parametrit, laitettua ne datafreimiin
+# jonka jälkeen ne voi järjestää 
+# Haetaan IRT-parametrit
+pars1 <- coef(model1, IRT.param = TRUE)
+pars1_df <- as.data.frame(pars1)
+
+# Vaikeimmat 10 (suurin Dffclt-arvo) ensin
+mod1_df <- head(pars1_df[order(-pars1_df$Dffclt), , drop = FALSE], 10)
+# haetaan vaikeimpien 10 osion rivinimiet, jotta voidaan myöhemmin plotata ne 
+nimetMod1 <- rownames(mod1_df)
+## model 1 vaikeimmat 10 plotattuna 
+
+## match() funktiolla etsitään nimien perusteella oikeat itemit 
+vaikId <- match(nimetMod1, rownames(pars1_df))
+
+# plot ICCs (Item Characteristic Curves)
+plot(
+  model1,
+  type = "ICC",
+  items = vaikId,
+  xlab = "Latentti piirre (θ)",
+  ylab = "Oikean vastauksen todennäköisyys")
+
+## 2 PL - kahden parametrin malli (Vaikeus ja erottelevuus) 
+model2 <- ltm(data3 ~ z1, IRT.param = TRUE)
+
+# model summaries, estimated parameters 
+# jokaiselle osiolle sekä difficulty että discriminability parametrit 
+summary(model2)
+
+param2 <- coef(model2, IRT.param = TRUE)
+# datafreimiin tiedot parametreista 
+param2_df <- as.data.frame(param2)
+
+
+vaikeimmat10 <- head(param2_df[order(-param2_df$Dffclt), , drop = FALSE], 10)
+
+# kaikki järjestyksessä 
+kaikki <- param2_df[order(-param2_df$Dffclt), , drop = FALSE]
+
+vaikeimmat <- param2_df[order(-param2_df$Dffclt), , drop = FALSE]
+helpoimmat <- head(param2_df[order(param2_df$Dffclt), , drop = FALSE], 5)
+
+erottelevimmat <- (param2_df[order(-param2_df$Dscrmn), , drop = FALSE])
+VahErottelevat <- head(param2_df[order(param2_df$Dscrmn), , drop = FALSE], 5)
+
+# erottelultaan positiiviset 
+
+positiiviset <- param2_df[param2_df$Dscrmn >= 0.5, , drop = FALSE]
+positiivisetNim <- rownames(positiiviset)
+
+positiivisejarjestetty <- positiiviset[order(-positiiviset$Dffclt), ]
+
+
+VaikNim <- rownames(vaikeimmat)
+HelpNim <- rownames(helpoimmat)
+Vaik10nim <- rownames(vaikeimmat10)
+
+erottelevimmatNim <- rownames(erottelevimmat)
+VahErottelevatNim <- rownames(VahErottelevat)
+
+## matchataan rivinimet ja oikeat osiot 
+
+
+
+osioIdt <- match(VaikNim, rownames(param2_df)) # korkeimmat 5 
+osioIdt2 <- match(HelpNim, rownames(param2_df)) # matalimmat 5 
+korkIdt <- match(Vaik10nim, rownames(param2_df))
+posIdt <- match(positiivisetNim, rownames(param2_df))
+
+# plotataan ICC 
+
+
+plot(model2, type = "ICC", items = posIdt,  
+     xlab = "Latentti piirre (θ)",
+     ylab = "Oikean vastauksen todennäköisyys")   
+
+
+plot (model1, type = "ICC", items = c(osioIdt, osioIdt2), # korkeimmat 5 ja matalimmat 5 
+      xlab = "Latentti piirre (θ)",
+      ylab = "Oikean vastauksen todennäköisyys")
+
+png("Alku_2PL_ICC_yli05erottelu.png")
+
+plot(model2, type = "ICC", items = posIdt,  
+     xlab = "Latentti piirre (θ)",
+     ylab = "Oikean vastauksen todennäköisyys")
+
+dev.off()
+
+# kirjoitetaan datafreimi taulukoksi, ja kopsataan se leikepöydälle automaattisesti 
+write.table(round(vaikeimmat10, 3), pipe("pbcopy"), sep = "\t", col.names = NA)
+
+
+# informaatiokurvin saa vaihtamalla tyyppiin "IIC"
+
+plot(model2, type = "IIC", items = posIdt, xlab = "Latentti piirre (θ)", ylab = "informaatio")
+
+
+
+
+```
+
+<br>
+
+```{r}
+#| eval: false 
+#| code-fold: true
+#| code-summary: "Viljamin luentovideon koodi"
+
+
+## IRT-analyysi ## 
+
+library(tidyverse)
+#install.packages("mirt") 
+library(mirt) # full information maximum likelihood estimation of irt models
+#install.packages("ltm")
+library(ltm) #latent trait models for item response theory analyses 
+
+
+# load data 
+
+Fulldata <- read.csv("AineistoIRT/PerceptualLearning_FirstLastSession.csv")
+
+# select first session, columns: ID + 47 items first session + 47 items last session
+data1 <- Fulldata[,2:48] # eka sessio
+data3 <- Fulldata[,49:95] # vika sessio
+dataFull <- Fulldata[,-1] # kaikki
+
+
+##########################
+###### ltm paketti
+##########################
+
+## 1 PL - one parameter model (Vain vaikeus, yhden parametrin malleissa jyrkkyys eli erottelevuus pysyy samana)
+model1 <- rasch( dataFull, IRT.param = TRUE)  
+
+# model summaries, estimated parameters 
+# jokaiselle osiolle vain difficlty parametri 
+summary(model1)
+
+# plot ICCs (Item Characteristic Curves)
+plot(model1, type = "ICC", items = c(2,3,8,9,13,15,17))
+plot(model1, type = "ICC", items = c(2,2+47))
+plot(model1, type = "ICC", items = c(8,8+47))
+
+## 2 PL - kahden parametrin malli (Vaikeus ja erottelevuus) 
+model2 <- ltm(dataFull ~ z1, IRT.param = TRUE)
+
+# model summaries, estimated parameters 
+# jokaiselle osiolle sekä difficulty että discriminability parametrit 
+summary(model2)
+
+# plotataan ICC:t (Item Characteristic Curves)
+plot(model2, type = "ICC", items = c(2,3,8,9,13,15,17))
+plot(model2, type = "ICC", items = c(2,2+47))
+plot(model2, type = "ICC", items = c(8,8+47))
+
+
+## 3PL - 3 parametrin malli (Vaikeus, erottelevuus ja arvaus)
+model3 <- tpm(dataFull)
+
+# model summaries, estimated parameters 
+# jokaiselle osiolle löytyy arvaus, vaikeus ja erottelevuusparametrit
+summary(model3) 
+
+# plotataan ICC:t  (Item Characteristic Curves)
+
+plot(model3, type = "ICC", items = c(2,3,8,9,13,15,17))
+plot(model3, type = "ICC", items = c(2,2+47))
+plot(model3, type = "ICC", items = c(8,8+47))
+
+# item information curves "IIC" 
+# Missä kohtaa funktiota erottelevuus on paras 
+SelectedItems <- c(2,3,8,9,13,15,17)
+
+
+# yhden parametrin mallissa vain vaikeus vaihtelee, joten erottelevuudessa ei eroa 
+plot(model1, type = "IIC", items = SelectedItems)
+
+# kahden parametrin mallin IIC piirrettäessä kuvaajin korkeudet vaihtelevat 
+# korkeus Infromation kuvaa siis erottelevuutta. Nähdään, että item: X2_1 erottelevuus on paras
+# ja hiukan positiivisella puolella latenttia ominaisuutta. X3_1 erotteluvuus hiukan pienempi ja 
+# suurimmillaan hiukan latentin ominaisuuden negatiivisella puolella. ELi X2_1 erottelee hiukan paremmin 
+# vahvemman asiantuntijuuden omaavia ja X3_1 paremmin hiukan heikomman asiantuntijuuden omaavia. 
+plot(model2, type = "IIC", items = SelectedItems)
+
+# X9_1 aiheuttaa piikin, jonka myötä muista ei saa mitään selvää 
+plot(model3, type = "IIC", items = SelectedItems)
+
+#poistetaan X9_1 vertailusta 
+SelectedItems2 <- SelectedItems[-4]
+
+# nyt muista saa selvää 
+# mitä enemmän parametreja, sitä enemmän aineisto vaatii tilastollista voimaa 
+# voi olla, että lääkisopiskelija-aineistossa ei ole riittävästi 
+plot(model3, type = "IIC", items = SelectedItems2)
+
+
+
+# koko testin informaatikurvi 
+#   Eli missää kohtaa latenttia ominaisuutta eli kyvykkyyttä testi pystyy parhaiten 
+#     erottelemaan vastaajat toisistaan 
+
+plot(model1, type = "IIC", items = 0 )
+plot(model2, type = "IIC", items = 0 )
+
+# kolmen parametrin malli näyttää oudolta. Ei tarvitse välittää. Kahden tai yhden parametrin malli 
+#   antaa järkevämpiä vastauksia tällaiselle otokselle
+plot(model3, type = "IIC", items = 0 )
+
+
+
+######################################
+# Edellä tehdyt asiat voi tehdä myös mirt paketilla 
+######################################
+
+# fit IRT model to data 
+mod1 <- mirt(dataFull, model = 1, itemtype = "1PL", verbose = TRUE)
+mod2 <- mirt(dataFull, model = 1, itemtype = "2PL", verbose = TRUE)
+mod3 <- mirt(dataFull, model = 1, itemtype = "3PL", verbose = TRUE)
+
+# aineisto ei riittävän laaja neljälle parametrille  
+mod4 <- mirt(dataFull, model = 1, itemtype = "4PL", verbose = TRUE)
+
+
+# overall model info 
+#   piirtää koko testin informaatiokurvin (model information curve?) 
+
+plot(mod1, type = "info")
+plot(mod2, type = "info")
+plot(mod3, type = "info")
+plot(mod4, type = "info")
+
+# mirtillä tehtäessä parametrit poimitaan coef funktiolla 
+
+params4PL <- coef(mod4, IRTpars = TRUE, simplify = TRUE)
+round(params4PL$items, 2)
+
+# plotataan item characteristic curvet ICC:t 
+
+plot(mod1, type = "trace", which.items = SelectedItems)
+plot(mod2, type = "trace", which.items = SelectedItems)
+plot(mod3, type = "trace", which.items = SelectedItems)
+
+# 4 parametrin mallissa variodaan myös sitä minne kuvaaja päättyy 
+plot(mod4, type = "trace", which.items = SelectedItems)
+
+# plotataan vielä item information curvet (IIC:t) 
+
+plot(mod1, type = "info", which.items = SelectedItems)
+plot(mod2, type = "info", which.items = SelectedItems)
+plot(mod3, type = "info", which.items = SelectedItems2)
+plot(mod4, type = "info", which.items = SelectedItems)
+
+
+
+```
+
+<br>
+
+### Olennaiset paketit ja funktiot 
+
+ltm paketti
+
+- rasch( dataFull, IRT.param = TRUE)
+
+  - 1 parametrin malli
+
+- ltm(data3 \~ z1, IRT.param = TRUE)
+
+  - 2 parametrin malli
+
+- tpm(dataFull)
+
+  - kolmen parametrin malli
+
+- ICC:n plottaus (Item Characteristic Curve)
+
+  - plot(model2, type = "ICC", items = c(2,3,8,9,13,15,17)
+
+- IIC:n plottaus (Item Information Curve)
+
+  - plot(model2, type = "IIC", items = c(2,3,8,9,13,15,17)
+
+- Koko testin informaatiokurvi
+
+  - missä kohtaa latenttia piirrettä testi parhaiten erottelee vastaajat toisistaan
+
+  - merkataan items = 0
+
+  - plot(model2, type = "IIC", items = 0
+
+<br>
+
+mirt paketti
+
+-  mirt(dataFull, model = 1, itemtype = "1PL", verbose = TRUE)
+
+  - 1 parametrin malli
+
+- mirt(dataFull, model = 1, itemtype = "2PL", verbose = TRUE)
+
+  - 2 parametrin malli
+
+- mirt(dataFull, model = 1, itemtype = "3PL", verbose = TRUE)
+
+  - 3 parametrin malli
+
+- mirt(dataFull, model = 1, itemtype = "4PL", verbose = TRUE)
+
+  - 4 parametrin malli
+
+- plot(mod1, type = "info")
+
+  - piirtää koko testin informaatiokurvin
+
+- plot(mod1, type = "trace", which.items = SelectedItems)
+
+  - piirtää ICC kuvaajan
+
+  - which.items argumenttiin haluamansa osiot
+
+- plot(mod1, type = "info", which.items = SelectedItems)
+
+  - piirtää osioinformaatio kuvaajat IIC
+
+<br>
+
+Funktioita
+
+- coef()
+
+  - saa kaivettua tilastomallista estimaatit
+
+  - Esim. analyysitehtävän skriptissä sen avulla hain vaikeus ja erottelevuus kertoimet, jotta pystyin järjestämään osiot niiden mukaan
+
+  - param2 \<- coef(model2, IRT.param = TRUE)
+
+    - param2 olioon tallentui kaikki model 2:n parametrit
+
+- param2_df \<- as.data.frame(param2)
+
+  - as.data.frame muuttaa param2 olion datafreimiksi
+
+- order()
+
+  - vaikeimmat \<- param2_df\[order(-param2_df\$Dffclt), , drop = FALSE\]
+
+    - järjestää datafreimin rivit laskevaan suuruusjärjestykseen difficulty parametrin mukaan. Eli sain osiot suuruusjärjestykseen vaikeuskertoimen mukaan
+
+- looginen ehto hakasulkeissa \[\]
+
+  - positiiviset \<- param2_df\[param2_df\$Dscrmn \>= 0.5, , drop = FALSE\]
+
+    - Valikoi loogisella ehdolla vain erottelukertoimeltaan vähintään 0.5 olevat osiot mukaan
+
+- rownames
+
+  - hakee datafreimin rivien nimet
+
+  - positiivisetNim \<- rownames(positiiviset)
+
+    - positiivisetNim vektoriin tallentuu positiiviset datafreimin rivien nimet
+
+- match()
+
+  - match() funktio etsii, missä kohdassa yhden vektorin alkiot esiintyvät toisessa vektorissa
+
+  - posIdt \<- match(positiivisetNim, rownames(param2_df))
+
+    - etsin match() funktiolla, erottelevuusarvoltaan yli 0.5 olevat osiot (positiivisetNim) sijaitsevat kaikki osiot sisältävässä datafreimissä, jotta sain oikean sijaluvun, jonka pystyin syöttämään kuvien plottaukseen itemien kohdalle.
+
+    - plot(model2, type = "ICC", items = posIdt,\
+      xlab = "Latentti piirre (θ)", ylab = "Oikean vastauksen todennäköisyys")
+
+    - Sen myötä ei tarvinnut manuaalisesti syöttää oikeiden itemien (osioiden) numeroita, vaan sain ne automaattisesti muutettua oikeaan muotoon.
+
+Esimerkki match() funktion toiminnasta
+
+```{r}
+x <- c("B", "A", "C")
+y <- c("A", "B", "C", "D")
+
+match(x, y)
+```
+
+<br>
+
+write.table(round(vaikeimmat10, 3), pipe("pbcopy"), sep = "\t", col.names = NA)
+
+- muuttaa datafreimin taulukoksi ja kopio sen automaattisesti leikepöydälle
+
+- Saa wordiin yms siirrettyä taulukoita ilman erillistä kuvien tai tiedostojen tallentamista
+
+<br>
+
+png()
+
+- tallentaa kuvan suoraan r:stä. Toimii samalla tavalla kuin pdf()
+
+- ELi kirjoitus avataan png() komennolla. Sulkuihin syötetään haluttu tiedostonimi. Sen jälkeen laitetaan tulostuvan kuvan koodi. Kirjoitus suljetaan dev.off() funktiolla
+
+Esim. png() käytöstä
+
+```{r}
+#| eval: false 
+
+
+png("Alku_2PL_ICC_yli05erottelu.png")
+
+plot(model2, type = "ICC", items = posIdt,xlab = "Latentti piirre (θ)", ylab = "Oikean vastauksen todennäköisyys")
+
+dev.off()
+
+
+```
+
+Jos talletettava kuva ei näy R-studion Plots näkymässä, vaan Viewer kohdassa, niin sen saa talletettua seuraavalla koodilla
+
+```{r}
+#| eval: false 
+
+# Asenna kerran, jos ei vielä ole
+install.packages(c("htmlwidgets", "webshot2"))
+
+library(htmlwidgets)
+library(webshot2)
+
+# 1. Tallenna widget HTML-tiedostoksi
+saveWidget(sanapilvi, "sanapilvi.html", selfcontained = FALSE)
+
+# 2. Ota siitä PNG-kuva (delay antaa animaatiolle aikaa asettua)
+webshot(
+  "sanapilvi.html",
+  "sanapilvi.png",
+  vwidth = 1000,
+  vheight = 800,
+  delay = 5
+)
 
 ```

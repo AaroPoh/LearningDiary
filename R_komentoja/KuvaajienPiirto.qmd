@@ -60,3 +60,14 @@ barplot(heights_var)
 x <- sample(100)
 plot(x)
 ```
+
+<br><br>
+
+Jos r:n plottaus ikkuna mennyt sekaisin, niin tällä komennolla saa marginaalit palautettua järkeviksi.
+
+```{r}
+#| eval: false 
+
+par(mar = c(5, 5, 4, 2) + 0.1, xpd = FALSE)
+
+```
