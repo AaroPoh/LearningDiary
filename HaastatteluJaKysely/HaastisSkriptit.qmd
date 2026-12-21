@@ -203,6 +203,12 @@ plotnScree(nscree_results)
 print(fa.sort(fa_results\$loadings), cutoff = 0.35, digits = 3)
 
 - Järjestää muuttujat pääfaktorin mukaan ja piilottaa alle 0.30 lataukset
+  - fa.sort()
+    - sorttaa lataukset suurimmasta pienimpään
+  - cutoff = 0.35
+    - saa asetettua piilotettavien latausten tason
+  - digits = 3
+    - montako desimaalia latauksista näytetään
 
 <br> <br>
 
