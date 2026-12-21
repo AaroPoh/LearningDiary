@@ -210,6 +210,22 @@ print(fa.sort(fa_results\$loadings), cutoff = 0.35, digits = 3)
   - digits = 3
     - montako desimaalia latauksista näytetään
 
+fa.diagram(fa_results)
+
+- kuva kysymysten ja faktorien välisistä yhteyksistä
+
+alpha(data\[factor1\])
+
+- cronbachin alfa faktorille
+
+Paralleelianalyysi
+
+- ?nFactors::parallel
+
+- fa.parallel(data, fm = "minres", fa = "fa")
+
+- onnistuu jommalla kummalla
+
 <br> <br>
 
 ## Teemamallinnus
@@ -1201,3 +1217,25 @@ webshot(
 )
 
 ```
+
+<br> <br>
+
+## Salasanalla suojatun tiedoston luominen macilla
+
+- Avaa pääte
+
+-  aseta oikea työskentelykansio cd komennolla (change diretory)
+
+  - voi vaan vetää finderista tiedostopolun päätteeseen ja se kopioituu automaattisesti
+
+- eli kirjoita cd (välilyönti) oikea kansiopolku
+
+- oikean kansion nimi pitäisi näkyä sen jälkeen komentorivillä
+
+- ls komennolla voi tarkistaa mitä tiedostoja kansio pitää sisällään
+
+- Kun olet oikeassa kansiossa syötä tämä komento
+
+  - zip -e -r SalattuHaastattelu.zip TallenneNimi.mp3
+
+- Sen jälkeen paina enter ja syötä salasana kahteen kertaan

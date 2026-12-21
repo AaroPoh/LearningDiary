@@ -427,6 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#olennaiset-paketit-ja-funktiot-2" id="toc-olennaiset-paketit-ja-funktiot-2" class="nav-link" data-scroll-target="#olennaiset-paketit-ja-funktiot-2"><span class="header-section-number">30.5.1</span> Olennaiset paketit ja funktiot</a></li>
   </ul></li>
+  <li><a href="#salasanalla-suojatun-tiedoston-luominen-macilla" id="toc-salasanalla-suojatun-tiedoston-luominen-macilla" class="nav-link" data-scroll-target="#salasanalla-suojatun-tiedoston-luominen-macilla"><span class="header-section-number">30.6</span> Salasanalla suojatun tiedoston luominen macilla</a></li>
   </ul>
 </nav>
     </div>
@@ -655,6 +656,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>montako desimaalia latauksista näytetään</li>
 </ul></li>
 </ul></li>
+</ul>
+<p>fa.diagram(fa_results)</p>
+<ul>
+<li>kuva kysymysten ja faktorien välisistä yhteyksistä</li>
+</ul>
+<p>alpha(data[factor1])</p>
+<ul>
+<li>cronbachin alfa faktorille</li>
+</ul>
+<p>Paralleelianalyysi</p>
+<ul>
+<li><p>?nFactors::parallel</p></li>
+<li><p>fa.parallel(data, fm = “minres”, fa = “fa”)</p></li>
+<li><p>onnistuu jommalla kummalla</p></li>
 </ul>
 <p><br> <br></p>
 </section>
@@ -1604,9 +1619,26 @@ xlab = “Latentti piirre (θ)”, ylab = “Oikean vastauksen todennäköisyys�
 <span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">delay =</span> <span class="dv">5</span></span>
 <span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-
-
+<p><br> <br></p>
 </section>
+</section>
+<section id="salasanalla-suojatun-tiedoston-luominen-macilla" class="level2" data-number="30.6">
+<h2 data-number="30.6" class="anchored" data-anchor-id="salasanalla-suojatun-tiedoston-luominen-macilla"><span class="header-section-number">30.6</span> Salasanalla suojatun tiedoston luominen macilla</h2>
+<ul>
+<li><p>Avaa pääte</p></li>
+<li><p>aseta oikea työskentelykansio cd komennolla (change diretory)</p></li>
+<li><p>voi vaan vetää finderista tiedostopolun päätteeseen ja se kopioituu automaattisesti</p></li>
+<li><p>eli kirjoita cd (välilyönti) oikea kansiopolku</p></li>
+<li><p>oikean kansion nimi pitäisi näkyä sen jälkeen komentorivillä</p></li>
+<li><p>ls komennolla voi tarkistaa mitä tiedostoja kansio pitää sisällään</p></li>
+<li><p>Kun olet oikeassa kansiossa syötä tämä komento</p>
+<ul>
+<li>zip -e -r SalattuHaastattelu.zip TallenneNimi.mp3</li>
+</ul></li>
+<li><p>Sen jälkeen paina enter ja syötä salasana kahteen kertaan</p></li>
+</ul>
+
+
 </section>
 
 </main> <!-- /main -->
